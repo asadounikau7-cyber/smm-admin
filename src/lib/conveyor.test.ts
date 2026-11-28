@@ -9,6 +9,7 @@ import { encryptJson } from "./crypto";
 import { importRegistry, type Registry } from "./registry";
 import { DEFAULT_CONVEYOR, dropLongMain, dropMainDuplicates, enqueueMain, prepareChannelVersions, rebalanceMain, releaseStaleTestSlots, releaseTestsOnMainChannels, saveConveyorSettings, scheduleMain, scheduleSocial, scheduleTests, testTimes } from "./conveyor";
 import { recoverFailedJobs } from "./recover";
+import { uploadPauseUntil } from "./runner";
 import { checkSeriesTests, guardMainUploads, markTestPassed, saveYtTestSettings, startSeriesTest, stopSeriesAfterRemoval } from "./seriesTest";
 
 const SLUGS = ["conv-a", "conv-b", "conv-c", "conv-d", "conv-e"];
@@ -482,6 +483,21 @@ describe("YouTube conveyor", () => {
       await db.publicationJob.deleteMany({ where: { id: { in: x.jobs.map((j) => j.id) } } });
       await db.series.delete({ where: { id: x.series.id } });
     }
+  });
+
+  it("after a channel hits its daily upload cap, its other jobs wait instead of spending the project's uploads", async () => {
+    const [a, b] = await db.publicationJob.findMany({ where: { accountId: ids.cv_t_us1 }, take: 2 });
+    const other = await db.publicationJob.findFirstOrThrow({ where: { accountId: ids.cv_t_us2 } });
+    const t = new Date();
+    expect(await uploadPauseUntil(b, t)).toBeNull();
+    const att = await db.publicationAttempt.create({ data: { jobId: a.id, step: "publish", ok: false, startedAt: new Date(t.getTime() - 60_000), message: "Дневной лимит загрузок канала: The user has exceeded the number of videos they may upload." } });
+    const until = await uploadPauseUntil(b, t);
+    expect(until!.getTime()).toBe(att.startedAt.getTime() + 6 * 3600_000);
+    expect(await uploadPauseUntil(other, t)).toBeNull(); // another channel is not held up
+    expect(await uploadPauseUntil(b, new Date(t.getTime() + 7 * 3600_000))).toBeNull();
+    await db.publicationAttempt.update({ where: { id: att.id }, data: { message: "429: Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day'" } });
+    expect(await uploadPauseUntil(other, t)).not.toBeNull(); // the project ran out: every channel waits
+    await db.publicationAttempt.delete({ where: { id: att.id } });
   });
 
   it("jitter never puts a test before 09:00", () => {

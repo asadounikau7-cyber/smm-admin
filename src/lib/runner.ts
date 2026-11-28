@@ -9,6 +9,28 @@ import { audit } from "./audit";
 const LEASE_MS = 10 * 60_000;
 const MAX_ATTEMPTS = 6;
 
+/**
+ * YouTube counts every upload call against the project's 100 uploads a day, refused ones too.
+ * After a channel hit its own daily cap (about 15) or the project ran out, the other jobs wait
+ * instead of each spending a call on the same refusal.
+ */
+const CHANNEL_CAP_PAUSE_MS = 6 * 3600_000;
+const PROJECT_CAP_PAUSE_MS = 60 * 60_000;
+export async function uploadPauseUntil(job: Pick<PublicationJob, "id" | "accountId" | "platform">, now = new Date()) {
+  if (job.platform !== "YOUTUBE") return null;
+  const refused = (where: object, ms: number) =>
+    db.publicationAttempt.findFirst({
+      where: { step: "publish", ok: false, startedAt: { gt: new Date(now.getTime() - ms) }, jobId: { not: job.id }, ...where },
+      orderBy: { startedAt: "desc" },
+      select: { startedAt: true },
+    });
+  const channel = await refused({ message: { contains: "exceeded the number of videos" }, job: { accountId: job.accountId } }, CHANNEL_CAP_PAUSE_MS);
+  if (channel) return new Date(channel.startedAt.getTime() + CHANNEL_CAP_PAUSE_MS);
+  const project = await refused({ message: { contains: "Video Uploads per day" }, job: { platform: "YOUTUBE" } }, PROJECT_CAP_PAUSE_MS);
+  if (project) return new Date(project.startedAt.getTime() + PROJECT_CAP_PAUSE_MS);
+  return null;
+}
+
 function backoffSec(attempt: number, retryAfter?: number) {
   if (retryAfter) return retryAfter;
   const base = Math.min(30 * 2 ** attempt, 30 * 60);
@@ -44,6 +66,13 @@ export async function runJob(jobId: string) {
   }
   const state = adapterState(job);
   const first = job.status === "QUEUED";
+  if (first) {
+    const until = await uploadPauseUntil(job);
+    if (until) {
+      await db.publicationJob.update({ where: { id: job.id }, data: { leaseUntil: null, nextAttemptAt: until } });
+      return;
+    }
+  }
   const attempt = await db.publicationAttempt.create({ data: { jobId: job.id, step: first ? "publish" : "reconcile" } });
 
   try {
