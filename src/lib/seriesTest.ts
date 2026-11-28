@@ -167,9 +167,11 @@ export async function startSeriesTest(input: {
   if (!ep) throw new Error(input.episode ? `Нет серии ${input.episode}` : "В сериале нет серий");
   const account = await db.socialAccount.findUniqueOrThrow({ where: { id: input.testAccountId } });
   const settings = await getYtTestSettings();
-  // The conveyor tests every episode that will go to a main channel: Content ID can sit on episode 2
-  // of a series whose episode 1 is clean. A manual test checks the one episode asked for.
-  const eps = input.at ? series.episodes.slice(0, Math.max(1, (await getConveyorSettings()).mainEpisodes)) : [ep];
+  // The conveyor tests the first testEpisodes episodes (Content ID can sit on episode 2 of a series whose
+  // episode 1 is clean; the ones not tested here are checked privately on the main channel before they
+  // open, see guardMainUploads). A manual test checks the one episode asked for.
+  const conv = input.at ? await getConveyorSettings() : null;
+  const eps = conv ? series.episodes.slice(0, Math.max(1, Math.min(conv.testEpisodes ?? conv.mainEpisodes, conv.mainEpisodes))) : [ep];
   const run = `${series.id}:${Date.now()}`;
   const jobs = [];
   for (const [n, e] of eps.entries()) {

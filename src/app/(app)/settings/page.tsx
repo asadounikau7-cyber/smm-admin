@@ -119,6 +119,10 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <input name="mainEpisodes" type="number" min={1} defaultValue={conv.mainEpisodes} className="input" />
           </div>
           <div>
+            <label className="label">Сколько первых серий загружать в тест (остальные проверяются закрыто на боевом перед открытием)</label>
+            <input name="testEpisodes" type="number" min={1} max={10} defaultValue={conv.testEpisodes} className="input" />
+          </div>
+          <div>
             <label className="label">Пауза тестов, если боевые расписаны дальше чем на, дней</label>
             <input name="backlogDays" type="number" min={1} defaultValue={conv.backlogDays} className="input" />
           </div>

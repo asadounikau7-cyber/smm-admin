@@ -500,6 +500,17 @@ describe("YouTube conveyor", () => {
     await db.publicationAttempt.delete({ where: { id: att.id } });
   });
 
+  it("a conveyor test uploads only the first testEpisodes episodes", async () => {
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, testEpisodes: 1 });
+    await db.socialAccount.update({ where: { id: ids.cv_t_us2 }, data: { status: "ACTIVE" } });
+    const job = await startSeriesTest({ seriesId: ids["conv-d"], testAccountId: ids.cv_t_us2, launchAccountId: null, at: new Date(now.getTime() + 3 * 86400_000), tz: NY });
+    const run = (job.meta as { testRun: string }).testRun;
+    const jobs = await db.publicationJob.findMany({ where: { meta: { path: ["testRun"], equals: run } } });
+    expect(jobs).toHaveLength(1);
+    await db.publicationJob.deleteMany({ where: { id: { in: jobs.map((j) => j.id) } } });
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true });
+  });
+
   it("jitter never puts a test before 09:00", () => {
     const day = local(now).startOf("day");
     for (let i = 0; i < 50; i++) {

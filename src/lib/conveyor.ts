@@ -37,6 +37,11 @@ export type ConveyorSettings = {
   mainSlots: string[];
   /** Episodes of a passed series that go to a main channel */
   mainEpisodes: number;
+  /**
+   * Episodes uploaded in a test (from episode 1). Fewer = more series tested on the same upload quota;
+   * later episodes are still checked privately on the main channel before they open (guardMainUploads).
+   */
+  testEpisodes: number;
   /** Pause new tests in a geo when its main channels are booked further ahead than this */
   backlogDays: number;
   /** Uniqueization: main channels with an edit template publish their own rendered version */
@@ -62,6 +67,7 @@ export const DEFAULT_CONVEYOR: ConveyorSettings = {
   jitterMin: 10,
   mainSlots: ["10:00", "14:00", "19:00"],
   mainEpisodes: 3,
+  testEpisodes: 3,
   backlogDays: 7,
   channelVersions: false,
   filmAccountIds: [],
@@ -80,7 +86,8 @@ const MAIN_DAYS_AHEAD = 2;
 /** An uploaded main video is moved only if its publish time is further away than this. */
 const MOVE_UPLOADED_MIN = 30;
 /** Minimum distance between two uploads on one test channel. */
-const TEST_GAP_MIN = 120;
+/** Minutes between two tests on one channel: a 3-episode test needs room, a 1-episode test less. */
+const testGapMin = (s: ConveyorSettings) => (s.testEpisodes > 1 ? 120 : 60);
 /** Days of tests planned ahead: today and tomorrow. */
 const TEST_DAYS_AHEAD = 2;
 /** Local hours a channel may publish in (slots and shifted test times stay inside). */
@@ -260,7 +267,7 @@ export async function scheduleTests(now = new Date()) {
           if (used.has(key) || t.at.getTime() < now.getTime() + 5 * 60_000) continue;
           // A channel shifted far enough to land past the window skips that slot.
           if (t.at.getTime() > at(day, WINDOW.to, tz).getTime()) continue;
-          if (near.some((j) => Math.abs(j.scheduledAt.getTime() - t.at.getTime()) < TEST_GAP_MIN * 60_000)) continue;
+          if (near.some((j) => Math.abs(j.scheduledAt.getTime() - t.at.getTime()) < testGapMin(s) * 60_000)) continue;
           // A series that can't be tested (no file) is set aside and the next one is tried.
           for (let tries = 0; tries < 5; tries++) {
             const series = await nextSeries(s);
