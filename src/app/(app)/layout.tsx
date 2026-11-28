@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const hb = await db.setting.findUnique({ where: { key: "workerHeartbeat" } });
   const hbAt = hb ? new Date((hb.value as { at: string }).at) : null;
   const workerDown = !hbAt || Date.now() - hbAt.getTime() > 2 * 60_000;
-  const openIssues = await db.publicationJob.count({ where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN"] }, OR: [{ errorCode: null }, { errorCode: { not: "MANUAL" } }] } });
+  const openIssues = await db.publicationJob.count({ where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN"] }, OR: [{ errorCode: null }, { errorCode: { notIn: ["MANUAL", "DISMISSED"] } }] } });
 
   return (
     <div className="md:flex">

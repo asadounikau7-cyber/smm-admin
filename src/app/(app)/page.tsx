@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { PageHeader, PlatformTag, StatusBadge, Empty } from "@/components/ui";
-import { recoverFailedAction, resolveNotificationAction } from "@/app/actions";
+import { dismissIssueAction, recoverFailedAction, resolveNotificationAction } from "@/app/actions";
 import { recoverableWhere } from "@/lib/recover";
 import { studioEditUrl } from "@/lib/adapters/youtube";
 import { OverviewStats } from "@/components/overviewStats";
@@ -11,7 +11,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const [issues, notes, upcoming, lastSync, manual, counts, studio, recoverable, issueCount] = await Promise.all([
     db.publicationJob.findMany({
-      where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] }, OR: [{ errorCode: null }, { errorCode: { not: "MANUAL" } }] },
+      where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] }, OR: [{ errorCode: null }, { errorCode: { notIn: ["MANUAL", "DISMISSED"] } }] },
       include: { account: true },
       orderBy: { scheduledAt: "asc" },
       take: 30,
@@ -33,7 +33,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       take: 50,
     }),
     db.publicationJob.count({ where: recoverableWhere }),
-    db.publicationJob.count({ where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] }, OR: [{ errorCode: null }, { errorCode: { not: "MANUAL" } }] } }),
+    db.publicationJob.count({ where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] }, OR: [{ errorCode: null }, { errorCode: { notIn: ["MANUAL", "DISMISSED"] } }] } }),
   ]);
   const c = Object.fromEntries(counts.map((x) => [x.status, x._count])) as Record<string, number>;
   const sent = (c.PUBLISHED ?? 0) + (c.FAILED ?? 0) + (c.UNKNOWN ?? 0);
@@ -88,13 +88,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       ) : (
         <div className="card mb-6 divide-y" style={{ borderColor: "var(--border)" }}>
           {issues.map((j) => (
-            <Link key={j.id} href={`/publications/${j.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm hover:opacity-80">
-              <StatusBadge status={j.status} />
-              <PlatformTag platform={j.platform} />
-              <span>@{j.account.handle}</span>
-              <span className="muted">{j.localTime}</span>
-              <span className="muted flex-1 truncate">{j.errorMessage}</span>
-            </Link>
+            <div key={j.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
+              <Link href={`/publications/${j.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-3 hover:opacity-80">
+                <StatusBadge status={j.status} />
+                <PlatformTag platform={j.platform} />
+                <span>@{j.account.handle}</span>
+                <span className="muted">{j.localTime}</span>
+                <span className="muted flex-1 truncate">{j.errorMessage}</span>
+              </Link>
+              <form action={dismissIssueAction}><input type="hidden" name="id" value={j.id} /><button className="btn btn-sm" title="Убрать из списка: задача остаётся как есть, ничего не отменяется">Скрыть</button></form>
+            </div>
           ))}
           {notes.map((n) => (
             <div key={n.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">

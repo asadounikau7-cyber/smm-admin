@@ -416,6 +416,15 @@ export async function resolveNotificationAction(f: FormData) {
   revalidatePath("/");
 }
 
+/** Takes a job off «Очередь исключений» once a person has seen it. Nothing on the platform changes. */
+export async function dismissIssueAction(f: FormData) {
+  const u = await requireUser();
+  const id = s(f, "id");
+  await db.publicationJob.updateMany({ where: { id, status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] } }, data: { errorCode: "DISMISSED" } });
+  await audit("job.issue.dismissed", "PublicationJob", id, u.id);
+  revalidatePath("/");
+}
+
 // ---------- settings ----------
 export async function saveSettingsAction(f: FormData) {
   const u = await requireOwner();
