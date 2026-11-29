@@ -103,7 +103,7 @@ export async function OverviewStats() {
           <Tile label="Подписчики" value={sum("subscribers")} sub={<Gain v={gain("subscribers")} />} />
           <Tile label="Просмотры" value={sum("views")} sub={<Gain v={gain("views")} />} />
           <Tile label="Лайки" value={sum("likes")} sub={<Gain v={gain("likes")} />} />
-          <Tile label="Открытых роликов" value={sum("publicVideos")} sub={<Gain v={gain("publicVideos")} />} />
+          <Tile label="Открытых роликов" value={sum("publicVideos")} sub={<Gain v={mains.reduce((t, r) => t + r.fresh, 0)} />} />
         </div>
       </section>
 

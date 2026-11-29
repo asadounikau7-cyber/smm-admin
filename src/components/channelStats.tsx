@@ -21,8 +21,17 @@ export async function loadChannelStats() {
       return { a, list, last: list[list.length - 1], prev: list.length > 1 ? list[list.length - 2] : null };
     })
     .filter((r) => r.last);
+  // «Новых за сутки» from our own publications, not from snapshot differences: a snapshot can be hours old
+  // (API quota) and closing a video lowers the public count, so the difference undercounted new releases.
+  const now = new Date();
+  const published = await db.publicationJob.groupBy({
+    by: ["accountId"],
+    where: { platform: "YOUTUBE", visibility: "PUBLIC", status: "PUBLISHED", externalId: { not: null }, scheduledAt: { gt: new Date(now.getTime() - 24 * 3600_000), lte: now } },
+    _count: { _all: true },
+  });
+  const fresh = new Map(published.map((p) => [p.accountId, p._count._all]));
   const takenAt = rows.reduce<Date | null>((t, r) => (!t || r.last.takenAt > t ? r.last.takenAt : t), null);
-  return { tz, today, rows, takenAt };
+  return { tz, today, rows: rows.map((r) => ({ ...r, fresh: fresh.get(r.a.id) ?? 0 })), takenAt };
 }
 
 /** The summary table: shown on «Статистика» (all channels) and «Обзор» (main channels only). */
@@ -56,7 +65,7 @@ export async function ChannelStatsTable({ mainOnly = false }: { mainOnly?: boole
           {rows.map((r) => {
             const { a, last } = r;
             const top = last.top as { id: string; title: string; views: number } | null;
-            const fresh = d(r, "publicVideos");
+            const fresh = r.fresh;
             return (
               <tr key={a.id}>
                 <td className="whitespace-nowrap">
@@ -69,7 +78,7 @@ export async function ChannelStatsTable({ mainOnly = false }: { mainOnly?: boole
                 <td className="c">{n(last.likes)}<Delta v={d(r, "likes")} /></td>
                 <td className="c">{n(last.comments)}<Delta v={d(r, "comments")} /></td>
                 <td className="c">{n(last.publicVideos)}</td>
-                <td className="c">{fresh === null ? <span className="muted">—</span> : fresh > 0 ? <span className="font-medium text-green-600">+{fresh}</span> : <span className="muted">0</span>}</td>
+                <td className="c">{fresh > 0 ? <span className="font-medium text-green-600">+{fresh}</span> : <span className="muted">0</span>}</td>
                 <td className="max-w-xs text-xs">
                   {top && top.views > 0 ? (
                     <>
@@ -91,7 +100,7 @@ export async function ChannelStatsTable({ mainOnly = false }: { mainOnly?: boole
             <td className="c">{n(sum("likes"))}<Delta v={mainHasPrev ? sum("likes") - sumPrev("likes") : null} /></td>
             <td className="c">{n(sum("comments"))}<Delta v={total("comments")} /></td>
             <td className="c">{n(sum("publicVideos"))}</td>
-            <td className="c">{(() => { const t = total("publicVideos"); return t === null ? "—" : t > 0 ? `+${t}` : "0"; })()}</td>
+            <td className="c">{(() => { const t = mains.reduce((x, r) => x + r.fresh, 0); return t > 0 ? `+${t}` : "0"; })()}</td>
             <td></td>
           </tr>
         </tbody>
