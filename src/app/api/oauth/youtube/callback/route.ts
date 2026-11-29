@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const st = await finishOAuth("youtube", u.searchParams.get("state"));
   if (!st) return back("err=" + encodeURIComponent("Проверка state не прошла, попробуйте ещё раз"));
   try {
-    const { creds, channels } = await googleExchange(u.searchParams.get("code") ?? "", st.verifier);
+    const { creds, channels } = await googleExchange(u.searchParams.get("code") ?? "", st.verifier, (st as { project?: string }).project === "2" ? 2 : 1);
     if (!creds.refresh_token) return back("err=" + encodeURIComponent("Google не выдал refresh token: отзовите доступ в настройках Google-аккаунта и подключите снова"));
     if (!channels.length) return back("err=" + encodeURIComponent("У этого Google-аккаунта нет YouTube-канала"));
     const names: string[] = [];
@@ -30,7 +30,7 @@ export async function GET(req: Request) {
         update: { credentials: encryptJson(creds), status: "ACTIVE", lastError: null, handle, displayName: ch.snippet.title, tokenExpiresAt: new Date(creds.expires_at) },
         create: { platform: "YOUTUBE", externalId: ch.id, handle, displayName: ch.snippet.title, credentials: encryptJson(creds), tokenExpiresAt: new Date(creds.expires_at) },
       });
-      await audit("account.connect", "SocialAccount", a.id, user.id, { platform: "YOUTUBE", channelId: ch.id });
+      await audit("account.connect", "SocialAccount", a.id, user.id, { platform: "YOUTUBE", channelId: ch.id, project: (st as { project?: string }).project ?? "1" });
       names.push(ch.snippet.title);
       // Jobs paused for a lost token can run again.
       await db.publicationJob.updateMany({

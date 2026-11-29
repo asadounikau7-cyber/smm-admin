@@ -6,7 +6,7 @@ import { isQuotaError, markQuotaExhausted, quotaAllows, quotaDay, quotaPausedUnt
 // A day far from the real one so the worker's own counter isn't touched.
 const T = new Date("2031-03-10T20:00:00Z");
 afterAll(async () => {
-  await db.setting.deleteMany({ where: { key: { in: [`ytUnits:${quotaDay(T)}`, "ytQuotaExhausted"] } } });
+  await db.setting.deleteMany({ where: { key: { in: [`ytUnits:${quotaDay(T)}`, `ytUnits2:${quotaDay(T)}`, "ytQuotaExhausted", "ytQuotaExhausted2"] } } });
   await db.$disconnect();
 });
 
@@ -33,6 +33,15 @@ describe("YouTube API units", () => {
     expect(await quotaAllows("test", T)).toBe(true);
     await spendUnits(2_000, T);
     expect(await quotaAllows("test", T)).toBe(false);
+  });
+
+  it("the test channels' project counts on its own and keeps nothing back", async () => {
+    expect(await unitsUsed(T, 2)).toBe(0);
+    await spendUnits(9_000, T, 2);
+    expect(await quotaAllows("test", T, 2)).toBe(true);
+    await markQuotaExhausted(T, 2);
+    expect(await quotaPausedUntil(T, 2)).not.toBeNull();
+    expect(await quotaPausedUntil(T, 1)).toBeNull();
   });
 
   it("a quotaExceeded refusal stops calls until the reset", async () => {

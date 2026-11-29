@@ -23,6 +23,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const KEYS = [
     { k: "GOOGLE_CLIENT_ID", label: "Google Client ID", group: "YouTube" },
     { k: "GOOGLE_CLIENT_SECRET", label: "Google Client Secret", group: "YouTube" },
+    { k: "GOOGLE2_CLIENT_ID", label: "Google Client ID второго проекта (для тестовых каналов)", group: "YouTube" },
+    { k: "GOOGLE2_CLIENT_SECRET", label: "Google Client Secret второго проекта", group: "YouTube" },
     { k: "INSTAGRAM_APP_ID", label: "Instagram App ID", group: "Instagram" },
     { k: "INSTAGRAM_APP_SECRET", label: "Instagram App Secret", group: "Instagram" },
     { k: "UPLOAD_POST_API_KEY", label: "Upload-Post API key", group: "TikTok" },

@@ -7,7 +7,7 @@ import { notify, resolveNotification } from "../notify";
 import { audit } from "../audit";
 import { youtubeMeta, YT_META_VERSION } from "../ytMeta";
 import { AdapterError, classifyHttp, httpJson, type JobCtx, type Outcome, type PlatformAdapter } from "./types";
-import { markQuotaExhausted, quotaPausedUntil, spendUnits, unitCost } from "../ytQuota";
+import { markQuotaExhausted, quotaPausedUntil, spendUnits, unitCost, type YtProject } from "../ytQuota";
 
 export const YT_SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
@@ -18,7 +18,23 @@ export const YT_SCOPES = [
 ];
 const COMMENT_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl";
 
-type YtCreds = { access_token: string; refresh_token: string; expires_at: number; scope?: string };
+/** `project`: which Google project granted the tokens (2 = the test channels' project); missing = 1. */
+type YtCreds = { access_token: string; refresh_token: string; expires_at: number; scope?: string; project?: YtProject };
+
+/** OAuth client of a Google project. */
+export function googleClient(project: YtProject = 1) {
+  const e = env();
+  return project === 2 ? { id: e.GOOGLE2_CLIENT_ID ?? "", secret: e.GOOGLE2_CLIENT_SECRET ?? "" } : { id: e.GOOGLE_CLIENT_ID ?? "", secret: e.GOOGLE_CLIENT_SECRET ?? "" };
+}
+
+/** The Google project whose units and uploads this channel spends. */
+export function ytProject(account: Pick<SocialAccount, "credentials">): YtProject {
+  try {
+    return decryptJson<YtCreds>(account.credentials)?.project === 2 ? 2 : 1;
+  } catch {
+    return 1;
+  }
+}
 
 /** Uploads public videos this many hours ahead and lets YouTube publish them natively via publishAt. */
 const LEAD_HOURS = 6;
@@ -27,13 +43,13 @@ export async function ytAccessToken(account: SocialAccount): Promise<string> {
   const c = decryptJson<YtCreds>(account.credentials);
   if (!c?.refresh_token) throw new AdapterError("AUTH", "Нет refresh token для YouTube");
   if (c.expires_at > Date.now() + 60_000) return c.access_token;
-  const e = env();
+  const client = googleClient(c.project === 2 ? 2 : 1);
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      client_id: e.GOOGLE_CLIENT_ID ?? "",
-      client_secret: e.GOOGLE_CLIENT_SECRET ?? "",
+      client_id: client.id,
+      client_secret: client.secret,
       refresh_token: c.refresh_token,
       grant_type: "refresh_token",
     }),
@@ -49,30 +65,31 @@ export async function ytAccessToken(account: SocialAccount): Promise<string> {
 }
 
 /** Before a Data API call: none goes out while YouTube has refused the project's units for today. */
-async function quotaGate() {
-  const until = await quotaPausedUntil();
+async function quotaGate(project: YtProject = 1) {
+  const until = await quotaPausedUntil(new Date(), project);
   if (!until) return;
   const at = until.toLocaleString("ru-RU", { timeZone: env().BASE_TIMEZONE, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   throw new AdapterError("RATE_LIMIT", `Квота YouTube API на сегодня закончилась, жду сброса ${at}`, 403, Math.max(60, Math.ceil((until.getTime() - Date.now()) / 1000)));
 }
 
 /** After a call: counts its cost and remembers a «quotaExceeded» refusal until the reset. */
-async function quotaAfter(method: string, url: string, err?: unknown) {
+async function quotaAfter(project: YtProject, method: string, url: string, err?: unknown) {
   const quota = err instanceof AdapterError && err.httpStatus === 403 && err.kind === "RATE_LIMIT";
-  if (quota) await markQuotaExhausted().catch(() => {});
-  else if (!(err instanceof AdapterError && err.kind === "TRANSIENT" && !err.httpStatus)) await spendUnits(unitCost(method, url)).catch(() => {});
+  if (quota) await markQuotaExhausted(new Date(), project).catch(() => {});
+  else if (!(err instanceof AdapterError && err.kind === "TRANSIENT" && !err.httpStatus)) await spendUnits(unitCost(method, url), new Date(), project).catch(() => {});
 }
 
 async function api(account: SocialAccount, path: string, init: RequestInit = {}) {
-  await quotaGate();
+  const project = ytProject(account);
+  await quotaGate(project);
   const token = await ytAccessToken(account);
   const url = `https://www.googleapis.com/youtube/v3/${path}`;
   try {
     const r = await httpJson(url, { ...init, headers: { ...(init.headers ?? {}), authorization: `Bearer ${token}`, "content-type": "application/json" } });
-    await quotaAfter(init.method ?? "GET", url);
+    await quotaAfter(project, init.method ?? "GET", url);
     return r;
   } catch (e) {
-    await quotaAfter(init.method ?? "GET", url, e);
+    await quotaAfter(project, init.method ?? "GET", url, e);
     throw e;
   }
 }
@@ -207,7 +224,8 @@ export const youtube: PlatformAdapter = {
         snippet: snippetBody(job),
         status: statusBody(job, scheduleNatively),
       };
-      await quotaGate();
+      const project = ytProject(job.account);
+      await quotaGate(project);
       const res = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
         method: "POST",
         headers: {
@@ -220,10 +238,10 @@ export const youtube: PlatformAdapter = {
       });
       if (!res.ok) {
         const err = classifyHttp(res, await res.text());
-        await quotaAfter("POST", "https://www.googleapis.com/upload/youtube/v3/videos", err);
+        await quotaAfter(project, "POST", "https://www.googleapis.com/upload/youtube/v3/videos", err);
         throw err;
       }
-      await quotaAfter("POST", "https://www.googleapis.com/upload/youtube/v3/videos");
+      await quotaAfter(project, "POST", "https://www.googleapis.com/upload/youtube/v3/videos");
       sessionUrl = res.headers.get("location")!;
       // Persist the session before streaming so a crash resumes instead of re-uploading.
       await saveState(job.id, { sessionUrl, scheduleNatively });
@@ -420,7 +438,8 @@ async function afterUpload(job: JobCtx, videoId: string, scheduledNatively: bool
 async function uploadThumbnail(job: JobCtx, videoId: string) {
   const { readCover } = await import("../covers");
   const buf = await readCover(job.coverKey!);
-  await quotaGate();
+  const project = ytProject(job.account);
+  await quotaGate(project);
   const token = await ytAccessToken(job.account);
   const url = `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}`;
   const res = await fetch(url, {
@@ -429,14 +448,14 @@ async function uploadThumbnail(job: JobCtx, videoId: string) {
     body: new Uint8Array(buf),
   });
   const err = res.ok ? undefined : classifyHttp(res, await res.text());
-  await quotaAfter("POST", url, err);
+  await quotaAfter(project, "POST", url, err);
   if (err) throw err;
 }
 
-export function googleAuthUrl(state: string, codeChallenge: string) {
+export function googleAuthUrl(state: string, codeChallenge: string, project: YtProject = 1) {
   const e = env();
   const p = new URLSearchParams({
-    client_id: e.GOOGLE_CLIENT_ID ?? "",
+    client_id: googleClient(project).id,
     redirect_uri: `${e.APP_URL}/api/oauth/youtube/callback`,
     response_type: "code",
     scope: YT_SCOPES.join(" "),
@@ -450,23 +469,24 @@ export function googleAuthUrl(state: string, codeChallenge: string) {
   return `https://accounts.google.com/o/oauth2/v2/auth?${p}`;
 }
 
-export async function googleExchange(code: string, verifier: string) {
+export async function googleExchange(code: string, verifier: string, project: YtProject = 1) {
   const e = env();
+  const client = googleClient(project);
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       code,
       code_verifier: verifier,
-      client_id: e.GOOGLE_CLIENT_ID ?? "",
-      client_secret: e.GOOGLE_CLIENT_SECRET ?? "",
+      client_id: client.id,
+      client_secret: client.secret,
       redirect_uri: `${e.APP_URL}/api/oauth/youtube/callback`,
       grant_type: "authorization_code",
     }),
   });
   const j = await res.json();
   if (!res.ok) throw new Error(`Google: ${JSON.stringify(j)}`);
-  const creds: YtCreds = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + j.expires_in * 1000, scope: j.scope };
+  const creds: YtCreds = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + j.expires_in * 1000, scope: j.scope, ...(project === 2 ? { project } : {}) };
   const ch = await fetch("https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true", {
     headers: { authorization: `Bearer ${creds.access_token}` },
   }).then((r) => r.json());

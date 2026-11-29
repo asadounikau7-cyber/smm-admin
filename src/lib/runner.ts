@@ -30,7 +30,16 @@ export async function uploadPauseUntil(job: Pick<PublicationJob, "id" | "account
     });
   const channel = await refused({ message: { contains: "exceeded the number of videos" }, job: { accountId: job.accountId } }, CHANNEL_CAP_PAUSE_MS);
   if (channel) return new Date(channel.startedAt.getTime() + CHANNEL_CAP_PAUSE_MS);
-  const project = await refused({ message: { contains: "Video Uploads per day" }, job: { platform: "YOUTUBE" } }, PROJECT_CAP_PAUSE_MS);
+  // The 100 uploads a day are per Google project: only channels of the same project wait.
+  const { ytProject } = await import("./adapters/youtube");
+  const mine = await db.socialAccount.findUnique({ where: { id: job.accountId }, select: { credentials: true } });
+  const capped = await db.publicationAttempt.findMany({
+    where: { step: "publish", ok: false, startedAt: { gt: new Date(now.getTime() - PROJECT_CAP_PAUSE_MS) }, jobId: { not: job.id }, message: { contains: "Video Uploads per day" }, job: { platform: "YOUTUBE" } },
+    orderBy: { startedAt: "desc" },
+    select: { startedAt: true, job: { select: { account: { select: { credentials: true } } } } },
+    take: 20,
+  });
+  const project = capped.find((a) => !mine || ytProject(a.job.account) === ytProject(mine));
   if (project) return new Date(project.startedAt.getTime() + PROJECT_CAP_PAUSE_MS);
   return null;
 }
@@ -72,8 +81,10 @@ export async function runJob(jobId: string) {
   const first = job.status === "QUEUED";
   if (job.platform === "YOUTUBE") {
     // No API units left today, or (for a new test upload) what is left is kept for the main channels.
-    const paused = await quotaPausedUntil();
-    const saveForMain = !paused && first && job.account.role === "TEST" && !(await quotaAllows("test"));
+    const { ytProject } = await import("./adapters/youtube");
+    const project = ytProject(job.account);
+    const paused = await quotaPausedUntil(new Date(), project);
+    const saveForMain = !paused && first && job.account.role === "TEST" && !(await quotaAllows("test", new Date(), project));
     if (paused || saveForMain) {
       await db.publicationJob.update({ where: { id: job.id }, data: { leaseUntil: null, nextAttemptAt: afterReset(paused ?? quotaReset()) } });
       return;

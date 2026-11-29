@@ -18,6 +18,9 @@ const schema = z.object({
 
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
+  /** Second Google project, for test channels (own API units and uploads). */
+  GOOGLE2_CLIENT_ID: z.string().optional(),
+  GOOGLE2_CLIENT_SECRET: z.string().optional(),
 
   INSTAGRAM_APP_ID: z.string().optional(),
   INSTAGRAM_APP_SECRET: z.string().optional(),

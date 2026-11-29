@@ -3,7 +3,7 @@ import { decryptJson, encryptJson } from "./crypto";
 import { setEnvOverrides, type Env } from "./env";
 
 /** Keys the owner can enter in «Настройки» instead of editing .env on the server. */
-export const INTEGRATION_KEYS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "INSTAGRAM_APP_ID", "INSTAGRAM_APP_SECRET", "UPLOAD_POST_API_KEY", "B2_KEY_ID", "B2_APP_KEY", "GMAIL_APP_PASSWORD"] as const;
+export const INTEGRATION_KEYS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE2_CLIENT_ID", "GOOGLE2_CLIENT_SECRET", "INSTAGRAM_APP_ID", "INSTAGRAM_APP_SECRET", "UPLOAD_POST_API_KEY", "B2_KEY_ID", "B2_APP_KEY", "GMAIL_APP_PASSWORD"] as const;
 export type IntegrationKey = (typeof INTEGRATION_KEYS)[number];
 
 /**
@@ -13,6 +13,8 @@ export type IntegrationKey = (typeof INTEGRATION_KEYS)[number];
 const KEY_FORMAT: Record<IntegrationKey, RegExp> = {
   GOOGLE_CLIENT_ID: /^[\w-]+\.apps\.googleusercontent\.com$/,
   GOOGLE_CLIENT_SECRET: /^(GOCSPX-)?[\w-]{20,}$/,
+  GOOGLE2_CLIENT_ID: /^[\w-]+\.apps\.googleusercontent\.com$/,
+  GOOGLE2_CLIENT_SECRET: /^(GOCSPX-)?[\w-]{20,}$/,
   INSTAGRAM_APP_ID: /^\d{6,20}$/,
   INSTAGRAM_APP_SECRET: /^[0-9a-f]{20,64}$/i,
   UPLOAD_POST_API_KEY: /^\S{16,}$/,

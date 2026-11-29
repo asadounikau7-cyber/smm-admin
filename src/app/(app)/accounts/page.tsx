@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { loadIntegrationKeys } from "@/lib/integrationKeys";
 import { Empty, Flash, PageHeader, PlatformTag } from "@/components/ui";
+import { ytProject } from "@/lib/adapters/youtube";
 import { addTikTokAccountAction, checkAccountAction, deleteAccountAction, updateAccountAction } from "@/app/actions";
 
 const STATUS: Record<string, string> = { ACTIVE: "Активен", NEEDS_RECONNECT: "Нужно переподключить", DISABLED: "Отключён" };
@@ -13,12 +14,14 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
   const accounts = await db.socialAccount.findMany({ orderBy: [{ platform: "asc" }, { handle: "asc" }], include: { octoProfile: true, _count: { select: { jobs: true } } } });
   const e = env();
   const ytReady = Boolean(e.GOOGLE_CLIENT_ID && e.GOOGLE_CLIENT_SECRET);
+  const yt2Ready = Boolean(e.GOOGLE2_CLIENT_ID && e.GOOGLE2_CLIENT_SECRET);
   const igReady = Boolean(e.INSTAGRAM_APP_ID && e.INSTAGRAM_APP_SECRET);
 
   return (
     <div>
       <PageHeader title="Аккаунты">
         {ytReady ? <a href="/api/oauth/youtube/start" className="btn">+ YouTube канал</a> : <span className="btn opacity-50" title="Вставьте ключи Google в «Настройках»">+ YouTube (не настроено)</span>}
+        {yt2Ready && <a href="/api/oauth/youtube/start?project=2" className="btn" title="Тестовые каналы: своя квота YouTube API и свои 100 загрузок в день">+ YouTube через проект для тестов</a>}
         {igReady ? <a href="/api/oauth/instagram/start" className="btn">+ Instagram</a> : <span className="btn opacity-50" title="Вставьте ключи Instagram в «Настройках»">+ Instagram (не настроено)</span>}
       </PageHeader>
       <Flash msg={sp.ok} />
@@ -36,7 +39,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
                   <td><PlatformTag platform={a.platform} /></td>
                   <td>
                     <div className="font-medium">@{a.handle}</div>
-                    <div className="text-xs muted">{a.displayName ?? a.externalId}{a.octoProfile ? ` · Octo: ${a.octoProfile.title}` : ""}</div>
+                    <div className="text-xs muted">{a.displayName ?? a.externalId}{a.octoProfile ? ` · Octo: ${a.octoProfile.title}` : ""}{a.platform === "YOUTUBE" && ytProject(a) === 2 ? " · проект для тестов" : ""}</div>
                   </td>
                   <td colSpan={2}>
                     <form key={`${a.id}-${a.geo}-${a.role}-${a.language}-${a.editTemplateId}`} action={updateAccountAction} className="flex gap-1">
