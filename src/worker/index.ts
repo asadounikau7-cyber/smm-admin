@@ -13,6 +13,7 @@ import { scheduleMain, scheduleSocial, scheduleTests } from "@/lib/conveyor";
 import { markSpanishSeries } from "@/lib/language";
 import { agentRenderOnline, claimRender, getRenderMode, renderOnServer } from "@/lib/renderJobs";
 import { restartTest } from "@/lib/recover";
+import { quotaAllows, quotaPausedUntil } from "@/lib/ytQuota";
 
 const TICK_MS = 15_000;
 let lastSync = 0;
@@ -129,7 +130,8 @@ async function tick() {
   await dispatchDue();
   await followUps();
   await checkSeriesTests();
-  if (Date.now() - lastRecheck > 30 * 60_000) {
+  // Every 2 h: each look is an API call per test video (YouTube's units are shared by all channels).
+  if (Date.now() - lastRecheck > 2 * 3600_000 && !(await quotaPausedUntil())) {
     lastRecheck = Date.now();
     for (const r of await recheckPassedSeries().catch((e) => (console.error("[series-test] recheck", e), [] as string[]))) console.log(`[series-test] ${r}`);
   }
@@ -149,16 +151,17 @@ async function tick() {
     }
   }
   // Channel numbers: hourly, so the morning report and the Stats page are fresh.
-  if (Date.now() - lastStats > 60 * 60_000) {
+  // Extras (stats, playlists, comments) only while the day's API units aren't needed for uploads.
+  if (Date.now() - lastStats > 60 * 60_000 && (await quotaAllows("extra"))) {
     lastStats = Date.now();
     await collectChannelStats().then((n) => console.log(`[stats] ${n} channels`)).catch((e) => console.error("[stats]", e));
   }
-  if (Date.now() - lastPlaylists > 10 * 60_000) {
+  if (Date.now() - lastPlaylists > 10 * 60_000 && (await quotaAllows("extra"))) {
     lastPlaylists = Date.now();
     for (const t of await syncSeriesPlaylists().catch((e) => (console.error("[playlists]", e), [] as string[]))) console.log(`[playlists] ${t}`);
     for (const t of await postNextPartComments().catch((e) => (console.error("[comments]", e), [] as string[]))) console.log(`[comments] ${t}`);
   }
-  if (Date.now() - lastGuard > 20 * 60_000) {
+  if (Date.now() - lastGuard > 20 * 60_000 && !(await quotaPausedUntil())) {
     lastGuard = Date.now();
     for (const t of await guardMainUploads().catch((e) => (console.error("[guard]", e), [] as string[]))) console.log(`[guard] ${t}`);
   }

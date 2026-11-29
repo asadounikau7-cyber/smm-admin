@@ -7,6 +7,7 @@ import { notify, resolveNotification } from "../notify";
 import { audit } from "../audit";
 import { youtubeMeta, YT_META_VERSION } from "../ytMeta";
 import { AdapterError, classifyHttp, httpJson, type JobCtx, type Outcome, type PlatformAdapter } from "./types";
+import { markQuotaExhausted, quotaPausedUntil, spendUnits, unitCost } from "../ytQuota";
 
 export const YT_SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
@@ -47,12 +48,33 @@ export async function ytAccessToken(account: SocialAccount): Promise<string> {
   return next.access_token;
 }
 
+/** Before a Data API call: none goes out while YouTube has refused the project's units for today. */
+async function quotaGate() {
+  const until = await quotaPausedUntil();
+  if (!until) return;
+  const at = until.toLocaleString("ru-RU", { timeZone: env().BASE_TIMEZONE, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  throw new AdapterError("RATE_LIMIT", `Квота YouTube API на сегодня закончилась, жду сброса ${at}`, 403, Math.max(60, Math.ceil((until.getTime() - Date.now()) / 1000)));
+}
+
+/** After a call: counts its cost and remembers a «quotaExceeded» refusal until the reset. */
+async function quotaAfter(method: string, url: string, err?: unknown) {
+  const quota = err instanceof AdapterError && err.httpStatus === 403 && err.kind === "RATE_LIMIT";
+  if (quota) await markQuotaExhausted().catch(() => {});
+  else if (!(err instanceof AdapterError && err.kind === "TRANSIENT" && !err.httpStatus)) await spendUnits(unitCost(method, url)).catch(() => {});
+}
+
 async function api(account: SocialAccount, path: string, init: RequestInit = {}) {
+  await quotaGate();
   const token = await ytAccessToken(account);
-  return httpJson(`https://www.googleapis.com/youtube/v3/${path}`, {
-    ...init,
-    headers: { ...(init.headers ?? {}), authorization: `Bearer ${token}`, "content-type": "application/json" },
-  });
+  const url = `https://www.googleapis.com/youtube/v3/${path}`;
+  try {
+    const r = await httpJson(url, { ...init, headers: { ...(init.headers ?? {}), authorization: `Bearer ${token}`, "content-type": "application/json" } });
+    await quotaAfter(init.method ?? "GET", url);
+    return r;
+  } catch (e) {
+    await quotaAfter(init.method ?? "GET", url, e);
+    throw e;
+  }
 }
 
 const ytUrl = (job: Pick<PublicationJob, "format">, id: string) =>
@@ -185,6 +207,7 @@ export const youtube: PlatformAdapter = {
         snippet: snippetBody(job),
         status: statusBody(job, scheduleNatively),
       };
+      await quotaGate();
       const res = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
         method: "POST",
         headers: {
@@ -195,7 +218,12 @@ export const youtube: PlatformAdapter = {
         },
         body: JSON.stringify(meta),
       });
-      if (!res.ok) throw classifyHttp(res, await res.text());
+      if (!res.ok) {
+        const err = classifyHttp(res, await res.text());
+        await quotaAfter("POST", "https://www.googleapis.com/upload/youtube/v3/videos", err);
+        throw err;
+      }
+      await quotaAfter("POST", "https://www.googleapis.com/upload/youtube/v3/videos");
       sessionUrl = res.headers.get("location")!;
       // Persist the session before streaming so a crash resumes instead of re-uploading.
       await saveState(job.id, { sessionUrl, scheduleNatively });
@@ -267,8 +295,10 @@ export const youtube: PlatformAdapter = {
     const when = publishAt
       ? `YouTube откроет ${new Date(publishAt).toLocaleString("ru-RU", { timeZone: job.timezone, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`
       : "без расписания на YouTube, откроется в слот";
+    // Waiting for the slot: one look per hour at most (each look is an API call; the Content ID check
+    // before opening is guardMainUploads' job), and right after the slot.
     if (Date.now() < dueAt)
-      return { status: "PROCESSING", externalId: id, externalUrl: url, recheckInSec: recheck((dueAt - Date.now()) / 1000 + 30), note: `Загружено закрытым, ${when}` };
+      return { status: "PROCESSING", externalId: id, externalUrl: url, recheckInSec: Math.max(60, Math.min(3600, Math.round((dueAt - Date.now()) / 1000 + 30))), note: `Загружено закрытым, ${when}` };
     // The slot has passed and the video is still private: try opening it through the API once.
     if (!state.apiOpenTried) {
       const meta = (job.meta ?? {}) as { madeForKids?: boolean; aiDisclosure?: boolean };
@@ -390,13 +420,17 @@ async function afterUpload(job: JobCtx, videoId: string, scheduledNatively: bool
 async function uploadThumbnail(job: JobCtx, videoId: string) {
   const { readCover } = await import("../covers");
   const buf = await readCover(job.coverKey!);
+  await quotaGate();
   const token = await ytAccessToken(job.account);
-  const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}`, {
+  const url = `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}`;
+  const res = await fetch(url, {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "image/jpeg" },
     body: new Uint8Array(buf),
   });
-  if (!res.ok) throw classifyHttp(res, await res.text());
+  const err = res.ok ? undefined : classifyHttp(res, await res.text());
+  await quotaAfter("POST", url, err);
+  if (err) throw err;
 }
 
 export function googleAuthUrl(state: string, codeChallenge: string) {

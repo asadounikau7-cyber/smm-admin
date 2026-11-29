@@ -4,12 +4,14 @@ import { DateTime } from "luxon";
 import type { Episode, Platform, SocialAccount } from "@prisma/client";
 import { db } from "./db";
 import { notify } from "./notify";
+import { audit } from "./audit";
 import { fmtLen, notAShort, queueAt, startSeriesTest } from "./seriesTest";
 import { adapterFor } from "./adapters";
 import { checkCompetition } from "./competition";
 import { env } from "./env";
 import { toLocal } from "./time";
 import { createVariants } from "./variants";
+import { quotaAllows, quotaPausedUntil } from "./ytQuota";
 
 /**
  * YouTube conveyor: test channels check new series every day at spread-out local times; series that pass
@@ -170,7 +172,8 @@ async function nextSeries(s: ConveyorSettings) {
     orderBy: [{ createdAt: "asc" }, { title: "asc" }],
     take: COMPETITION_CHECKS + 1,
   });
-  let checks = 0;
+  // Searches cost 100 units each: only while the day's units aren't needed for uploads.
+  let checks = (await quotaAllows("extra")) ? 0 : COMPETITION_CHECKS;
   for (const c of candidates) {
     if (c.ytCompetitionAt) return c;
     if (checks++ >= COMPETITION_CHECKS) return c; // quota: the rest are looked at next time
@@ -588,6 +591,8 @@ async function placeQueue(account: SocialAccount, times: string[], now: Date, cr
   });
   const byId = new Map(jobs.map((j) => [j.id, j]));
   const stuck = new Set<string>(); // uploaded videos YouTube wouldn't move: they stay where they are
+  // Moving an uploaded video costs 50 API units: not while the day's units are gone or nearly gone.
+  const canMove = !(await quotaPausedUntil(now)) && (await quotaAllows("test", now));
   const kind = (id: string | null) => {
     const j = id ? byId.get(id) : undefined;
     if (!j) return "none" as const;
@@ -596,7 +601,7 @@ async function placeQueue(account: SocialAccount, times: string[], now: Date, cr
     // A job the worker may already be sending (inside its adapter's lead time) stays put.
     const lead = Math.max(20, (adapterFor(account)?.leadMinutes(j) ?? 0) + 10);
     if (j.status === "QUEUED" && !j.externalId && j.scheduledAt.getTime() > now.getTime() + lead * 60_000) return "queued" as const;
-    if (j.status === "PROCESSING" && j.externalId && st.scheduledNatively && !st.manualOpen && j.scheduledAt.getTime() > now.getTime() + MOVE_UPLOADED_MIN * 60_000)
+    if (canMove && j.status === "PROCESSING" && j.externalId && st.scheduledNatively && !st.manualOpen && j.scheduledAt.getTime() > now.getTime() + MOVE_UPLOADED_MIN * 60_000)
       return "uploaded" as const;
     return "fixed" as const;
   };
@@ -621,6 +626,7 @@ async function placeQueue(account: SocialAccount, times: string[], now: Date, cr
           where: { id: job.id },
           data: { scheduledAt: slot, localTime: toLocal(slot, job.timezone), deadlineAt: new Date(slot.getTime() + env().CATCHUP_WINDOW_MIN * 60_000) },
         });
+        await audit("youtube.reschedule", "PublicationJob", job.id, null, { from: job.scheduledAt.toISOString(), to: slot.toISOString() });
         job.scheduledAt = slot;
       } catch (e) {
         await notify(`conveyor:${item.id}`, "conveyor", `@${account.handle}: YouTube не дал перенести «${item.series.title}»: ${(e as Error).message.slice(0, 150)}`, "/youtube");

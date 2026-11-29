@@ -50,7 +50,7 @@ describe("YouTube: opening a private upload at its slot", () => {
     const puts = fakeYouTube({ privacy: "private", publishAt: new Date(Date.now() + 3600_000).toISOString() });
     const out = await youtubeAdapter.reconcile(job({ scheduledAt: new Date(Date.now() + 3600_000) }), {});
     expect(out.status).toBe("PROCESSING");
-    expect(out.recheckInSec).toBe(900);
+    expect(out.recheckInSec).toBe(3600) // one look an hour while waiting for the slot (API units);
     expect(puts).toHaveLength(0);
   });
 

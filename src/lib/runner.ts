@@ -5,6 +5,10 @@ import { AdapterError, type Outcome } from "./adapters/types";
 import { validate } from "./validators";
 import { checkOutage, notify, resolveNotification } from "./notify";
 import { audit } from "./audit";
+import { isQuotaError, quotaAllows, quotaPausedUntil, quotaReset } from "./ytQuota";
+
+/** A few minutes after YouTube's daily reset, spread so the jobs don't all go at once. */
+const afterReset = (until: Date) => new Date(until.getTime() + (2 + Math.random() * 20) * 60_000);
 
 const LEASE_MS = 10 * 60_000;
 const MAX_ATTEMPTS = 6;
@@ -66,6 +70,15 @@ export async function runJob(jobId: string) {
   }
   const state = adapterState(job);
   const first = job.status === "QUEUED";
+  if (job.platform === "YOUTUBE") {
+    // No API units left today, or (for a new test upload) what is left is kept for the main channels.
+    const paused = await quotaPausedUntil();
+    const saveForMain = !paused && first && job.account.role === "TEST" && !(await quotaAllows("test"));
+    if (paused || saveForMain) {
+      await db.publicationJob.update({ where: { id: job.id }, data: { leaseUntil: null, nextAttemptAt: afterReset(paused ?? quotaReset()) } });
+      return;
+    }
+  }
   if (first) {
     const until = await uploadPauseUntil(job);
     if (until) {
@@ -124,6 +137,11 @@ async function applyOutcome(job: PublicationJob, out: Outcome) {
 }
 
 async function applyError(job: PublicationJob, err: AdapterError) {
+  // Out of API units: nothing is wrong with the job itself, so no attempt is spent; it goes on after the reset.
+  if (job.platform === "YOUTUBE" && err.kind === "RATE_LIMIT" && isQuotaError(err.message)) {
+    await db.publicationJob.update({ where: { id: job.id }, data: { leaseUntil: null, errorCode: err.kind, errorMessage: err.message.slice(0, 1000), nextAttemptAt: afterReset(quotaReset()) } });
+    return;
+  }
   const attempts = job.attemptCount + 1;
   const base = { leaseUntil: null, attemptCount: attempts, errorCode: err.kind, errorMessage: err.message.slice(0, 1000) };
   const link = `/publications?job=${job.id}`;
