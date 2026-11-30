@@ -5,7 +5,7 @@ import { db } from "./db";
  * public: private tests don't catch it, and each removal is a warning, then strikes, per channel.
  * Since 2026-11-26 (3 removals in a day) series with children in the story stay off public YouTube.
  */
-const CHILD = /\b(bab(y|ies)|son|sons|daughters?|dadd(y|ies)|dads?|mommy|mummy|kids?|child(ren)?|toddlers?|tots?|twins|triplets|quadruplets|quintuplets|little ones?|single (father|dad|mom|mother)|orphans?|newborns?|infants?|boy|schoolgirls?|schoolboys?)\b/i;
+const CHILD = /\b(bab(y|ies)|son|sons|daughters?|dadd(y|ies)|dads?|mommy|mummy|kids?|child(ren)?|toddlers?|tots?|twins|triplets|quadruplets|quintuplets|little (ones?|darlings?|girls?|princess(es)?|angels?|geniuses)|geniuses|single (father|dad|mom|mother)|orphans?|newborns?|infants?|boy|schoolgirls?|schoolboys?)\b/i;
 
 export const CHILD_SKIP = "Дети в сюжете";
 
