@@ -13,7 +13,8 @@ import { notify, resolveNotification } from "./notify";
  */
 const GB = 1024 ** 3;
 export const LOW_DISK = 5 * GB;
-const KEEP_MS = 2 * 86400_000;
+// A short grace period: a render can be uploaded again only while its job has no video id.
+const KEEP_MS = 12 * 3600_000;
 /** A job in one of these states without a video on the platform may still upload its file. */
 const OPEN: JobStatus[] = ["DRAFT", "BLOCKED", "QUEUED", "SENT", "PROCESSING", "ACTION_REQUIRED", "MANUALLY_SCHEDULED", "FAILED", "UNKNOWN"];
 
@@ -37,7 +38,7 @@ export async function diskUsage() {
 
 export const fmtGb = (bytes: number) => `${(bytes / GB).toFixed(1)} ГБ`;
 
-/** Renders whose videos are already out (or whose jobs were dropped), older than two days. */
+/** Renders whose videos are already out (or whose jobs were dropped), older than 12 hours. */
 export async function freeRenders(now = new Date()) {
   const old = new Date(now.getTime() - KEEP_MS);
   const versions = await db.assetVersion.findMany({

@@ -13,7 +13,7 @@ import { RENDERS_DIR } from "./renderStore";
  * Oldest files are dropped when the cache passes its size.
  */
 export const CACHE_DIR = process.env.B2_CACHE_DIR ?? path.join(RENDERS_DIR, "_b2cache");
-const MAX_BYTES = Number(process.env.B2_CACHE_GB ?? 8) * 1024 ** 3;
+const MAX_BYTES = Number(process.env.B2_CACHE_GB ?? 4) * 1024 ** 3;
 
 const inFlight = new Map<string, Promise<string>>();
 
