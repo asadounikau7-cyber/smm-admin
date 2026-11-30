@@ -129,6 +129,19 @@ function jitter(key: string, maxMin: number) {
   return (n % (2 * maxMin + 1)) - maxMin;
 }
 
+/**
+ * How busy a main channel is: episodes waiting in its line plus episodes already given a slot that
+ * hasn't come yet. Counting only the waiting ones made every channel look empty once the line was
+ * placed, and new series all went to the oldest channels (2026-11-30: UK and Velvet stood empty).
+ */
+export async function mainLoad(accountId: string, now = new Date()) {
+  const [waiting, booked] = await Promise.all([
+    db.channelQueueItem.count({ where: { accountId, jobId: null } }),
+    db.publicationJob.count({ where: { accountId, status: { in: ["QUEUED", "SENT", "PROCESSING"] }, scheduledAt: { gt: now } } }),
+  ]);
+  return waiting + booked;
+}
+
 /** Main-channel slots booked ahead, in days: for one geo, or (no geo) for all main channels together. */
 export async function backlogDays(geo: Geo | null, s: ConveyorSettings) {
   const mains = await channels("MAIN", geo ?? undefined);
@@ -309,7 +322,7 @@ export async function enqueueMain(seriesId: string) {
   // Already lined up on a main channel, or already out on one (e.g. launched before the conveyor): leave it.
   if (await db.channelQueueItem.findFirst({ where: { seriesId, account: { role: "MAIN", platform: "YOUTUBE" } } })) return [];
   if (await alreadyOnMain(seriesId)) return [];
-  const load = await Promise.all(mains.map(async (m) => ({ m, n: await db.channelQueueItem.count({ where: { accountId: m.id, jobId: null } }) })));
+  const load = await Promise.all(mains.map(async (m) => ({ m, n: await mainLoad(m.id) })));
   const target = load.sort((x, y) => x.n - y.n)[0].m;
   // Mains are Shorts channels: a series with an episode YouTube would make a regular video stays off them.
   const long = await longEpisode(eps, target);
@@ -338,7 +351,7 @@ export async function rebalanceMain() {
   if (mains.length < 2) return 0;
   let moved = 0;
   for (let guard = 0; guard < 300; guard++) {
-    const load = await Promise.all(mains.map(async (m) => ({ m, n: await db.channelQueueItem.count({ where: { accountId: m.id, jobId: null } }) })));
+    const load = await Promise.all(mains.map(async (m) => ({ m, n: await mainLoad(m.id) })));
     let didMove = false;
     for (const src of [...load].sort((a, b) => b.n - a.n)) {
       const last = await db.channelQueueItem.findFirst({ where: { accountId: src.m.id }, orderBy: { position: "desc" }, include: { series: { select: { allowedGeos: true } } } });

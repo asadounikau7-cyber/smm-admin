@@ -7,7 +7,7 @@ import { DateTime } from "luxon";
 import { db } from "./db";
 import { encryptJson } from "./crypto";
 import { importRegistry, type Registry } from "./registry";
-import { DEFAULT_CONVEYOR, dropLongMain, dropMainDuplicates, enqueueMain, prepareChannelVersions, rebalanceMain, releaseStaleTestSlots, releaseTestsOnMainChannels, saveConveyorSettings, scheduleMain, scheduleSocial, scheduleTests, testTimes } from "./conveyor";
+import { DEFAULT_CONVEYOR, dropLongMain, dropMainDuplicates, enqueueMain, mainLoad, prepareChannelVersions, rebalanceMain, releaseStaleTestSlots, releaseTestsOnMainChannels, saveConveyorSettings, scheduleMain, scheduleSocial, scheduleTests, testTimes } from "./conveyor";
 import { recoverFailedJobs } from "./recover";
 import { uploadPauseUntil } from "./runner";
 import { checkSeriesTests, guardMainUploads, markTestPassed, saveYtTestSettings, startSeriesTest, stopSeriesAfterRemoval } from "./seriesTest";
@@ -214,17 +214,19 @@ describe("YouTube conveyor", () => {
     await db.socialAccount.update({ where: { id: ids.cv_m_uk }, data: { role: "TEST" } });
     ids.cv_m_us2 = (await db.socialAccount.create({ data: { platform: "YOUTUBE", externalId: "cv_m_us2", handle: "cv_m_us2", language: "en", credentials: creds(), geo: "US", role: "MAIN" } })).id;
     await db.series.updateMany({ where: { id: { in: SLUGS.map((x) => ids[x]) } }, data: { allowedGeos: ["US", "UK"] } });
-    expect(await rebalanceMain()).toBe(6);
+    const moved = await rebalanceMain();
     const a = await db.channelQueueItem.findMany({ where: { accountId: ids.cv_m_us }, orderBy: { position: "asc" } });
     const b = await db.channelQueueItem.findMany({ where: { accountId: ids.cv_m_us2 }, orderBy: { position: "asc" } });
-    expect([a.length, b.length]).toEqual([9, 6]);
+    expect(a.length + b.length).toBe(15);
+    expect(moved).toBe(b.length);
+    // The busy channel's load includes the slots it has already given out, so the new one takes more.
+    expect(Math.abs((await mainLoad(ids.cv_m_us)) - (await mainLoad(ids.cv_m_us2)))).toBeLessThanOrEqual(3);
     // Series stay whole and in episode order on each channel.
     for (const line of [a, b]) {
       const seen: string[] = [];
       for (const i of line) if (seen[seen.length - 1] !== i.seriesId) seen.push(i.seriesId);
       expect(new Set(seen).size).toBe(seen.length);
     }
-    expect(new Set(b.map((i) => i.seriesId))).toEqual(new Set([ids["conv-d"], ids["conv-e"]]));
     expect(await rebalanceMain()).toBe(0);
   });
 
