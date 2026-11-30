@@ -6,7 +6,7 @@ import { recoverableWhere } from "@/lib/recover";
 import { studioEditUrl } from "@/lib/adapters/youtube";
 import { OverviewStats } from "@/components/overviewStats";
 import { SocialPlan } from "@/components/socialPlan";
-import { diskSpace, fmtGb, LOW_DISK } from "@/lib/diskCleanup";
+import { diskSpace, diskUsage, fmtGb, LOW_DISK } from "@/lib/diskCleanup";
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
   const sp = await searchParams;
@@ -40,6 +40,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sent = (c.PUBLISHED ?? 0) + (c.FAILED ?? 0) + (c.UNKNOWN ?? 0);
   const sync = lastSync?.value as { at?: string } | undefined;
   const disk = await diskSpace().catch(() => null);
+  const used = await diskUsage().catch(() => null);
 
   return (
     <div>
@@ -51,6 +52,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <Stat label="Доля подтверждённых" value={sent ? `${Math.round(((c.PUBLISHED ?? 0) / sent) * 100)}%` : "—"} />
         <Stat label="Синхронизация каталога" value={sync?.at ? new Date(sync.at).toLocaleString("ru-RU", { timeZone: "America/Winnipeg", dateStyle: "short", timeStyle: "short" }) : "не было"} />
         <Stat label="Место на сервере" value={disk ? `${fmtGb(disk.free)} из ${fmtGb(disk.total)}${disk.free < LOW_DISK ? " ⚠" : ""}` : "—"} />
+        {used && <div className="col-span-2 -mt-2 text-xs muted md:col-span-5">Версии видео и фильмы: {fmtGb(used.renders)} · кэш B2: {fmtGb(used.cache)}</div>}
       </div>
 
       <OverviewStats />

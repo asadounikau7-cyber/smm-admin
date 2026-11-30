@@ -22,6 +22,19 @@ export async function diskSpace(dir = RENDERS_DIR) {
   return { free: s.bavail * s.bsize, total: s.blocks * s.bsize };
 }
 
+/** Bytes in the files of one folder (not recursive). */
+async function folderBytes(dir: string) {
+  let total = 0;
+  for (const f of await readdir(dir).catch(() => [] as string[])) total += await stat(path.join(dir, f)).then((s) => (s.isFile() ? s.size : 0)).catch(() => 0);
+  return total;
+}
+
+/** What the app itself keeps on disk: rendered versions and films, and the B2 download cache. */
+export async function diskUsage() {
+  const [renders, cache] = await Promise.all([folderBytes(RENDERS_DIR), folderBytes(path.join(RENDERS_DIR, "_b2cache"))]);
+  return { renders, cache };
+}
+
 export const fmtGb = (bytes: number) => `${(bytes / GB).toFixed(1)} ГБ`;
 
 /** Renders whose videos are already out (or whose jobs were dropped), older than two days. */
