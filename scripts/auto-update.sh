@@ -11,4 +11,7 @@ echo "== $(date -u) updating $(git rev-parse --short HEAD) -> $(git rev-parse --
 git pull -q --ff-only origin main
 docker compose up -d --build
 docker image prune -f >/dev/null
+# Each build leaves its layers in the build cache; with several deploys a day it filled the disk (2026-11-30).
+docker builder prune -af --filter until=24h >/dev/null 2>&1 || true
+docker image prune -af --filter until=24h >/dev/null 2>&1 || true
 echo "== $(date -u) done"

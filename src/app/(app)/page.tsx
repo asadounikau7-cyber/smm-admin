@@ -6,6 +6,7 @@ import { recoverableWhere } from "@/lib/recover";
 import { studioEditUrl } from "@/lib/adapters/youtube";
 import { OverviewStats } from "@/components/overviewStats";
 import { SocialPlan } from "@/components/socialPlan";
+import { diskSpace, fmtGb, LOW_DISK } from "@/lib/diskCleanup";
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
   const sp = await searchParams;
@@ -38,16 +39,18 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const c = Object.fromEntries(counts.map((x) => [x.status, x._count])) as Record<string, number>;
   const sent = (c.PUBLISHED ?? 0) + (c.FAILED ?? 0) + (c.UNKNOWN ?? 0);
   const sync = lastSync?.value as { at?: string } | undefined;
+  const disk = await diskSpace().catch(() => null);
 
   return (
     <div>
       <PageHeader title="Обзор" />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
         <Stat label="В очереди" value={(c.QUEUED ?? 0) + (c.SENT ?? 0) + (c.PROCESSING ?? 0)} />
         <Stat label="Опубликовано за 7 дней" value={c.PUBLISHED ?? 0} />
         <Stat label="Доля подтверждённых" value={sent ? `${Math.round(((c.PUBLISHED ?? 0) / sent) * 100)}%` : "—"} />
         <Stat label="Синхронизация каталога" value={sync?.at ? new Date(sync.at).toLocaleString("ru-RU", { timeZone: "America/Winnipeg", dateStyle: "short", timeStyle: "short" }) : "не было"} />
+        <Stat label="Место на сервере" value={disk ? `${fmtGb(disk.free)} из ${fmtGb(disk.total)}${disk.free < LOW_DISK ? " ⚠" : ""}` : "—"} />
       </div>
 
       <OverviewStats />

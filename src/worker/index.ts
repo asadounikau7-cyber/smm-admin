@@ -14,6 +14,7 @@ import { markSpanishSeries } from "@/lib/language";
 import { agentRenderOnline, claimRender, getRenderMode, renderOnServer } from "@/lib/renderJobs";
 import { restartTest } from "@/lib/recover";
 import { quotaAllows, quotaPausedUntil } from "@/lib/ytQuota";
+import { cleanDisk, fmtGb } from "@/lib/diskCleanup";
 
 const TICK_MS = 15_000;
 let lastSync = 0;
@@ -121,6 +122,7 @@ let lastStats = 0;
 let lastPlaylists = 0;
 let lastFilms = 0;
 let lastGuard = 0;
+let lastDisk = 0;
 
 async function tick() {
   await heartbeat();
@@ -168,6 +170,12 @@ async function tick() {
   if (Date.now() - lastFilms > 5 * 60_000) {
     lastFilms = Date.now();
     for (const t of await runFilms().catch((e) => (console.error("[films]", e), [] as string[]))) console.log(`[films] ${t}`);
+  }
+  if (Date.now() - lastDisk > 60 * 60_000) {
+    lastDisk = Date.now();
+    await cleanDisk()
+      .then((r) => console.log(`[disk] freed ${r.files} files (${fmtGb(r.bytes)}), free ${fmtGb(r.free)} of ${fmtGb(r.total)}`))
+      .catch((e) => console.error("[disk]", e));
   }
   await maybeRender();
   await flushEmails().catch((e) => console.error("[mail]", e));
