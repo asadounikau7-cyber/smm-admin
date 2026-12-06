@@ -43,8 +43,17 @@ export async function freeRenders(now = new Date()) {
   const old = new Date(now.getTime() - KEEP_MS);
   const versions = await db.assetVersion.findMany({
     where: { createdAt: { lt: old }, asset: { objectKey: { startsWith: "local:renders/" }, variant: { not: "film" } } },
-    select: { id: true, versionKey: true, isCurrent: true, jobs: { select: { status: true, externalId: true } } },
+    select: {
+      id: true, versionKey: true, isCurrent: true,
+      jobs: { select: { status: true, externalId: true } },
+      asset: { select: { renderOf: { select: { episodeId: true, accountId: true } } } },
+    },
   });
+  // A channel's queue still holds the episode: the conveyor will hand this render to its next job
+  // (a cancelled or moved job leaves the item in line), so the file must stay.
+  const queued = new Set(
+    (await db.channelQueueItem.findMany({ select: { episodeId: true, accountId: true } })).map((q) => `${q.episodeId}|${q.accountId}`),
+  );
   // Films are freed by films.ts once published; never touch one that is still in the works.
   const films = new Set(
     (await db.compilation.findMany({ where: { assetVersionId: { not: null } }, select: { assetVersionId: true } })).map((c) => c.assetVersionId!),
@@ -56,6 +65,8 @@ export async function freeRenders(now = new Date()) {
     const open = v.jobs.some((j) => !j.externalId && OPEN.includes(j.status));
     // Not used by any job yet and still current: it waits for its slot.
     if (open || (!v.jobs.length && v.isCurrent)) continue;
+    const r = v.asset.renderOf;
+    if (v.isCurrent && r?.accountId && !v.jobs.some((j) => j.externalId) && queued.has(`${r.episodeId}|${r.accountId}`)) continue;
     const p = renderPath(v.versionKey);
     const size = await stat(p).then((s) => s.size).catch(() => 0);
     if (!size) continue;
@@ -76,8 +87,44 @@ export async function freeRenders(now = new Date()) {
   return { files, bytes };
 }
 
+/**
+ * Jobs that still have to upload a render whose file is gone (removed by an earlier cleanup) go back to the
+ * untouched episode, and the render is made again; the conveyor puts the new one back on a waiting job.
+ */
+export async function healMissingRenders(now = new Date()) {
+  const jobs = await db.publicationJob.findMany({
+    where: {
+      externalId: null,
+      status: { in: ["QUEUED", "FAILED"] },
+      scheduledAt: { gt: new Date(now.getTime() - 2 * 86400_000) },
+      assetVersion: { asset: { objectKey: { startsWith: "local:renders/" }, variant: { not: "film" } } },
+    },
+    select: { id: true, status: true, errorMessage: true, scheduledAt: true, assetVersion: { select: { versionKey: true, asset: { select: { renderOf: { select: { id: true, sourceVersionId: true } } } } } } },
+  });
+  let healed = 0;
+  for (const j of jobs) {
+    const variant = j.assetVersion?.asset.renderOf;
+    if (!variant || (await stat(renderPath(j.assetVersion!.versionKey)).then(() => true, () => false))) continue;
+    const failedOnFile = j.status === "FAILED" && /ENOENT/.test(j.errorMessage ?? "");
+    if (j.status === "FAILED" && !failedOnFile) continue;
+    // A failed job whose slot is still ahead goes back in line; a past one waits for «Повторить».
+    const requeue = failedOnFile && j.scheduledAt > now;
+    await db.publicationJob.update({
+      where: { id: j.id },
+      data: { assetVersionId: variant.sourceVersionId, rowVersion: { increment: 1 },
+        ...(requeue ? { status: "QUEUED", errorCode: null, errorMessage: null, attemptCount: 0, nextAttemptAt: null } : {}),
+      },
+    });
+    await db.videoVariant.update({ where: { id: variant.id }, data: { status: "PENDING", attempts: 0, error: null, leaseUntil: null } });
+    healed++;
+  }
+  return healed;
+}
+
 /** Hourly: frees renders, shrinks the B2 cache when space is low, warns on the dashboard. */
 export async function cleanDisk(now = new Date()) {
+  const healed = await healMissingRenders(now);
+  if (healed) console.log(`[disk] ${healed} jobs had lost their render: back to the original, render queued again`);
   const freed = await freeRenders(now);
   let space = await diskSpace();
   if (space.free < LOW_DISK) {
