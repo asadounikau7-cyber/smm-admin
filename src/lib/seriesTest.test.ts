@@ -115,7 +115,7 @@ describe("YouTube series test", () => {
     expect(s.stage).toBe("TEST_FAILED");
     expect(s.testNote).toMatch(/Заблокирован в 3 странах/);
     expect(s.launchJobId).toBeNull();
-    expect(await db.notification.findUnique({ where: { dedupKey: `series-test:${s1.id}` } })).not.toBeNull();
+    expect(await db.notification.findUnique({ where: { dedupKey: `series-test:${s1.id}` } })).toBeNull(); // routine: no alert
     await db.notification.deleteMany({ where: { dedupKey: { startsWith: "series-test:" } } });
   });
   it("a passed series whose test video later gets 18+ is taken back as failed", async () => {

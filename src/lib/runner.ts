@@ -183,6 +183,8 @@ async function applyError(job: PublicationJob, err: AdapterError) {
     if (stopped) return; // the series alert already says it all (and goes out by email at once)
   }
   const label = status === "UNKNOWN" ? "Результат публикации неизвестен, проверьте вручную" : status === "FAILED" ? "Ошибка публикации" : "Отклонено площадкой";
+  // A private test upload that fails only makes its series fail the test; that is not something to act on.
+  if ((job.meta as { purpose?: string } | null)?.purpose === "test" && status !== "UNKNOWN") return;
   await notify(`job:${job.id}`, err.kind.toLowerCase(), `${label}: ${err.message.slice(0, 200)}`, link);
 }
 

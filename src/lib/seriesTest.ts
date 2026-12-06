@@ -253,8 +253,8 @@ export async function markTestFailed(seriesId: string, note: string, userId?: st
     where: { status: "QUEUED", externalId: null, AND: [{ meta: { path: ["seriesId"], equals: seriesId } }, { meta: { path: ["purpose"], equals: "test" } }] },
     data: { status: "CANCELLED" },
   });
-  await audit("series.test.failed", "Series", seriesId, userId ?? null, { note });
-  await notify(`series-test:${seriesId}`, "series-test", `«${series.title}» не прошёл тест на YouTube: ${note.slice(0, 150)}`, `/catalog?series=${seriesId}`);
+  // A failed test is routine (about a quarter of series): the catalog and the test stats show it, no alert.
+  await audit("series.test.failed", "Series", seriesId, userId ?? null, { note: `${series.title}: ${note}` });
 }
 
 /** Worker: follows every series in testing and decides when YouTube's verdict is in. */

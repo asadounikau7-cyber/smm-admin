@@ -416,6 +416,18 @@ export async function resolveNotificationAction(f: FormData) {
   revalidatePath("/");
 }
 
+/** «Скрыть всё»: every alert and every listed exception is marked seen. Nothing on the platforms changes. */
+export async function dismissAllAction() {
+  const u = await requireUser();
+  const notes = await db.notification.updateMany({ where: { resolved: false }, data: { resolved: true } });
+  const jobs = await db.publicationJob.updateMany({
+    where: { status: { in: ["ACTION_REQUIRED", "FAILED", "UNKNOWN", "CANCEL_PENDING"] }, OR: [{ errorCode: null }, { errorCode: { notIn: ["MANUAL", "DISMISSED"] } }] },
+    data: { errorCode: "DISMISSED" },
+  });
+  await audit("issues.dismissed_all", "Notification", null, u.id, { notes: notes.count, jobs: jobs.count });
+  revalidatePath("/");
+}
+
 /** Takes a job off «Очередь исключений» once a person has seen it. Nothing on the platform changes. */
 export async function dismissIssueAction(f: FormData) {
   const u = await requireUser();
