@@ -133,6 +133,7 @@ export async function saveConveyorSettingsAction(f: FormData) {
     testEpisodes: num("testEpisodes", 1, 10, cur.testEpisodes),
     backlogDays: num("backlogDays", 1, 60, cur.backlogDays),
     channelVersions: f.get("channelVersions") === "on",
+    mainMaxViews: f.has("mainMaxViews") ? num("mainMaxViews", 0, 100_000_000, cur.mainMaxViews) : cur.mainMaxViews,
   };
   if (!v.testSlots.length || !v.mainSlots.length) redirect("/settings?err=" + encodeURIComponent(`Укажите слоты в формате 11:00, 15:00 в пределах ${WINDOW.from}–${WINDOW.to}`));
   await saveConveyorSettings(v);

@@ -800,7 +800,10 @@ export async function ytBiggestNamesake(account: SocialAccount, name: string) {
   if (!ids.length || !want.size) return { views: 0, top: null as string | null };
   const { body: st } = await api(account, `videos?part=snippet,statistics&id=${ids.join(",")}`);
   let best = { views: 0, top: null as string | null };
+  // Our own channels' uploads of the story don't count as someone else showing it.
+  const ours = new Set((await db.socialAccount.findMany({ where: { platform: "YOUTUBE" }, select: { externalId: true } })).map((a) => a.externalId));
   for (const v of st.items ?? []) {
+    if (ours.has(v.snippet?.channelId)) continue;
     const have = nameWords(`${v.snippet?.title ?? ""}`);
     const hit = [...want].filter((w) => have.has(w)).length / want.size;
     const views = Number(v.statistics?.viewCount ?? 0);

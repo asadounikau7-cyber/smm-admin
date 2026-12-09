@@ -1,7 +1,7 @@
 import { dropChildSeries } from "./childSafety";
 import { createHash } from "node:crypto";
 import { DateTime } from "luxon";
-import type { Episode, Platform, SocialAccount } from "@prisma/client";
+import type { Episode, Platform, Series, SocialAccount } from "@prisma/client";
 import { db } from "./db";
 import { notify } from "./notify";
 import { audit } from "./audit";
@@ -58,6 +58,11 @@ export type ConveyorSettings = {
   filmAsap: boolean;
   /** Skip catalog series whose name already has a YouTube video with this many views (0 = off) */
   competitionMaxViews: number;
+  /**
+   * Main channels take only stories YouTube doesn't already show: a series goes there only when the biggest
+   * video carrying its name has fewer views than this (0 = off). Waiting series above it leave the line.
+   */
+  mainMaxViews: number;
   /** Local times on each TikTok / Instagram account (passed series go there too, one account per platform) */
   socialSlots: string[];
 };
@@ -77,6 +82,7 @@ export const DEFAULT_CONVEYOR: ConveyorSettings = {
   filmSlot: "19:30",
   filmAsap: false,
   competitionMaxViews: 300_000,
+  mainMaxViews: 0,
   socialSlots: ["10:00", "15:00", "20:00"],
 };
 
@@ -307,6 +313,32 @@ export async function scheduleTests(now = new Date()) {
 
 // ---------- main channels ----------
 
+/** YouTube searches for main-channel uniqueness: 100 units each, so few a day and only while units are spare. */
+const UNIQUE_CHECKS_PER_DAY = 30;
+async function uniqueCheckAllowed() {
+  if (!(await quotaAllows("extra"))) return false;
+  const done = await db.series.count({ where: { ytCompetitionAt: { gt: new Date(Date.now() - 24 * 3600_000) } } });
+  return done < UNIQUE_CHECKS_PER_DAY;
+}
+
+/**
+ * True when the series may go on a main channel under «only unique stories»; null when it isn't known yet
+ * (not searched, and no search allowed right now).
+ */
+export async function uniqueEnough(series: Pick<Series, "id" | "title" | "ytCompetition" | "ytCompetitionAt">, max: number): Promise<boolean | null> {
+  if (!max) return true;
+  let views = series.ytCompetitionAt ? series.ytCompetition : null;
+  if (views === null) {
+    if (!(await uniqueCheckAllowed())) return null;
+    views = await checkCompetition(series).catch((e) => {
+      console.warn(`[unique] ${series.title}: ${(e as Error).message}`);
+      return null;
+    });
+    if (views === null) return null;
+  }
+  return views < max;
+}
+
 /**
  * Puts the first N episodes of a passed series in line on ONE main channel: the least busy of all
  * main channels whose geo the series may play in. A series never goes to two main channels.
@@ -322,6 +354,8 @@ export async function enqueueMain(seriesId: string) {
   // Already lined up on a main channel, or already out on one (e.g. launched before the conveyor): leave it.
   if (await db.channelQueueItem.findFirst({ where: { seriesId, account: { role: "MAIN", platform: "YOUTUBE" } } })) return [];
   if (await alreadyOnMain(seriesId)) return [];
+  // Only stories YouTube doesn't already show; an unknown one waits for its search (backfill retries).
+  if ((await uniqueEnough(series, s.mainMaxViews)) !== true) return [];
   const load = await Promise.all(mains.map(async (m) => ({ m, n: await mainLoad(m.id) })));
   const target = load.sort((x, y) => x.n - y.n)[0].m;
   // Mains are Shorts channels: a series with an episode YouTube would make a regular video stays off them.
@@ -421,6 +455,34 @@ export async function dropForeignMain(now = new Date()) {
       await db.publicationJob.update({ where: { id: j.id }, data: { status: j.externalId ? "CANCEL_PENDING" : "CANCELLED", nextAttemptAt: null } });
     await db.channelQueueItem.delete({ where: { id: i.id } });
     dropped.add(`${i.series.title} (${i.series.contentLang})`);
+  }
+  return [...dropped];
+}
+
+/**
+ * «Only unique stories» on main channels: waiting series whose name YouTube already shows with too many
+ * views leave the line (their not-uploaded jobs are cancelled). Unknown ones are searched a few a day,
+ * nearest first. Uploads already made stay: the upload is spent and the check comes after.
+ */
+export async function dropCrowdedMain(now = new Date()) {
+  const { mainMaxViews: max } = await getConveyorSettings();
+  if (!max) return [];
+  const items = await db.channelQueueItem.findMany({
+    where: { account: { role: "MAIN", platform: "YOUTUBE", status: "ACTIVE" } },
+    include: { series: { select: { id: true, title: true, ytCompetition: true, ytCompetitionAt: true } } },
+    orderBy: { position: "asc" },
+  });
+  const jobs = new Map((await db.publicationJob.findMany({ where: { id: { in: items.map((i) => i.jobId).filter(Boolean) as string[] } } })).map((j) => [j.id, j]));
+  const verdict = new Map<string, boolean | null>();
+  const dropped = new Set<string>();
+  for (const i of items) {
+    const j = i.jobId ? jobs.get(i.jobId) : null;
+    if (j && (j.externalId || !["QUEUED", "DRAFT", "BLOCKED", "FAILED", "ACTION_REQUIRED"].includes(j.status))) continue;
+    if (!verdict.has(i.seriesId)) verdict.set(i.seriesId, await uniqueEnough(i.series, max));
+    if (verdict.get(i.seriesId) !== false) continue;
+    if (j) await db.publicationJob.update({ where: { id: j.id }, data: { status: "CANCELLED", nextAttemptAt: null } });
+    await db.channelQueueItem.delete({ where: { id: i.id } });
+    dropped.add(`${i.series.title} (${i.series.ytCompetition} просм. на YouTube)`);
   }
   return [...dropped];
 }
@@ -579,6 +641,7 @@ export async function scheduleMain(now = new Date()) {
   for (const t of await dropLongMain()) console.log(`[conveyor] not a Short, dropped: ${t}`);
   for (const t of await dropForeignMain(now)) console.log(`[conveyor] not English, dropped: ${t}`);
   for (const t of await dropChildSeries(now)) console.log(`[conveyor] children in the story, off YouTube: ${t}`);
+  for (const t of await dropCrowdedMain(now)) console.log(`[conveyor] already on YouTube, dropped: ${t}`);
   await rebalanceMain();
   const pv = s.channelVersions ? await prepareChannelVersions() : { made: 0, attached: 0 };
   if (pv.made || pv.attached) console.log(`[conveyor] channel versions: ${pv.made} new, ${pv.attached} attached`);

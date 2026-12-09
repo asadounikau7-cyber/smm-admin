@@ -125,6 +125,10 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <input name="testEpisodes" type="number" min={1} max={10} defaultValue={conv.testEpisodes} className="input" />
           </div>
           <div>
+            <label className="label">На боевые — только сериалы, которых нет на YouTube: самый большой чужой ролик с этим названием меньше, просмотров (0 — выключено)</label>
+            <input name="mainMaxViews" type="number" min={0} defaultValue={conv.mainMaxViews} className="input" />
+          </div>
+          <div>
             <label className="label">Пауза тестов, если боевые расписаны дальше чем на, дней</label>
             <input name="backlogDays" type="number" min={1} defaultValue={conv.backlogDays} className="input" />
           </div>
