@@ -225,12 +225,13 @@ export async function markTestPassed(seriesId: string, note: string, userId?: st
   });
   await resolveNotification(`series-test:${seriesId}`);
   await audit("series.test.passed", "Series", seriesId, userId ?? null, { note, geos });
-  if ((await getConveyorSettings()).enabled && geos.length) {
-    const placed = await enqueueMain(seriesId);
-    if (placed.length) {
-      await db.series.update({ where: { id: seriesId }, data: { testNote: `${note}. В очереди: ${placed.map((p) => `@${p.handle}`).join(", ")}` } });
-      return;
-    }
+  if ((await getConveyorSettings()).enabled) {
+    const placed = geos.length ? await enqueueMain(seriesId) : [];
+    if (placed.length) await db.series.update({ where: { id: seriesId }, data: { testNote: `${note}. В очереди: ${placed.map((p) => `@${p.handle}`).join(", ")}` } });
+    // With the conveyor on, a series it didn't line up (long episodes → films only, already out, no channel
+    // free) is left to the conveyor and the films. The old one-channel launch put it on the launch channel
+    // from the test settings, which was DramaFlix: after DramaFlix was removed every such pass raised an alert.
+    return;
   }
   const job = series.testJobId ? await db.publicationJob.findUnique({ where: { id: series.testJobId } }) : null;
   const launchAccountId = ((job?.meta ?? {}) as { launchAccountId?: string | null }).launchAccountId ?? (await getYtTestSettings()).launchAccountId;
