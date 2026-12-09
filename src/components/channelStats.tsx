@@ -15,12 +15,18 @@ export async function loadChannelStats() {
   const today = DateTime.now().setZone(tz).startOf("day");
   const accounts = await db.socialAccount.findMany({ where: { platform: "YOUTUBE" }, orderBy: [{ role: "asc" }, { geo: "asc" }, { createdAt: "asc" }] });
   const stats = await db.channelStat.findMany({ where: { day: { gte: today.minus({ days: 8 }).toISODate()! } }, orderBy: { day: "asc" } });
-  const rows = accounts
+  const withData = accounts
     .map((a) => {
       const list = stats.filter((s) => s.accountId === a.id);
       return { a, list, last: list[list.length - 1], prev: list.length > 1 ? list[list.length - 2] : null };
     })
     .filter((r) => r.last);
+  // A channel YouTube no longer answers for (removed, disconnected, switched off) keeps its last snapshot
+  // forever; counting it would show old numbers and old gains as today's. It is listed apart instead.
+  const fresh2d = today.minus({ days: 1 }).toISODate()!;
+  const live = (r: (typeof withData)[number]) => r.a.status === "ACTIVE" && r.last.day >= fresh2d;
+  const rows = withData.filter(live);
+  const gone = withData.filter((r) => !live(r) && r.a.role === "MAIN").map((r) => ({ handle: r.a.handle, day: r.last.day, views: r.last.views }));
   // «Новых за сутки» from our own publications, not from snapshot differences: a snapshot can be hours old
   // (API quota) and closing a video lowers the public count, so the difference undercounted new releases.
   const now = new Date();
@@ -31,12 +37,12 @@ export async function loadChannelStats() {
   });
   const fresh = new Map(published.map((p) => [p.accountId, p._count._all]));
   const takenAt = rows.reduce<Date | null>((t, r) => (!t || r.last.takenAt > t ? r.last.takenAt : t), null);
-  return { tz, today, rows: rows.map((r) => ({ ...r, fresh: fresh.get(r.a.id) ?? 0 })), takenAt };
+  return { tz, today, rows: rows.map((r) => ({ ...r, fresh: fresh.get(r.a.id) ?? 0 })), takenAt, gone };
 }
 
 /** The summary table: shown on «Статистика» (all channels) and «Обзор» (main channels only). */
 export async function ChannelStatsTable({ mainOnly = false }: { mainOnly?: boolean }) {
-  const { rows: all } = await loadChannelStats();
+  const { rows: all, gone } = await loadChannelStats();
   const rows = mainOnly ? all.filter((r) => r.a.role === "MAIN") : all;
   if (!rows.length) return <div className="card p-4 text-sm muted">Снимков статистики пока нет: первый появится в течение часа.</div>;
   const sum = (k: "subscribers" | "views" | "likes" | "comments" | "publicVideos") => rows.filter((r) => r.a.role === "MAIN").reduce((t, r) => t + r.last[k], 0);
@@ -105,6 +111,12 @@ export async function ChannelStatsTable({ mainOnly = false }: { mainOnly?: boole
           </tr>
         </tbody>
       </table>
+      {gone.length > 0 && (
+        <p className="px-4 py-2 text-xs muted">
+          Не считаются (YouTube не отдаёт данные: канал удалён или отключён):{" "}
+          {gone.map((g) => `@${g.handle} — ${n(g.views)} просм. на ${DateTime.fromISO(g.day).setLocale("ru").toFormat("d LLL")}`).join("; ")}.
+        </p>
+      )}
     </section>
   );
 }
