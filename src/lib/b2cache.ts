@@ -2,7 +2,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { mkdir, readdir, rename, rm, stat, utimes } from "node:fs/promises";
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { RENDERS_DIR } from "./renderStore";
 
@@ -14,6 +14,33 @@ import { RENDERS_DIR } from "./renderStore";
  */
 export const CACHE_DIR = process.env.B2_CACHE_DIR ?? path.join(RENDERS_DIR, "_b2cache");
 const MAX_BYTES = Number(process.env.B2_CACHE_GB ?? 4) * 1024 ** 3;
+
+const STALL_MS = 3 * 60_000;
+
+/**
+ * Fails a download that stops sending data: a stalled connection to B2 otherwise waits forever, and on
+ * 2026-12-06..09 one such wait held the film builder, so no film was built for three days.
+ */
+function stallGuard(ms: number) {
+  let timer: NodeJS.Timeout | undefined;
+  const t: Transform = new Transform({
+    transform(chunk, _enc, cb) {
+      arm();
+      cb(null, chunk);
+    },
+    flush(cb) {
+      clearTimeout(timer);
+      cb();
+    },
+  });
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => t.destroy(new Error(`Скачивание из B2 остановилось: нет данных ${Math.round(ms / 60_000)} мин`)), ms);
+  };
+  arm();
+  t.on("close", () => clearTimeout(timer));
+  return t;
+}
 
 const inFlight = new Map<string, Promise<string>>();
 
@@ -46,7 +73,7 @@ export async function cacheFile(objectKey: string, versionKey: string, open: () 
     await mkdir(CACHE_DIR, { recursive: true });
     const tmp = `${p}.${process.pid}.${Date.now()}.part`;
     try {
-      await pipeline(await open(), createWriteStream(tmp));
+      await pipeline(await open(), stallGuard(STALL_MS), createWriteStream(tmp));
       await rename(tmp, p);
     } catch (e) {
       await rm(tmp, { force: true });
