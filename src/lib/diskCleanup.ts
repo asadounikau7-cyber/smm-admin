@@ -52,7 +52,7 @@ export async function freeRenders(now = new Date()) {
   // A channel's queue still holds the episode: the conveyor will hand this render to its next job
   // (a cancelled or moved job leaves the item in line), so the file must stay.
   const queued = new Set(
-    (await db.channelQueueItem.findMany({ select: { episodeId: true, accountId: true } })).map((q) => `${q.episodeId}|${q.accountId}`),
+    (await db.channelQueueItem.findMany({ where: { account: { status: "ACTIVE" } }, select: { episodeId: true, accountId: true } })).map((q) => `${q.episodeId}|${q.accountId}`),
   );
   // Films are freed by films.ts once published; never touch one that is still in the works.
   const films = new Set(
