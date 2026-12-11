@@ -154,7 +154,10 @@ async function tick() {
   }
   // Channel numbers: hourly, so the morning report and the Stats page are fresh.
   // Extras (stats, playlists, comments) only while the day's API units aren't needed for uploads.
-  if (Date.now() - lastStats > 60 * 60_000 && (await quotaAllows("extra"))) {
+  // Once searches and playlists have used the extras' share, the numbers still refresh every 3 h (about
+  // 70 units a pass), so the morning report isn't a day old.
+  const statsGap = Date.now() - lastStats;
+  if ((statsGap > 60 * 60_000 && (await quotaAllows("extra"))) || (statsGap > 3 * 3600_000 && (await quotaAllows("test")))) {
     lastStats = Date.now();
     await collectChannelStats().then((n) => console.log(`[stats] ${n} channels`)).catch((e) => console.error("[stats]", e));
   }
