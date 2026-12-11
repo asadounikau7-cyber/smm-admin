@@ -8,7 +8,7 @@ import { run } from "./media";
 const dir = await mkdtemp(path.join(tmpdir(), "films-"));
 process.env.RENDERS_DIR = path.join(dir, "renders");
 const { db } = await import("./db");
-const { buildFilm, filmMeta, clock, scheduleFilms, settleFilms, testFilms } = await import("./films");
+const { buildFilm, filmMeta, clock, scheduleFilms, settleFilms, testFilms, attempts, retryOrFail } = await import("./films");
 const { encryptJson } = await import("./crypto");
 const { DEFAULT_CONVEYOR, saveConveyorSettings } = await import("./conveyor");
 
@@ -131,6 +131,19 @@ describe("films", () => {
     await db.compilation.update({ where: { id: comp.id }, data: { status: "PASSED" } });
     const again = await scheduleFilms(now);
     expect(again.every((t) => !t.includes("2026-12-04T00:30"))).toBe(true);
+  });
+
+  it("a build that keeps failing is retried twice, then fails for good with the reason", () => {
+    expect(attempts("Собирается")).toBe(0);
+    expect(attempts("Повторная сборка")).toBe(0);
+    const first = retryOrFail(attempts("Собирается: серия 1 из 5"), "ffmpeg, серия 1: killed");
+    expect(first).toEqual({ status: "QUEUED", note: "Повтор 1: ffmpeg, серия 1: killed" });
+    expect(attempts(first.note)).toBe(1);
+    // While building, the note keeps the try number; a hang is counted from it.
+    expect(attempts("Собирается (попытка 2): серия 1 из 5")).toBe(1);
+    const second = retryOrFail("Собирается (попытка 2): серия 1 из 5", "сборка зависла");
+    expect(second.status).toBe("QUEUED");
+    expect(retryOrFail(attempts(second.note), "ffmpeg, серия 1: killed")).toEqual({ status: "FAILED", note: "Не собрался 3 раза: ffmpeg, серия 1: killed" });
   });
 
   it("title says full series and the description carries the chapters", () => {

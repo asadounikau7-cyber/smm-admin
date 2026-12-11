@@ -176,7 +176,7 @@ export async function buildFilm(id: string, language = "en", maxSec?: number) {
   const tmp = renderPath(`${base}.part.mp4`);
   try {
     for (const [i, f] of files.entries()) {
-      await db.compilation.update({ where: { id }, data: { note: `Собирается: серия ${i + 1} из ${files.length}` } });
+      await db.compilation.update({ where: { id }, data: { note: `${comp.note?.startsWith("Собирается") ? comp.note : "Собирается"}: серия ${i + 1} из ${files.length}` } });
       chapters.push({ season: f.ep.season, number: f.ep.number, at });
       const url = await mediaUrl(f.asset, f.version, 6 * 3600, { internal: true, download: true });
       if (!mixed) {
@@ -234,6 +234,22 @@ export async function buildFilm(id: string, language = "en", maxSec?: number) {
   await audit("film.built", "Compilation", id, null, { series: comp.series.title, episodes: files.length, durationSec: p.durationSec, size });
 }
 
+/** Failed build attempts so far, read back from the note ("Повтор 2: …"). */
+export function attempts(note: string | null | undefined) {
+  const m = note?.match(/^(?:Повтор (\d+):|Собирается \(попытка (\d+)\))/);
+  return m ? Number(m[1] ?? Number(m[2]) - 1) : 0;
+}
+
+export const MAX_BUILD_TRIES = 3;
+
+/** After a failed try: back to the line with the reason, or failed for good on the last try. */
+export function retryOrFail(triesOrNote: number | string | null | undefined, msg: string) {
+  const done = (typeof triesOrNote === "number" ? triesOrNote : attempts(triesOrNote)) + 1;
+  return done >= MAX_BUILD_TRIES
+    ? { status: "FAILED" as const, note: `Не собрался ${done} раза: ${msg}`.slice(0, 500) }
+    : { status: "QUEUED" as const, note: `Повтор ${done}: ${msg}`.slice(0, 500) };
+}
+
 let building: Promise<void> | null = null;
 let buildingSince = 0;
 
@@ -254,24 +270,24 @@ export async function maybeBuildFilm() {
   }
   if (building) return null;
   const hung = await db.compilation.findMany({ where: { status: "BUILDING", updatedAt: { lt: new Date(Date.now() - BUILD_TIMEOUT_MS - 10 * 60_000) } }, select: { id: true, note: true } });
-  for (const h of hung) {
-    // The second hang of the same film fails it instead of blocking the line again.
-    const again = h.note?.startsWith("Повтор: сборка зависла");
-    await db.compilation.update({ where: { id: h.id }, data: again ? { status: "FAILED", note: "Сборка зависла дважды" } : { status: "QUEUED", note: "Повтор: сборка зависла" } });
-  }
+  for (const h of hung) await db.compilation.update({ where: { id: h.id }, data: retryOrFail(h.note, "сборка зависла") });
   if (await db.compilation.findFirst({ where: { status: "BUILDING" } })) return null;
-  const next = await db.compilation.findFirst({ where: { status: "QUEUED" }, orderBy: { createdAt: "asc" }, include: { series: { select: { title: true } } } });
+  // Least recently tried first: a film that just failed goes behind the others instead of holding the line.
+  const next = await db.compilation.findFirst({ where: { status: "QUEUED" }, orderBy: [{ updatedAt: "asc" }, { createdAt: "asc" }], include: { series: { select: { title: true } } } });
   if (!next) return null;
   const { mains } = await filmAccounts();
-  await db.compilation.update({ where: { id: next.id }, data: { status: "BUILDING", note: "Собирается" } });
+  const tries = attempts(next.note);
+  await db.compilation.update({ where: { id: next.id }, data: { status: "BUILDING", note: tries ? `Собирается (попытка ${tries + 1})` : "Собирается" } });
   const maxSec = (await longUploadsAllowed(mains)) ? undefined : UNVERIFIED_MAX_SEC;
   buildingSince = Date.now();
   const mine = (building = buildFilm(next.id, (mains[0]?.language || "en").toLowerCase(), maxSec)
     .catch(async (e) => {
       const msg = (e as Error).message.slice(0, 500);
       console.error(`[films] build ${next.series.title}: ${msg}`);
-      // A lack of disk space is temporary; anything else about the files is not.
-      await db.compilation.update({ where: { id: next.id }, data: e instanceof FilmError ? { status: "FAILED", note: msg } : { status: "QUEUED", note: `Повтор: ${msg}` } });
+      // A problem with the files is final; disk space waits as long as it takes; anything else (a download,
+      // ffmpeg) gets 3 tries, so one film that never builds can't hold every film after it.
+      const data = e instanceof FilmError ? { status: "FAILED" as const, note: msg } : /Мало места/.test(msg) ? { status: "QUEUED" as const, note: msg } : retryOrFail(tries, msg);
+      await db.compilation.update({ where: { id: next.id }, data });
     })
     .finally(() => {
       if (building === mine) building = null;
