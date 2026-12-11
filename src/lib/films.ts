@@ -252,6 +252,7 @@ export function retryOrFail(triesOrNote: number | string | null | undefined, msg
 
 let building: Promise<void> | null = null;
 let buildingSince = 0;
+let buildingId = "";
 
 /** True when every film channel is phone-verified (YouTube takes uploads over 15 minutes). Unknown counts as no. */
 export async function longUploadsAllowed(mains: SocialAccount[]) {
@@ -267,11 +268,17 @@ export async function maybeBuildFilm() {
   if (building && Date.now() - buildingSince > BUILD_TIMEOUT_MS + 10 * 60_000) {
     console.error("[films] build hung, moving on");
     building = null;
+    const h = await db.compilation.findUnique({ where: { id: buildingId }, select: { status: true, note: true } });
+    if (h?.status === "BUILDING") await db.compilation.update({ where: { id: buildingId }, data: retryOrFail(h.note, "сборка зависла") });
   }
   if (building) return null;
-  const hung = await db.compilation.findMany({ where: { status: "BUILDING", updatedAt: { lt: new Date(Date.now() - BUILD_TIMEOUT_MS - 10 * 60_000) } }, select: { id: true, note: true } });
-  for (const h of hung) await db.compilation.update({ where: { id: h.id }, data: retryOrFail(h.note, "сборка зависла") });
-  if (await db.compilation.findFirst({ where: { status: "BUILDING" } })) return null;
+  // Builds run only inside this worker. A BUILDING film it isn't building was cut off by a restart (every
+  // deploy restarts the worker): it starts over now instead of blocking the line for 3 hours. Not the film's
+  // fault, so the try isn't counted.
+  for (const o of await db.compilation.findMany({ where: { status: "BUILDING" }, select: { id: true, note: true } })) {
+    const tries = attempts(o.note);
+    await db.compilation.update({ where: { id: o.id }, data: { status: "QUEUED", note: tries ? `Повтор ${tries}: сборка прервана перезапуском сервера` : "Сборка прервана перезапуском сервера, начнётся заново" } });
+  }
   // Least recently tried first: a film that just failed goes behind the others instead of holding the line.
   const next = await db.compilation.findFirst({ where: { status: "QUEUED" }, orderBy: [{ updatedAt: "asc" }, { createdAt: "asc" }], include: { series: { select: { title: true } } } });
   if (!next) return null;
@@ -280,6 +287,7 @@ export async function maybeBuildFilm() {
   await db.compilation.update({ where: { id: next.id }, data: { status: "BUILDING", note: tries ? `Собирается (попытка ${tries + 1})` : "Собирается" } });
   const maxSec = (await longUploadsAllowed(mains)) ? undefined : UNVERIFIED_MAX_SEC;
   buildingSince = Date.now();
+  buildingId = next.id;
   const mine = (building = buildFilm(next.id, (mains[0]?.language || "en").toLowerCase(), maxSec)
     .catch(async (e) => {
       const msg = (e as Error).message.slice(0, 500);
