@@ -167,7 +167,9 @@ export async function buildFilm(id: string, language = "en", maxSec?: number) {
   const fs = await statfs(RENDERS_DIR);
   if (fs.bavail * fs.bsize < bytes * (mixed ? 3 : 1.5) + 2 * 1024 ** 3) throw new Error(`Мало места на сервере для фильма (${(bytes / 1024 ** 3).toFixed(1)} ГБ)`);
 
-  const base = `film-${comp.series.slug}-${comp.id.slice(-6)}`;
+  // A build of its own name each time: a rebuilt film («Собрать заново») must not collide with the
+  // version row of its earlier build (unique asset + file name), which jobs may still point to.
+  const base = `film-${comp.series.slug}-${comp.id.slice(-6)}-${Date.now().toString(36)}`;
   const parts: string[] = [];
   let at = 0;
   const chapters: Chapter[] = [];
