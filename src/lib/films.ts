@@ -96,7 +96,11 @@ export async function queueFilms() {
   const { mains } = await filmAccounts();
   if (!mains.length) return 0;
   const max = FILM_PIPELINE_PER_CHANNEL * mains.length;
-  const active = await db.compilation.count({ where: { status: { in: ["QUEUED", "BUILDING", "READY", "TESTING", "PASSED"] } } });
+  // Films checked on a channel that no longer takes films wait there (private) until it does again: they
+  // don't hold the line of the channels that do.
+  const active = await db.compilation.count({
+    where: { status: { in: ["QUEUED", "BUILDING", "READY", "TESTING", "PASSED"] }, OR: [{ accountId: null }, { accountId: { in: mains.map((m) => m.id) } }] },
+  });
   if (active >= max) return 0;
   const next = await db.series.findMany({
     where: filmCandidates,
