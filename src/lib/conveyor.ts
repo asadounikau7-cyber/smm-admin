@@ -749,7 +749,7 @@ async function placeQueue(account: SocialAccount, times: string[], now: Date, cr
       });
       continue;
     }
-    if (!slot) break;
+    if (!slot) continue; // jobs further down the line may still have to give their slots up
     const ep = await db.episode.findUnique({ where: { id: item.episodeId } });
     if (!ep) {
       await db.channelQueueItem.delete({ where: { id: item.id } });

@@ -521,6 +521,27 @@ describe("YouTube conveyor", () => {
     await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true });
   });
 
+  it("a planned series moved behind episodes that have no slot yet gives its slots up: no slot gets two episodes", async () => {
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainSlots: ["09:00"] });
+    const tailEps = await db.episode.findMany({ where: { seriesId: ids["conv-e"] } });
+    const top = (await db.channelQueueItem.findFirst({ where: { accountId: ids.cv_m_us }, orderBy: { position: "desc" } }))!.position;
+    await db.series.update({ where: { id: ids["conv-e"] }, data: { mainSkip: null, allowedGeos: ["US"] } });
+    for (const [k, ep] of tailEps.entries()) await db.channelQueueItem.create({ data: { accountId: ids.cv_m_us, seriesId: ids["conv-e"], episodeId: ep.id, position: top + 1 + k } });
+    await scheduleMain(now);
+    const all = await db.channelQueueItem.findMany({ where: { accountId: ids.cv_m_us }, orderBy: { position: "asc" } });
+    expect(all.some((i) => !i.jobId)).toBe(true);
+    const moved = all.find((i) => i.jobId)!.seriesId;
+    for (const i of all.filter((x) => x.seriesId === moved)) await db.channelQueueItem.update({ where: { id: i.id }, data: { position: i.position + 100_000 } });
+    await scheduleMain(now);
+    const live = await db.publicationJob.findMany({ where: { accountId: ids.cv_m_us, status: { in: ["QUEUED", "SENT", "PROCESSING"] } } });
+    expect(new Set(live.map((j) => j.scheduledAt.getTime())).size).toBe(live.length);
+    await db.publicationJob.updateMany({ where: { accountId: ids.cv_m_us, meta: { path: ["seriesId"], equals: ids["conv-e"] } }, data: { status: "CANCELLED" } });
+    await db.channelQueueItem.deleteMany({ where: { seriesId: ids["conv-e"] } });
+    for (const i of all.filter((x) => x.seriesId === moved)) await db.channelQueueItem.update({ where: { id: i.id }, data: { position: i.position } });
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainSlots: ["09:00", "12:00"] });
+    await scheduleMain(now);
+  });
+
   it("jitter never puts a test before 09:00", () => {
     const day = local(now).startOf("day");
     for (let i = 0; i < 50; i++) {
