@@ -103,7 +103,9 @@ export function Editor(props: Props) {
   const shown = sample ?? recipe;
   const srcDur = src?.durationSec ?? video.current?.duration ?? null;
   const end = shown.trimEnd ?? srcDur ?? 0;
-  const outT = Math.max(0, (cur - shown.trimStart) / shown.speed + (shown.hook ? shown.hook.length / shown.speed : 0));
+  // A clip (tail) starts that many seconds before the end.
+  const startAt = shown.tail && end ? Math.max(shown.trimStart, end - shown.tail) : shown.trimStart;
+  const outT = Math.max(0, (cur - startAt) / shown.speed + (shown.hook ? shown.hook.length / shown.speed : 0));
   const outDur = srcDur ? outputDuration(shown, srcDur) : null;
 
   const set = <K extends keyof Recipe>(k: K, v: Recipe[K]) => {
@@ -123,8 +125,8 @@ export function Editor(props: Props) {
   const onTime = () => {
     const v = video.current;
     if (!v) return;
-    const stopAt = shown.maxDuration ? Math.min(end || v.duration, shown.trimStart + shown.maxDuration * shown.speed) : end || v.duration;
-    if (v.currentTime < shown.trimStart - 0.3 || (stopAt && v.currentTime >= stopAt)) v.currentTime = shown.trimStart;
+    const stopAt = shown.maxDuration ? Math.min(end || v.duration, startAt + shown.maxDuration * shown.speed) : end || v.duration;
+    if (v.currentTime < startAt - 0.3 || (stopAt && v.currentTime >= stopAt)) v.currentTime = startAt;
     setCur(v.currentTime);
   };
 
@@ -133,7 +135,7 @@ export function Editor(props: Props) {
     if (!v) return;
     setFrame(null);
     if (v.paused) {
-      if (v.currentTime < shown.trimStart) v.currentTime = shown.trimStart;
+      if (v.currentTime < startAt) v.currentTime = startAt;
       v.play();
     } else v.pause();
   };
@@ -197,7 +199,7 @@ export function Editor(props: Props) {
               onTimeUpdate={onTime}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
-              onLoadedMetadata={() => seek(shown.trimStart)}
+              onLoadedMetadata={() => seek(startAt)}
             />
           ) : (
             <div className="p-4 text-sm text-white/70">Нет исходника: сначала загрузите каталог</div>
@@ -229,7 +231,7 @@ export function Editor(props: Props) {
             {srcDur ? (
               <div
                 className="absolute h-1.5 rounded bg-blue-500"
-                style={{ left: `${(shown.trimStart / srcDur) * 100}%`, width: `${((Math.min(end || srcDur, srcDur) - shown.trimStart) / srcDur) * 100}%` }}
+                style={{ left: `${(startAt / srcDur) * 100}%`, width: `${((Math.min(end || srcDur, srcDur) - startAt) / srcDur) * 100}%` }}
               />
             ) : null}
           </div>
@@ -275,6 +277,7 @@ export function Editor(props: Props) {
           <Num label="Начало, с" value={recipe.trimStart} onChange={(v) => set("trimStart", v ?? 0)} />
           <Num label="Конец, с (пусто = до конца)" value={recipe.trimEnd} onChange={(v) => set("trimEnd", v)} />
           <Num label="Не длиннее, с" value={recipe.maxDuration} onChange={(v) => set("maxDuration", v)} placeholder="без лимита" />
+          <Num label="Только последние, с (нарезка)" value={recipe.tail} onChange={(v) => set("tail", v)} placeholder="вся серия" />
           <Num label="Скорость" value={recipe.speed} step={0.01} onChange={(v) => set("speed", v ?? 1)} />
           <label className="flex items-center gap-2 text-sm md:col-span-4">
             <input type="checkbox" checked={Boolean(recipe.hook)} onChange={(e) => set("hook", e.target.checked ? { from: Math.round(cur * 10) / 10, length: 2.5 } : null)} />
@@ -411,6 +414,7 @@ export function Editor(props: Props) {
               <Num label="Доля версий с клипом-крючком, 0–1" step={0.05} value={variation.hookChance ?? 0} onChange={(v) => setVariation({ ...variation, hookChance: v ?? 0 })} />
               <Num label="Длина клипа-крючка, с" value={variation.hookLength ?? 2.5} onChange={(v) => setVariation({ ...variation, hookLength: v ?? 2.5 })} />
             </div>
+            <RangeRow label="Нарезка: последние N секунд серии (пусто = вся серия)" step={1} value={variation.tail} onChange={(v) => setVariation({ ...variation, tail: v })} />
             {(variation.hookChance ?? 0) > 0 && (
               <RangeRow label="Клип-крючок из, с" step={1} value={variation.hookFrom} onChange={(v) => setVariation({ ...variation, hookFrom: v })} />
             )}

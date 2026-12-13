@@ -36,6 +36,8 @@ export type Recipe = {
   trimEnd: number | null;
   /** Output length cap in seconds (null = no cap) */
   maxDuration: number | null;
+  /** Keep only the last N seconds of the source part (a clip that ends on the episode's cliffhanger); null = all */
+  tail: number | null;
   /** A short clip from later in the episode played first, as a hook */
   hook: { from: number; length: number } | null;
   zoom: number;
@@ -77,6 +79,8 @@ export type Variation = {
   hookLength?: number;
   /** Share of versions that get the hook clip, 0..1 */
   hookChance?: number;
+  /** Seconds kept from the end of the episode (a 30–45 s clip instead of the whole episode) */
+  tail?: Range;
   coverTime?: Range;
 };
 
@@ -84,6 +88,7 @@ export const DEFAULT_RECIPE: Recipe = {
   trimStart: 0,
   trimEnd: null,
   maxDuration: null,
+  tail: null,
   hook: null,
   zoom: 1,
   panX: 0,
@@ -136,10 +141,12 @@ export function normalizeRecipe(input: unknown): Recipe {
   if (trimEnd !== null) trimEnd = r1(trimEnd);
   if (trimEnd !== null && trimEnd <= trimStart + 0.5) trimEnd = null;
   const maxDuration = optNum(x.maxDuration, 1, 36000);
+  const tail = optNum(x.tail, 5, 600);
   return {
     trimStart,
     trimEnd,
     maxDuration: maxDuration === null ? null : r1(maxDuration),
+    tail: tail === null ? null : r1(tail),
     hook,
     zoom: r2(clamp(x.zoom, 1, 2, d.zoom)),
     panX: r2(clamp(x.panX, -1, 1, 0)),
@@ -195,6 +202,7 @@ export function normalizeVariation(input: unknown): Variation {
     hookFrom: range(x.hookFrom, 0, 36000),
     hookLength: x.hookLength === undefined ? undefined : r1(clamp(x.hookLength, 0.5, 10, 2.5)),
     hookChance: x.hookChance === undefined ? undefined : r2(clamp(x.hookChance, 0, 1, 0)),
+    tail: range(x.tail, 5, 600),
     coverTime: range(x.coverTime, 0, 36000),
   };
 }
@@ -243,6 +251,7 @@ export function sampleRecipe(base: Recipe, v: Variation, rand: () => number): Re
   r.saturation = pick(v.saturation, base.saturation);
   r.grain = pick(v.grain, base.grain);
   r.coverTime = pick(v.coverTime, base.coverTime);
+  if (v.tail) r.tail = pick(v.tail, 0);
   if (v.presets?.length) r.preset = v.presets[Math.floor(rand() * v.presets.length)];
   if (v.hookChance && v.hookFrom && rand() < v.hookChance) r.hook = { from: pick(v.hookFrom, 0), length: v.hookLength ?? 2.5 };
   if (v.hookTexts?.length) {
@@ -275,8 +284,9 @@ export function outputDuration(r: Recipe, sourceDuration: number | null) {
 
 function segment(r: Recipe, sourceDuration: number | null) {
   const srcEnd = sourceDuration ?? 36000;
-  const start = Math.min(r.trimStart, Math.max(0, srcEnd - 1));
+  let start = Math.min(r.trimStart, Math.max(0, srcEnd - 1));
   let end = Math.min(r.trimEnd ?? srcEnd, srcEnd);
+  if (r.tail && sourceDuration) start = Math.max(start, end - r.tail);
   if (r.maxDuration) end = Math.min(end, start + r.maxDuration * r.speed - (r.hook ? r.hook.length : 0));
   if (end <= start) end = Math.min(srcEnd, start + 1);
   return { start, end };

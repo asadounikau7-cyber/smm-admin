@@ -1,7 +1,7 @@
 import { dropChildSeries } from "./childSafety";
 import { createHash } from "node:crypto";
 import { DateTime } from "luxon";
-import type { Episode, Platform, Series, SocialAccount } from "@prisma/client";
+import type { Episode, Platform, Prisma, Series, SocialAccount } from "@prisma/client";
 import { db } from "./db";
 import { notify } from "./notify";
 import { audit } from "./audit";
@@ -10,7 +10,8 @@ import { adapterFor } from "./adapters";
 import { checkCompetition } from "./competition";
 import { env } from "./env";
 import { toLocal } from "./time";
-import { createVariants } from "./variants";
+import { createVariants, remakeStaleVariants } from "./variants";
+import { prioritizeThemes, themeRank } from "./themes";
 import { quotaAllows, quotaPausedUntil } from "./ytQuota";
 
 /**
@@ -184,13 +185,15 @@ async function nextSeries(s: ConveyorSettings) {
   const base = { stage: "NEW" as const, bannedAt: null, episodes: { some: {} } };
   const lang = [{ contentLang: null }, { contentLang: "en" }];
   const where = { ...base, OR: lang };
-  if (!s.competitionMaxViews) return db.series.findFirst({ where, orderBy: [{ createdAt: "asc" }, { title: "asc" }] });
+  // Hot themes (CEO, revenge, mafia, marriage) are tested first, fantasy last; oldest first within a theme.
+  const byTheme = async (w: Prisma.SeriesWhereInput) =>
+    (await db.series.findMany({ where: w, orderBy: [{ createdAt: "asc" }, { title: "asc" }] }))
+      .map((x, k) => ({ x, k, r: themeRank(x) }))
+      .sort((a, b) => a.r - b.r || a.k - b.k)
+      .map((y) => y.x);
+  if (!s.competitionMaxViews) return (await byTheme(where))[0] ?? null;
   // A story that big channels already show on YouTube gets almost no reach on ours: those wait at the back.
-  const candidates = await db.series.findMany({
-    where: { ...base, AND: [{ OR: lang }, { OR: [{ ytCompetition: null }, { ytCompetition: { lt: s.competitionMaxViews } }] }] },
-    orderBy: [{ createdAt: "asc" }, { title: "asc" }],
-    take: COMPETITION_CHECKS + 1,
-  });
+  const candidates = (await byTheme({ ...base, AND: [{ OR: lang }, { OR: [{ ytCompetition: null }, { ytCompetition: { lt: s.competitionMaxViews } }] }] })).slice(0, COMPETITION_CHECKS + 1);
   // Searches cost 100 units each: only while the day's units aren't needed for uploads.
   let checks = (await quotaAllows("extra")) ? 0 : COMPETITION_CHECKS;
   for (const c of candidates) {
@@ -202,7 +205,7 @@ async function nextSeries(s: ConveyorSettings) {
     });
     if (found === null || found < s.competitionMaxViews) return c;
   }
-  return db.series.findFirst({ where, orderBy: [{ createdAt: "asc" }, { title: "asc" }] }); // everything is crowded: test anyway
+  return (await byTheme(where))[0] ?? null; // everything is crowded: test anyway
 }
 
 /** YouTube searches per pick (100 quota units each, of 10,000 a day). */
@@ -548,6 +551,7 @@ export async function prepareChannelVersions() {
   const mains = (await Promise.all(SOCIAL.concat("YOUTUBE").map((p) => channels("MAIN", undefined, p)))).flat().filter((m) => m.editTemplateId);
   let made = 0;
   let attached = 0;
+  let remade = 0;
   for (const m of mains) {
     const items = await db.channelQueueItem.findMany({ where: { accountId: m.id }, include: { series: { select: { id: true } } } });
     const jobs = new Map(
@@ -557,7 +561,15 @@ export async function prepareChannelVersions() {
       const j = i.jobId ? jobs.get(i.jobId) : null;
       return !j || (j.status === "QUEUED" && !j.externalId);
     });
-    const have = new Set((await db.videoVariant.findMany({ where: { accountId: m.id, episodeId: { in: open.map((i) => i.episodeId) } }, select: { episodeId: true } })).map((v) => v.episodeId));
+    const existing = await db.videoVariant.findMany({ where: { accountId: m.id, episodeId: { in: open.map((i) => i.episodeId) } }, select: { id: true, episodeId: true } });
+    const have = new Set(existing.map((v) => v.episodeId));
+    // The channel's template changed: episodes that haven't gone out yet are remade with it, soonest slot first.
+    const when = (i: (typeof open)[number]) => (i.jobId ? jobs.get(i.jobId)?.scheduledAt?.getTime() : undefined) ?? Number.MAX_SAFE_INTEGER;
+    const byEpisode = new Map(existing.map((v) => [v.episodeId, v.id]));
+    remade += await remakeStaleVariants(
+      m.editTemplateId!,
+      [...open].sort((a, b) => when(a) - when(b)).map((i) => byEpisode.get(i.episodeId)).filter(Boolean) as string[],
+    );
     const missing = open.filter((i) => !have.has(i.episodeId));
     const bySeries = new Map<string, string[]>();
     for (const i of missing) {
@@ -588,7 +600,7 @@ export async function prepareChannelVersions() {
       attached++;
     }
   }
-  return { made, attached };
+  return { made, attached, remade };
 }
 
 /** Passed series that aren't lined up on any main channel yet (e.g. no channel fit when they passed). */
@@ -643,8 +655,13 @@ export async function scheduleMain(now = new Date()) {
   for (const t of await dropChildSeries(now)) console.log(`[conveyor] children in the story, off YouTube: ${t}`);
   for (const t of await dropCrowdedMain(now)) console.log(`[conveyor] already on YouTube, dropped: ${t}`);
   await rebalanceMain();
-  const pv = s.channelVersions ? await prepareChannelVersions() : { made: 0, attached: 0 };
-  if (pv.made || pv.attached) console.log(`[conveyor] channel versions: ${pv.made} new, ${pv.attached} attached`);
+  // Hot themes (CEO, revenge, mafia, marriage) first, fantasy last, among series that haven't started.
+  for (const m of await channels("MAIN")) {
+    const moved = await prioritizeThemes(m.id);
+    if (moved) console.log(`[conveyor] @${m.handle}: ${moved} series moved by theme`);
+  }
+  const pv = s.channelVersions ? await prepareChannelVersions() : { made: 0, attached: 0, remade: 0 };
+  if (pv.made || pv.attached || pv.remade) console.log(`[conveyor] channel versions: ${pv.made} new, ${pv.remade} remade, ${pv.attached} attached`);
   const created: Placed[] = [];
   for (const account of await channels("MAIN")) await placeQueue(account, s.mainSlots, now, created);
   return created;

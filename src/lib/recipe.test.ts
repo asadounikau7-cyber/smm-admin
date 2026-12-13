@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFrame, buildRender, DEFAULT_RECIPE, DEFAULT_VARIATION, generateRecipes, normalizeRecipe, outputDuration, recipeSignature, sourceTimeAt, variantCode, wrapText } from "./recipe";
+import { buildFrame, buildRender, DEFAULT_RECIPE, DEFAULT_VARIATION, generateRecipes, normalizeRecipe, normalizeVariation, outputDuration, recipeSignature, sampleRecipe, sourceTimeAt, variantCode, wrapText } from "./recipe";
 
 describe("recipe", () => {
   it("normalizes junk input into a valid recipe", () => {
@@ -35,6 +35,20 @@ describe("recipe", () => {
     expect(sourceTimeAt(r, 0.5, 60)).toBe(41);
     expect(sourceTimeAt(r, 3, 60)).toBe(14);
     expect(outputDuration(r, 60)).toBe((50 + 2) / 2);
+  });
+
+  it("a clip keeps only the end of the episode (its cliffhanger)", () => {
+    const r = normalizeRecipe({ trimStart: 0.5, tail: 40, speed: 1.05 });
+    expect(outputDuration(r, 90)).toBeCloseTo(40 / 1.05);
+    expect(sourceTimeAt(r, 0, 90)).toBe(50);
+    expect(buildRender(r, { durationSec: 90, hasAudio: true }).args.join(" ")).toContain("trim=start=50:end=90");
+    expect(outputDuration(r, 30)).toBeCloseTo(29.5 / 1.05); // a short episode stays whole
+    expect(normalizeRecipe({}).tail).toBeNull();
+    const v = normalizeVariation({ tail: [48, 38] });
+    expect(v.tail).toEqual([38, 48]);
+    const t = sampleRecipe(DEFAULT_RECIPE, v, () => 0.5).tail!;
+    expect(t).toBe(43);
+    expect(recipeSignature({ ...DEFAULT_RECIPE, tail: 40 })).not.toBe(recipeSignature(DEFAULT_RECIPE));
   });
 
   it("caps output length", () => {

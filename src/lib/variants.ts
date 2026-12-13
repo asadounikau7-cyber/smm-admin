@@ -98,3 +98,34 @@ export async function updateVariantRecipe(id: string, recipe: Recipe) {
     data: { recipe: r as unknown as Prisma.InputJsonValue, signature, status: "PENDING", attempts: 0, error: null, leaseUntil: null },
   });
 }
+
+/**
+ * Versions made before their template was last changed get a fresh recipe from the template as it is now
+ * and render again (in the given order). Callers pass only versions whose episode hasn't gone out yet;
+ * a job keeps the earlier render until the new one is ready.
+ */
+export async function remakeStaleVariants(templateId: string, variantIds: string[]) {
+  const tpl = await db.editTemplate.findUnique({ where: { id: templateId } });
+  if (!tpl || !variantIds.length) return 0;
+  const base = normalizeRecipe(tpl.recipe);
+  const variation = normalizeVariation(tpl.variation);
+  const stale = await db.videoVariant.findMany({
+    where: { id: { in: variantIds }, templateId, createdAt: { lt: tpl.updatedAt }, status: { not: "RENDERING" } },
+  });
+  const order = new Map(variantIds.map((id, i) => [id, i]));
+  stale.sort((a, b) => order.get(a.id)! - order.get(b.id)!);
+  let made = 0;
+  const now = Date.now();
+  for (const v of stale) {
+    const taken = new Set((await db.videoVariant.findMany({ where: { episodeId: v.episodeId, id: { not: v.id } }, select: { signature: true } })).map((x) => x.signature));
+    const [r] = generateRecipes(base, variation, 1, `${tpl.id}|${v.episodeId}|${tpl.updatedAt.toISOString()}`, taken);
+    if (!r) continue;
+    await db.videoVariant.update({
+      where: { id: v.id },
+      // createdAt moves to now: it marks the recipe as made from this template version, and keeps the render line in order.
+      data: { recipe: r.recipe as unknown as Prisma.InputJsonValue, signature: r.signature, status: "PENDING", attempts: 0, error: null, leaseUntil: null, createdAt: new Date(now + made) },
+    });
+    made++;
+  }
+  return made;
+}

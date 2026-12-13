@@ -267,6 +267,14 @@ describe("YouTube conveyor", () => {
     const vs = await db.videoVariant.findMany({ where: { accountId: ids.cv_m_us } });
     expect(vs.every((v) => v.templateId === tpl.id && v.status === "PENDING")).toBe(true);
     expect((await prepareChannelVersions()).made).toBe(0); // one version per episode and channel
+    // The template changes (e.g. clips instead of whole episodes): versions not out yet are remade with it.
+    await db.videoVariant.updateMany({ where: { accountId: ids.cv_m_us }, data: { status: "READY" } });
+    await db.editTemplate.update({ where: { id: tpl.id }, data: { variation: { zoom: [1.04, 1.06], tail: [38, 48] } } });
+    const again = await prepareChannelVersions();
+    expect(again.remade).toBe(vs.length);
+    const vs2 = await db.videoVariant.findMany({ where: { accountId: ids.cv_m_us } });
+    expect(vs2.every((v) => v.status === "PENDING" && (v.recipe as { tail: number }).tail >= 38)).toBe(true);
+    expect((await prepareChannelVersions()).remade).toBe(0); // only once per template change
     await db.videoVariant.deleteMany({ where: { accountId: ids.cv_m_us } });
     await db.socialAccount.update({ where: { id: ids.cv_m_us }, data: { editTemplateId: null } });
     await db.editTemplate.delete({ where: { id: tpl.id } });
