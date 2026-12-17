@@ -6,6 +6,7 @@ import { Flash, PageHeader } from "@/components/ui";
 import { getYtTestSettings } from "@/lib/seriesTest";
 import { saveConveyorSettingsAction, saveYtTestSettingsAction } from "@/app/testActions";
 import { getConveyorSettings } from "@/lib/conveyor";
+import { cloudToken } from "@/lib/cloudToken";
 import { changeMyPasswordAction, saveIntegrationKeysAction, createUserAction, deleteUserAction, saveSettingsAction } from "@/app/actions";
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
@@ -20,6 +21,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const ytAccounts = await db.socialAccount.findMany({ where: { platform: "YOUTUBE" }, include: { octoProfile: { select: { title: true } } }, orderBy: { handle: "asc" } });
   const ytLabel = (a: (typeof ytAccounts)[number]) => `@${a.handle}${a.octoProfile ? ` · Octo «${a.octoProfile.title}»` : ""}`;
   const fe = fileEnv();
+  const cloud = me.role === "OWNER" ? await cloudToken() : null;
   const KEYS = [
     { k: "GOOGLE_CLIENT_ID", label: "Google Client ID", group: "YouTube" },
     { k: "GOOGLE_CLIENT_SECRET", label: "Google Client Secret", group: "YouTube" },
@@ -40,6 +42,18 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <PageHeader title="Настройки" />
       <Flash msg={sp.ok} />
       <Flash msg={sp.err} kind="err" />
+
+      {cloud && (
+        <div className="card space-y-2 p-4 text-sm" id="cloud">
+          <h2 className="font-medium">Доступ для облачного отчёта (без компьютера)</h2>
+          <p className="text-xs muted">
+            Ежедневный отчёт Claude собирает из облака через API админки, компьютер для этого не нужен. Один раз добавьте в облачном окружении Claude
+            (настройки проекта → Cloud environment → шестерёнка): в «Allowed domains» адрес <code>{new URL(e.APP_URL ?? "https://64-177-121-199.sslip.io").host}</code>,
+            в «Network secrets» для этого же адреса заголовок <code>Authorization</code> со значением ниже. Ключ даёт права владельца в API, никому его не пересылайте и не вставляйте в чат.
+          </p>
+          <input readOnly value={`Bearer ${cloud}`} className="input w-full font-mono text-xs" />
+        </div>
+      )}
 
       <form action={changeMyPasswordAction} className="card grid gap-3 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <div className="sm:col-span-3 font-medium">Мой пароль ({me.email})</div>

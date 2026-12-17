@@ -643,6 +643,17 @@ export async function ytChannelSnapshot(account: SocialAccount) {
   };
 }
 
+/** Public numbers of the given videos of one channel (videos.list, 1 unit per 50 ids). */
+export async function ytVideoStats(account: SocialAccount, ids: string[]) {
+  const out = new Map<string, { views: number; likes: number; comments: number; privacy: string }>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const { body } = await api(account, `videos?part=statistics,status&id=${ids.slice(i, i + 50).join(",")}`);
+    for (const v of body.items ?? [])
+      out.set(v.id, { views: Number(v.statistics?.viewCount ?? 0), likes: Number(v.statistics?.likeCount ?? 0), comments: Number(v.statistics?.commentCount ?? 0), privacy: String(v.status?.privacyStatus ?? "") });
+  }
+  return out;
+}
+
 /** Worker: today's snapshot for every connected YouTube channel (overwritten through the day). */
 export async function collectChannelStats(now = new Date()) {
   const { DateTime } = await import("luxon");

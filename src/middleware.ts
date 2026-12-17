@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
+import { isCloudAuth } from "@/lib/cloudToken";
 
 // /api/agent/* authenticates with AGENT_TOKEN inside the route.
 const PUBLIC = ["/login", "/privacy", "/api/health", "/api/public/", "/api/agent/"];
@@ -7,6 +8,8 @@ const PUBLIC = ["/login", "/privacy", "/api/health", "/api/public/", "/api/agent
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (PUBLIC.some((p) => pathname.startsWith(p))) return NextResponse.next();
+  // The cloud report has no browser session: /api/v1/* also accepts the cloud token (see /settings).
+  if (pathname.startsWith("/api/v1/") && (await isCloudAuth(req.headers.get("authorization")))) return NextResponse.next();
   const token = req.cookies.get("smm_session")?.value;
   let ok = false;
   if (token) {
