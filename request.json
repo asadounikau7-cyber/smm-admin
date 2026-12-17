@@ -1,1 +1,1 @@
-{"id":"init","calls":[{"method":"GET","path":"/api/health"}]}
+{"id":"r179750063927150","calls":[{"method":"GET","path":"/api/v1/report"}]}
