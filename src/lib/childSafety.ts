@@ -31,20 +31,29 @@ export async function dropChildSeries(now = new Date()) {
   for (const s of series) {
     const word = childRisk(s);
     if (!word) continue;
-    const jobs = await db.publicationJob.findMany({
-      where: {
-        platform: "YOUTUBE", visibility: "PUBLIC", status: { in: ["QUEUED", "SENT", "PROCESSING"] },
-        meta: { path: ["seriesId"], equals: s.id }, scheduledAt: { gt: new Date(now.getTime() + 2 * 60_000) },
-      },
-    });
-    for (const j of jobs) await db.publicationJob.update({ where: { id: j.id }, data: { status: j.externalId ? "CANCEL_PENDING" : "CANCELLED", nextAttemptAt: null } });
-    await db.channelQueueItem.deleteMany({ where: { seriesId: s.id, account: { platform: "YOUTUBE" } } });
-    await db.compilation.updateMany({
-      where: { seriesId: s.id, status: { in: ["QUEUED", "BUILDING", "READY", "TESTING", "PASSED"] } },
-      data: { status: "FAILED", note: `${CHILD_SKIP} («${word}»): фильм не выпускается` },
-    });
-    await db.series.update({ where: { id: s.id }, data: { mainSkip: `${CHILD_SKIP} («${word}»): правила YouTube о безопасности детей` } });
-    out.push(`${s.title} («${word}», ${jobs.length} публикаций снято)`);
+    const n = await takeChildSeriesOff(s.id, `«${word}»`, now);
+    out.push(`${s.title} («${word}», ${n} публикаций снято)`);
   }
   return out;
+}
+
+/**
+ * One series off the main channels and the film line for children in the story (found by the word filter
+ * or judged by a person / Claude from the content). Returns how many publications were called off.
+ */
+export async function takeChildSeriesOff(seriesId: string, why: string, now = new Date()) {
+  const jobs = await db.publicationJob.findMany({
+    where: {
+      platform: "YOUTUBE", visibility: "PUBLIC", status: { in: ["QUEUED", "SENT", "PROCESSING"] },
+      meta: { path: ["seriesId"], equals: seriesId }, scheduledAt: { gt: new Date(now.getTime() + 2 * 60_000) },
+    },
+  });
+  for (const j of jobs) await db.publicationJob.update({ where: { id: j.id }, data: { status: j.externalId ? "CANCEL_PENDING" : "CANCELLED", nextAttemptAt: null } });
+  await db.channelQueueItem.deleteMany({ where: { seriesId, account: { platform: "YOUTUBE" } } });
+  await db.compilation.updateMany({
+    where: { seriesId, status: { in: ["QUEUED", "BUILDING", "READY", "TESTING", "PASSED"] } },
+    data: { status: "FAILED", note: `${CHILD_SKIP} (${why}): фильм не выпускается` },
+  });
+  await db.series.update({ where: { id: seriesId }, data: { mainSkip: `${CHILD_SKIP} (${why}): правила YouTube о безопасности детей` } });
+  return jobs.length;
 }
