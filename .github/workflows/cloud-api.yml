@@ -1,0 +1,30 @@
+# Calls the admin API for Claude working in the cloud (its network can't reach the admin).
+# Claude pushes request.json here; the reply is committed as response.json. No stored keys:
+# the admin accepts this branch's short-lived GitHub OIDC token (audience smm-admin).
+name: cloud-api
+on:
+  push:
+    branches: [cloud-req]
+    paths: [request.json]
+permissions:
+  id-token: write
+  contents: write
+concurrency: cloud-api
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Call the admin API
+        run: node call.mjs
+        env:
+          ADMIN_URL: https://64-177-121-199.sslip.io
+      - name: Commit the response
+        run: |
+          git config user.name "cloud-api"
+          git config user.email "cloud-api@users.noreply.github.com"
+          git add response.json
+          git commit -qm "response $(node -p 'require("./response.json").id')"
+          git pull -q --rebase origin cloud-req || true
+          git push -q origin HEAD:cloud-req
