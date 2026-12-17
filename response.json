@@ -1,16 +1,13 @@
 {
- "id": "init",
- "at": "2026-12-17T09:43:27.002Z",
+ "id": "r179750063927150",
+ "at": "2026-12-17T09:44:15.298Z",
  "results": [
   {
    "method": "GET",
-   "path": "/api/health",
-   "status": 200,
+   "path": "/api/v1/report",
+   "status": 401,
    "body": {
-    "ok": true,
-    "worker": "up",
-    "workerHeartbeat": "2026-12-17T09:43:15.622Z",
-    "overdue": 0
+    "error": "unauthorized"
    }
   }
  ]
