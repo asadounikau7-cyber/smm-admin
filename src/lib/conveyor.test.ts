@@ -7,7 +7,7 @@ import { DateTime } from "luxon";
 import { db } from "./db";
 import { encryptJson } from "./crypto";
 import { importRegistry, type Registry } from "./registry";
-import { DEFAULT_CONVEYOR, dropLongMain, dropMainDuplicates, enqueueMain, mainLoad, prepareChannelVersions, rebalanceMain, releaseStaleTestSlots, releaseTestsOnMainChannels, saveConveyorSettings, scheduleMain, scheduleSocial, scheduleTests, testTimes } from "./conveyor";
+import { DEFAULT_CONVEYOR, dropLongMain, extendMain, dropMainDuplicates, enqueueMain, mainLoad, prepareChannelVersions, rebalanceMain, releaseStaleTestSlots, releaseTestsOnMainChannels, saveConveyorSettings, scheduleMain, scheduleSocial, scheduleTests, testTimes } from "./conveyor";
 import { recoverFailedJobs } from "./recover";
 import { uploadPauseUntil } from "./runner";
 import { checkSeriesTests, guardMainUploads, markTestPassed, saveYtTestSettings, startSeriesTest, stopSeriesAfterRemoval } from "./seriesTest";
@@ -540,6 +540,31 @@ describe("YouTube conveyor", () => {
     for (const i of all.filter((x) => x.seriesId === moved)) await db.channelQueueItem.update({ where: { id: i.id }, data: { position: i.position } });
     await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainSlots: ["09:00", "12:00"] });
     await scheduleMain(now);
+  });
+
+  it("more episodes per series: a series on a main channel gets its next episodes on that same channel only", async () => {
+    const e = ids["conv-e"];
+    const eps = await db.episode.findMany({ where: { seriesId: e }, orderBy: { number: "asc" } });
+    await db.series.update({ where: { id: e }, data: { stage: "IN_WORK", mainSkip: null, allowedGeos: ["US"], bannedAt: null, contentLang: null } });
+    await db.channelQueueItem.deleteMany({ where: { seriesId: e } });
+    // Parts 1 and 3 on the US main (part 2 was dropped there earlier): only part 4 may come.
+    await db.channelQueueItem.create({ data: { accountId: ids.cv_m_us, seriesId: e, episodeId: eps[0].id, position: 5000 } });
+    await db.channelQueueItem.create({ data: { accountId: ids.cv_m_us, seriesId: e, episodeId: eps[2].id, position: 5001 } });
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainEpisodes: 3 });
+    expect(await extendMain()).toEqual([]);
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainEpisodes: 4 });
+    const done = await extendMain();
+    expect(done.some((t) => t.includes("+1"))).toBe(true);
+    const mine = await db.channelQueueItem.findMany({ where: { seriesId: e }, orderBy: { position: "asc" } });
+    expect(mine.map((i) => i.episodeId)).toEqual([eps[0].id, eps[2].id, eps[3].id]);
+    expect(new Set(mine.map((i) => i.accountId))).toEqual(new Set([ids.cv_m_us]));
+    expect(await extendMain()).toEqual([]); // nothing twice
+    // A series stopped after a test failure gets nothing more.
+    await db.channelQueueItem.deleteMany({ where: { seriesId: e, episodeId: eps[3].id } });
+    await db.series.update({ where: { id: e }, data: { stage: "TEST_FAILED" } });
+    expect(await extendMain()).toEqual([]);
+    await db.channelQueueItem.deleteMany({ where: { seriesId: e } });
+    await saveConveyorSettings({ ...DEFAULT_CONVEYOR, enabled: true, mainSlots: ["09:00", "12:00"] });
   });
 
   it("jitter never puts a test before 09:00", () => {

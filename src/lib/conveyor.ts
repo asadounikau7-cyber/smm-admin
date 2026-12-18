@@ -617,6 +617,61 @@ async function backfillMain() {
   for (const p of passed) await enqueueMain(p.id);
 }
 
+/**
+ * More episodes per series (mainEpisodes raised, e.g. 3 → 5 on 2026-12-17): a series already lined up or
+ * out on ONE main channel gets its next episodes on that same channel, at the end of its line. Only
+ * episodes after the last one it already has (a dropped earlier one is never brought back), only Shorts,
+ * only series still in work, English, without a skip reason and still unique enough.
+ */
+export async function extendMain() {
+  const s = await getConveyorSettings();
+  const mains = await channels("MAIN");
+  if (!mains.length) return [];
+  const mainIds = new Set(mains.map((m) => m.id));
+  const items = await db.channelQueueItem.findMany({
+    where: { account: { role: "MAIN", platform: "YOUTUBE" } },
+    select: { accountId: true, seriesId: true, episodeId: true },
+  });
+  const bySeries = new Map<string, { accounts: Set<string>; eps: Set<string> }>();
+  for (const i of items) {
+    const g = bySeries.get(i.seriesId) ?? { accounts: new Set(), eps: new Set() };
+    g.accounts.add(i.accountId);
+    g.eps.add(i.episodeId);
+    bySeries.set(i.seriesId, g);
+  }
+  const out: string[] = [];
+  const candidates = [...bySeries].filter(([, g]) => g.accounts.size === 1 && g.eps.size < s.mainEpisodes && mainIds.has([...g.accounts][0]));
+  if (!candidates.length) return out;
+  const series = await db.series.findMany({
+    where: { id: { in: candidates.map(([id]) => id) }, stage: "IN_WORK", bannedAt: null, mainSkip: null, OR: [{ contentLang: null }, { contentLang: "en" }] },
+    include: { episodes: { orderBy: [{ season: "asc" }, { number: "asc" }] } },
+  });
+  for (const se of series) {
+    const g = bySeries.get(se.id)!;
+    const account = mains.find((m) => m.id === [...g.accounts][0])!;
+    const first = se.episodes.slice(0, s.mainEpisodes);
+    const lastHad = first.reduce((k, e, idx) => (g.eps.has(e.id) ? idx : k), -1);
+    if (lastHad < 0) continue;
+    const add: Episode[] = [];
+    for (const ep of first.slice(lastHad + 1)) {
+      if ((await longEpisode([ep], account)) !== null) break; // a regular video, not a Short: stop before it
+      add.push(ep);
+    }
+    if (!add.length) continue;
+    if ((await uniqueEnough(se, s.mainMaxViews)) !== true) continue;
+    const tail = await db.channelQueueItem.findFirst({ where: { accountId: account.id }, orderBy: { position: "desc" } });
+    let pos = (tail?.position ?? 0) + 1;
+    for (const ep of add)
+      await db.channelQueueItem.upsert({
+        where: { accountId_episodeId: { accountId: account.id, episodeId: ep.id } },
+        update: {},
+        create: { accountId: account.id, seriesId: se.id, episodeId: ep.id, position: pos++ },
+      });
+    out.push(`${se.title} +${add.length} → @${account.handle}`);
+  }
+  return out;
+}
+
 /** Free slots on a main channel for the next days, skipping times it already has a publication near. */
 async function freeMainSlots(account: SocialAccount, times: string[], now: Date, ignore = new Set<string>()) {
   const tz = geoTz(account.geo as Geo);
@@ -649,6 +704,7 @@ export async function scheduleMain(now = new Date()) {
   const s = await getConveyorSettings();
   if (!s.enabled) return [];
   await backfillMain();
+  for (const t of await extendMain()) console.log(`[conveyor] more episodes: ${t}`);
   for (const t of await dropMainDuplicates()) console.log(`[conveyor] duplicate dropped: ${t}`);
   for (const t of await dropLongMain()) console.log(`[conveyor] not a Short, dropped: ${t}`);
   for (const t of await dropForeignMain(now)) console.log(`[conveyor] not English, dropped: ${t}`);
