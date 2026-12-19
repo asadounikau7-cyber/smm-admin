@@ -171,7 +171,9 @@ async function applyError(job: PublicationJob, err: AdapterError) {
       data: { status: "ACTION_REQUIRED", errorCode: "AUTH", errorMessage: "Пауза: нет доступа к аккаунту" },
     });
     await db.publicationJob.update({ where: { id: job.id }, data: { ...base, status: "ACTION_REQUIRED" } });
-    await notify(`account:${job.accountId}`, "auth", `Потерян доступ к аккаунту. Задачи на паузе до переподключения.`, `/accounts`);
+    const acc = await db.socialAccount.findUnique({ where: { id: job.accountId }, select: { handle: true, platform: true } });
+    const who = acc ? `${acc.platform === "YOUTUBE" ? "YouTube" : acc.platform} @${acc.handle}` : "аккаунту";
+    await notify(`account:${job.accountId}`, "auth", `Потерян доступ к ${acc ? who : "аккаунту"}. Задачи на паузе до переподключения. Ответ площадки: ${err.message.replace(/\s+/g, " ").slice(0, 160)}`, `/accounts`);
     return;
   }
   const status = err.kind === "UNKNOWN_RESULT" ? "UNKNOWN" : err.kind === "MODERATION" ? "ACTION_REQUIRED" : "FAILED";
