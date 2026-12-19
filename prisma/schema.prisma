@@ -124,6 +124,9 @@ model Series {
   ytCompetitionAt DateTime?
   /// The biggest such video, for people: "title · channel · views"
   ytCompetitionTop String?
+  /// Frame check before main channels (children on screen → off public YouTube); null = not checked yet
+  frameCheckAt  DateTime?
+  frameCheck    String?
   queueItems    ChannelQueueItem[]
   compilation   Compilation?
   createdAt DateTime  @default(now())

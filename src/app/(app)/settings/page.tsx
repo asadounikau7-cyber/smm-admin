@@ -33,6 +33,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     { k: "B2_KEY_ID", label: "Backblaze keyID (ключ только на чтение)", group: "B2" },
     { k: "B2_APP_KEY", label: "Backblaze applicationKey", group: "B2" },
     { k: "GMAIL_APP_PASSWORD", label: "Пароль приложения Gmail (16 букв) для писем об авариях", group: "Почта" },
+    { k: "ANTHROPIC_API_KEY", label: "Anthropic API key (sk-ant-…): проверка кадров серий на детей перед боевыми", group: "Проверка контента" },
   ] as const;
   const hint = (v?: string) => (v ? `…${v.slice(-4)}` : "");
   const check = (ok: boolean) => (ok ? <span className="text-green-600">настроено</span> : <span className="muted">не настроено</span>);

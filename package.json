@@ -13,6 +13,7 @@
     "seed:pilot": "tsx scripts/seed-pilot.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
     "@aws-sdk/client-s3": "^3.890.0",
     "@aws-sdk/s3-request-presigner": "^3.890.0",
     "@prisma/client": "^6.16.2",

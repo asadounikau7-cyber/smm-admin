@@ -6,6 +6,7 @@ import { igRefresh } from "@/lib/adapters/instagram";
 import { collectChannelStats, postNextPartComments, refreshYoutubeMeta, syncSeriesPlaylists } from "@/lib/adapters/youtube";
 import { claim, runCancel, runJob } from "@/lib/runner";
 import { runFilms } from "@/lib/films";
+import { checkFrames } from "@/lib/frameCheck";
 import { flushEmails, notify, resolveNotification } from "@/lib/notify";
 import { loadIntegrationKeys } from "@/lib/integrationKeys";
 import { checkSeriesTests, guardMainUploads, recheckPassedSeries } from "@/lib/seriesTest";
@@ -20,6 +21,7 @@ const TICK_MS = 15_000;
 let lastSync = 0;
 let lastRefresh = 0;
 let lastConveyor = 0;
+let framesBusy = false;
 let stopping = false;
 
 async function heartbeat() {
@@ -145,6 +147,14 @@ async function tick() {
       for (const t of await refreshYoutubeMeta()) console.log(`[youtube] new title: ${t}`);
     } catch (e) {
       console.error("[conveyor]", e);
+    }
+    // Frame check of series before main channels: in the background, so a slow look never holds up publishing.
+    if (!framesBusy) {
+      framesBusy = true;
+      checkFrames()
+        .then((r) => r.forEach((t) => console.log(`[frames] ${t}`)))
+        .catch((e) => console.error("[frames]", e))
+        .finally(() => (framesBusy = false));
     }
     try {
       for (const m of await scheduleSocial()) console.log(`[conveyor] ${m.episode} on @${m.account} at ${m.at.toISOString()}`);
