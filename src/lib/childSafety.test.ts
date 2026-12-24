@@ -3,7 +3,7 @@ import { childRisk } from "./childSafety";
 
 describe("child safety", () => {
   it("flags series with children in the story by title or hook", () => {
-    for (const t of ["Daddy, I finally have a home", "Don't Touch My Son: The Mafia Queen Returns", "Cinderella and the Mafia Twins", "Beware of the Baby Prophet", "Fierce Hot Mom & The Super Tot Protectors", "A Surprise Son：Claimed by My Alpha CEO", "After she leave, I became Cupid's single father", "Can I Stay, Daddy?", "Knocked On The Spy Family’s Door, I Became Their Beloved Little Darling", "Little Geniuses, Legendary Mom", "The 4-Year-Old Witch Who Saved the Earl", "My Six Year Old Bodyguard"])
+    for (const t of ["Daddy, I finally have a home", "Don't Touch My Son: The Mafia Queen Returns", "Cinderella and the Mafia Twins", "Beware of the Baby Prophet", "Fierce Hot Mom & The Super Tot Protectors", "A Surprise Son：Claimed by My Alpha CEO", "After she leave, I became Cupid's single father", "Can I Stay, Daddy?", "Knocked On The Spy Family’s Door, I Became Their Beloved Little Darling", "Little Geniuses, Legendary Mom", "The 4-Year-Old Witch Who Saved the Earl", "My Six Year Old Bodyguard", "She came to be his nanny"])
       expect(childRisk({ title: t }), t).not.toBeNull();
     expect(childRisk({ title: "Emma' s Magic Brush", hookTitle: "A little girl's brush paints her mother's revenge", synopsis: "Six-year-old Emma and her kid brother" })).toBe("little girl");
   });

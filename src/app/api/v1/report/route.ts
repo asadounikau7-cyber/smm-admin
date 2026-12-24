@@ -73,6 +73,19 @@ export async function GET() {
     orderBy: { scheduledAt: "asc" },
   });
   const backlog = await backlogDays(null, s);
+  // Passed series that never went on a main channel, by how many views their story already has on YouTube.
+  const spare = await db.series.findMany({
+    where: {
+      stage: "IN_WORK", bannedAt: null, mainSkip: null, OR: [{ contentLang: null }, { contentLang: "en" }],
+      queueItems: { none: { account: { role: "MAIN", platform: "YOUTUBE" } } },
+    },
+    select: { ytCompetition: true, ytCompetitionAt: true },
+  });
+  const inRange = (from: number, to: number) => spare.filter((x) => x.ytCompetitionAt && (x.ytCompetition ?? 0) >= from && (x.ytCompetition ?? 0) < to).length;
+  const spareSeries = {
+    unchecked: spare.filter((x) => !x.ytCompetitionAt).length,
+    under10k: inRange(0, 1e4), to50k: inRange(1e4, 5e4), to200k: inRange(5e4, 2e5), to1m: inRange(2e5, 1e6), over1m: inRange(1e6, Infinity),
+  };
   const mainOut = await Promise.all(
     mains.map(async (m) => {
       const zone = GEOS[m.geo as keyof typeof GEOS].tz;
@@ -175,6 +188,7 @@ export async function GET() {
       queuedForTest: testQueued,
     },
     mains: mainOut,
+    spareSeries,
     backlogDays: Number.isFinite(backlog) ? Math.round(backlog * 10) / 10 : null,
     problems: problems.map((p) => ({ ...p, channel: handle.get(p.accountId) })),
     duplicates,
