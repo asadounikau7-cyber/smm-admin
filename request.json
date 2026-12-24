@@ -1,1 +1,1 @@
-{"id":"r179812118430664","calls":[{"method":"GET","path":"/api/v1/report"},{"method":"POST","path":"/api/v1/report/branding","body":{"handle":"gradyplay-o4e"}}]}
+{"id":"r179812259123579","calls":[{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=30"},{"method":"GET","path":"/api/v1/publications?from=2026-12-24T18:00:00Z&to=2026-12-27T00:00:00Z&accountId=cmwnoyvkr0002qt1soyadt4fv"}]}
