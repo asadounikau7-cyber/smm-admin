@@ -1,1 +1,1 @@
-{"id":"r179812267214419","calls":[{"method":"GET","path":"/api/v1/publications?from=2026-12-01T14:00:00Z&to=2026-12-01T19:00:00Z&accountId=cmwnoyvkr0002qt1soyadt4fv"}]}
+{"id":"r17981226932143","calls":[{"method":"PATCH","path":"/api/v1/publications/cmx3mej0x1yc1qm0w2d84nnfi","body":{"rowVersion":0,"action":"cancel"}},{"method":"PATCH","path":"/api/v1/publications/cmx3mej171yc4qm0witie0rzd","body":{"rowVersion":0,"action":"cancel"}},{"method":"PATCH","path":"/api/v1/publications/cmx3mej1g1yc7qm0wuhnk2cws","body":{"rowVersion":0,"action":"cancel"}}]}
