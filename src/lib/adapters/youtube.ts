@@ -654,6 +654,52 @@ export async function ytVideoStats(account: SocialAccount, ids: string[]) {
   return out;
 }
 
+/**
+ * Channel look: description, keywords and banner. YouTube's API can't change the channel's name or avatar
+ * (only YouTube Studio can). The rest of the branding settings is sent back as it was.
+ */
+export async function ytApplyBranding(account: SocialAccount, b: { description: string; keywords: string; banner?: Buffer }) {
+  const read = async () => (await api(account, "channels?part=snippet,brandingSettings&mine=true")).body.items?.[0];
+  const ch = await read();
+  if (!ch) throw new Error("Канал не найден");
+  // The connected token must belong to the channel this account stands for.
+  if (account.externalId && account.externalId !== ch.id) throw new Error(`Токен от другого канала (${ch.id})`);
+  let bannerUrl: string | undefined;
+  if (b.banner) {
+    const project = ytProject(account);
+    await quotaGate(project);
+    const token = await ytAccessToken(account);
+    const r = await httpJson("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert?uploadType=media", {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "image/png" },
+      body: new Uint8Array(b.banner),
+    });
+    await quotaAfter(project, "POST", "https://www.googleapis.com/youtube/v3/channelBanners");
+    bannerUrl = r.body.url;
+  }
+  const old = ch.brandingSettings ?? {};
+  await api(account, "channels?part=brandingSettings", {
+    method: "PUT",
+    body: JSON.stringify({
+      id: ch.id,
+      brandingSettings: {
+        ...old,
+        channel: { ...(old.channel ?? {}), description: b.description, keywords: b.keywords },
+        ...(bannerUrl ? { image: { bannerExternalUrl: bannerUrl } } : {}),
+      },
+    }),
+  });
+  const now = await read();
+  return {
+    id: ch.id as string,
+    title: now?.snippet?.title as string,
+    customUrl: now?.snippet?.customUrl as string | undefined,
+    description: now?.brandingSettings?.channel?.description as string | undefined,
+    keywords: now?.brandingSettings?.channel?.keywords as string | undefined,
+    banner: now?.brandingSettings?.image?.bannerExternalUrl as string | undefined,
+  };
+}
+
 /** Worker: today's snapshot for every connected YouTube channel (overwritten through the day). */
 export async function collectChannelStats(now = new Date()) {
   const { DateTime } = await import("luxon");
