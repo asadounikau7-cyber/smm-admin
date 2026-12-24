@@ -1,1 +1,1 @@
-{"id":"r179803566119673","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"}]}
+{"id":"r179811986610327","calls":[{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=30"}]}
