@@ -1,35 +1,13 @@
 {
- "id": "r17981211345278",
- "at": "2026-12-24T14:06:05.086Z",
+ "id": "r179812118430664",
+ "at": "2026-12-24T14:06:41.656Z",
  "results": [
-  {
-   "method": "POST",
-   "path": "/api/v1/report/branding",
-   "status": 200,
-   "body": {
-    "id": "UCk381wxYnqYJBs9WikHwA8Q",
-    "title": "Andrei Sadovnikov",
-    "customUrl": "@andreisadovnikov3",
-    "banner": "https://yt3.googleusercontent.com/TdjwpWg9YDtchtHDq3B0nXR3z5MYqFf5MNm6pN4dgLla53JRuWhqaFF14HPb7gm_r2u6G_v1aw"
-   }
-  },
-  {
-   "method": "POST",
-   "path": "/api/v1/report/branding",
-   "status": 200,
-   "body": {
-    "id": "UCRNBr_b8gDCyUtOSEhuaFXg",
-    "title": "grady play",
-    "customUrl": "@gradyplay-o4e",
-    "banner": "https://yt3.googleusercontent.com/9wIn7quuNqOMUY8be2YvyDQ8ZaZWyTvgjzu7eLAu0qS6X3Z_brmwsAePdrpSiJN_royrOI4NZA"
-   }
-  },
   {
    "method": "GET",
    "path": "/api/v1/report",
    "status": 200,
    "body": {
-    "generatedAt": "2026-12-24T14:06:04.938Z",
+    "generatedAt": "2026-12-24T14:06:40.362Z",
     "baseTimezone": "America/Winnipeg",
     "settings": {
      "conveyor": true,
@@ -1084,6 +1062,19 @@
       "synopsis": null
      }
     ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/report/branding",
+   "status": 200,
+   "body": {
+    "id": "UCRNBr_b8gDCyUtOSEhuaFXg",
+    "title": "grady play",
+    "customUrl": "@gradyplay-o4e",
+    "description": "Short dramas in one-minute episodes: contract marriages, mafia bosses, dark secrets and dangerous love.\nA new drama starts every day. Watch Part 1, then the next parts right after it.\nSubscribe so you never miss what happens next!\n\n#shortdrama #romancedrama #minidrama #shorts",
+    "keywords": "\"short drama\" \"romance drama\" \"mini drama\" \"drama shorts\" \"mafia romance\" \"contract marriage\"",
+    "banner": "https://yt3.googleusercontent.com/9wIn7quuNqOMUY8be2YvyDQ8ZaZWyTvgjzu7eLAu0qS6X3Z_brmwsAePdrpSiJN_royrOI4NZA"
    }
   }
  ]
