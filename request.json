@@ -1,1 +1,1 @@
-{"id":"r179811986610327","calls":[{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=30"}]}
+{"id":"r17981211345278","calls":[{"method":"POST","path":"/api/v1/report/branding","body":{"handle":"andreisadovnikov3"}},{"method":"POST","path":"/api/v1/report/branding","body":{"handle":"gradyplay-o4e"}},{"method":"GET","path":"/api/v1/report"}]}
