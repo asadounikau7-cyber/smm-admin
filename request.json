@@ -1,1 +1,1 @@
-{"id":"r179812280417279","calls":[{"method":"GET","path":"/api/v1/publications?from=2026-12-01T14:00:00Z&to=2026-12-01T19:00:00Z&accountId=cmwnoyvkr0002qt1soyadt4fv"}]}
+{"id":"r179820844823911","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"}]}
