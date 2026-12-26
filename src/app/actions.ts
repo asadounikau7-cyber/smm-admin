@@ -13,6 +13,7 @@ import { catalogConfigured, env } from "@/lib/env";
 import { probePending, syncCatalog } from "@/lib/sync";
 import { approveWeek, buildWeek, revalidatePlan } from "@/lib/planner";
 import { parseLocal, toLocal, type Slot } from "@/lib/time";
+import { recheckAccount } from "@/lib/accountCheck";
 import { adapterFor } from "@/lib/adapters";
 import { ytSetPrivacy } from "@/lib/adapters/youtube";
 import { makeCover } from "@/lib/covers";
@@ -162,20 +163,7 @@ export async function updateAccountAction(f: FormData) {
 
 export async function checkAccountAction(f: FormData) {
   await requireUser();
-  const a = await db.socialAccount.findUniqueOrThrow({ where: { id: s(f, "id") } });
-  const ad = adapterFor(a);
-  const r = ad ? await ad.checkAccount(a) : { ok: true };
-  await db.socialAccount.update({
-    where: { id: a.id },
-    data: { lastCheckedAt: new Date(), lastError: r.ok ? null : r.error, status: r.ok ? (a.status === "DISABLED" ? "DISABLED" : "ACTIVE") : "NEEDS_RECONNECT" },
-  });
-  if (r.ok) {
-    // Access is back: release jobs that were paused because of this account.
-    await db.publicationJob.updateMany({
-      where: { accountId: a.id, status: "ACTION_REQUIRED", errorCode: "AUTH", scheduledAt: { gt: new Date() } },
-      data: { status: "QUEUED", errorCode: null, errorMessage: null, attemptCount: 0, nextAttemptAt: null },
-    });
-  }
+  await recheckAccount(s(f, "id"));
   revalidatePath("/accounts");
 }
 
