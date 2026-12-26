@@ -1,1 +1,1 @@
-{"id":"r17982985482217","calls":[{"method":"POST","path":"/api/v1/report/check-account","body":{"handle":"plottwistdailytvv"}},{"method":"GET","path":"/api/v1/report"}]}
+{"id":"r17982986383929","calls":[{"method":"GET","path":"/api/v1/publications?accountId=cmwnpb43v000dqt1sx4ojyniy&from=2026-12-18T00:00:00Z&to=2027-01-15T00:00:00Z"}]}
