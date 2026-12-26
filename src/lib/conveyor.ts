@@ -541,6 +541,9 @@ export async function dropMainDuplicates() {
   return dropped;
 }
 
+/** How many waiting episodes per channel get their version made ahead (8 days at 4 a day). */
+const VERSIONS_AHEAD = 32;
+
 /**
  * Uniqueization: a main channel with its own edit template publishes its own version of each episode.
  * A version is made (and rendered by the agent or the server) as soon as the episode is in the
@@ -570,7 +573,9 @@ export async function prepareChannelVersions() {
       m.editTemplateId!,
       [...open].sort((a, b) => when(a) - when(b)).map((i) => byEpisode.get(i.episodeId)).filter(Boolean) as string[],
     );
-    const missing = open.filter((i) => !have.has(i.episodeId));
+    // Only the next ~8 days per channel: renders wait on the small server disk until their slot.
+    const next = new Set([...open].sort((a, b) => when(a) - when(b) || a.position - b.position).slice(0, VERSIONS_AHEAD).map((i) => i.id));
+    const missing = open.filter((i) => next.has(i.id) && !have.has(i.episodeId));
     const bySeries = new Map<string, string[]>();
     for (const i of missing) {
       const ep = await db.episode.findUnique({ where: { id: i.episodeId }, select: { season: true, number: true } });
