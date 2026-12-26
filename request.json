@@ -1,1 +1,1 @@
-{"id":"r179829484611383","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"},{"method":"GET","path":"/api/v1/publications?from=2026-12-18T00:00:00Z&to=2026-12-30T00:00:00Z&accountId=cmwnpb43v000dqt1sx4ojyniy"}]}
+{"id":"r17982985482217","calls":[{"method":"POST","path":"/api/v1/report/check-account","body":{"handle":"plottwistdailytvv"}},{"method":"GET","path":"/api/v1/report"}]}
