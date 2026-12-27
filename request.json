@@ -1,1 +1,1 @@
-{"id":"r179830104419204","calls":[{"method":"POST","path":"/api/v1/report/skip-child","body":{"titles":["THE CEO WHO BORE THE KING’S HEIR","The Only Pregnant Man on Earth","The Heir in Her Belly"],"reason":"сюжет о беременности и младенце"}},{"method":"GET","path":"/api/v1/report"}]}
+{"id":"r17983812394760","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"}]}
