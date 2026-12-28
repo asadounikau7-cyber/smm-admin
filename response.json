@@ -1,202 +1,1584 @@
 {
- "id": "r179846774532303",
- "at": "2026-12-28T14:22:41.350Z",
+ "id": "r179846781022750",
+ "at": "2026-12-28T14:23:47.488Z",
  "results": [
   {
-   "method": "PATCH",
-   "path": "/api/v1/publications/cmx42ds1q6b6lqm0wbflt3dtn",
+   "method": "GET",
+   "path": "/api/v1/publications?from=2026-12-03T17:00:00Z&to=2026-12-04T03:00:00Z&accountId=cmwno1n3d0002ln1s8limh0po",
    "status": 200,
-   "body": {
-    "id": "cmx42ds1q6b6lqm0wbflt3dtn",
-    "planId": "cmwznacf2je56o30wyj4hnzzy",
-    "ruleId": null,
-    "accountId": "cmwno1n3d0002ln1s8limh0po",
-    "assetVersionId": "cmx42isif6gktqm0wbc0n6eqx",
-    "coverKey": null,
-    "platform": "YOUTUBE",
-    "format": "YT_SHORT",
-    "visibility": "PUBLIC",
-    "instanceKey": "conveyor:ep:cmwk456qk0aais50wg9mpc3rp",
-    "status": "CANCEL_PENDING",
-    "blockReasons": null,
-    "manualEdit": false,
-    "excluded": false,
-    "scheduledAt": "2026-12-03T18:05:00.000Z",
-    "localTime": "2026-12-03 13:05",
-    "timezone": "America/New_York",
-    "deadlineAt": "2026-12-03T18:35:00.000Z",
-    "caption": "Mother's Instinct: The 72-Hour Train | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-    "title": "Mother's Instinct: The 72-Hour Train | Part 2 #shortdrama",
-    "meta": {
-     "tags": [
-      "Mother's Instinct: The 72-Hour Train",
-      "Mother's Instinct: The 72-Hour Train part 2",
-      "short drama",
-      "mini drama",
-      "drama",
-      "drama shorts",
-      "shorts",
-      "romance drama",
-      "movie clips",
-      "drama series"
-     ],
-     "ytMeta": 4,
-     "adapter": {
-      "videoId": "2YtJYvnQGGQ",
-      "scheduledNatively": true
-     },
-     "assetId": "cmx42isic6gkrqm0w3l6jpput",
-     "purpose": "launch",
-     "conveyor": true,
-     "seriesId": "cmwk456qj0aags50wybowckz5",
-     "episodeId": "cmwk456qk0aais50wg9mpc3rp",
-     "variantId": "cmx42drxh6b6dqm0wk3g7ulfz",
-     "playlistId": "PLJoJx7P3my-A",
-     "nextComment": "Ugxup-IPP-ePJrFF4Jt4AaABAg",
-     "variantCode": "639649-S01E02-EN-V001"
+   "body": [
+    {
+     "id": "cmx42ds1q6b6lqm0wbflt3dtn",
+     "planId": "cmwznacf2je56o30wyj4hnzzy",
+     "ruleId": null,
+     "accountId": "cmwno1n3d0002ln1s8limh0po",
+     "assetVersionId": "cmx42isif6gktqm0wbc0n6eqx",
+     "coverKey": null,
+     "platform": "YOUTUBE",
+     "format": "YT_SHORT",
+     "visibility": "PUBLIC",
+     "instanceKey": "conveyor:ep:cmwk456qk0aais50wg9mpc3rp",
+     "status": "CANCELLED",
+     "blockReasons": null,
+     "manualEdit": false,
+     "excluded": false,
+     "scheduledAt": "2026-12-03T18:05:00.000Z",
+     "localTime": "2026-12-03 13:05",
+     "timezone": "America/New_York",
+     "deadlineAt": "2026-12-03T18:35:00.000Z",
+     "caption": "Mother's Instinct: The 72-Hour Train | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
+     "title": "Mother's Instinct: The 72-Hour Train | Part 2 #shortdrama",
+     "idempotencyKey": "7da71af73f50cd9d195de6b7ef72e4018f25d1a0",
+     "externalId": "2YtJYvnQGGQ",
+     "externalUrl": "https://www.youtube.com/shorts/2YtJYvnQGGQ",
+     "errorCode": null,
+     "errorMessage": null,
+     "leaseUntil": null,
+     "attemptCount": 0,
+     "nextAttemptAt": null,
+     "rowVersion": 1,
+     "createdAt": "2026-12-01T02:14:54.014Z",
+     "updatedAt": "2026-12-28T14:22:53.779Z",
+     "account": {
+      "platform": "YOUTUBE",
+      "handle": "velvetdramatvv",
+      "externalId": "UCjxqmaoUDB3SOrDLtK94pWg"
+     }
     },
-    "idempotencyKey": "7da71af73f50cd9d195de6b7ef72e4018f25d1a0",
-    "externalId": "2YtJYvnQGGQ",
-    "externalUrl": "https://www.youtube.com/shorts/2YtJYvnQGGQ",
-    "errorCode": null,
-    "errorMessage": null,
-    "leaseUntil": null,
-    "attemptCount": 0,
-    "nextAttemptAt": null,
-    "rowVersion": 1,
-    "createdAt": "2026-12-01T02:14:54.014Z",
-    "updatedAt": "2026-12-28T14:22:40.947Z"
-   }
+    {
+     "id": "cmx3ym1zw59bvqm0wrd4je3o2",
+     "planId": "cmwznacf2je56o30wyj4hnzzy",
+     "ruleId": null,
+     "accountId": "cmwno1n3d0002ln1s8limh0po",
+     "assetVersionId": "cmx3yr0so5eq1qm0wnqjprdmd",
+     "coverKey": null,
+     "platform": "YOUTUBE",
+     "format": "YT_SHORT",
+     "visibility": "PUBLIC",
+     "instanceKey": "conveyor:ep:cmwk455i006v6s50wxxtd1dxk",
+     "status": "PUBLISHED",
+     "blockReasons": null,
+     "manualEdit": false,
+     "excluded": false,
+     "scheduledAt": "2026-12-03T20:50:00.000Z",
+     "localTime": "2026-12-03 15:50",
+     "timezone": "America/New_York",
+     "deadlineAt": "2026-12-03T21:20:00.000Z",
+     "caption": "I Cooked Our Way Out of Poverty | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
+     "title": "I Cooked Our Way Out of Poverty | Part 2 #shortdrama",
+     "idempotencyKey": "37252fcf353d53801789df03bf26a96b725d0f18",
+     "externalId": "yKxp89gPVOg",
+     "externalUrl": "https://www.youtube.com/shorts/yKxp89gPVOg",
+     "errorCode": null,
+     "errorMessage": null,
+     "leaseUntil": null,
+     "attemptCount": 0,
+     "nextAttemptAt": null,
+     "rowVersion": 0,
+     "createdAt": "2026-12-01T00:29:21.693Z",
+     "updatedAt": "2026-12-04T08:10:38.286Z",
+     "account": {
+      "platform": "YOUTUBE",
+      "handle": "velvetdramatvv",
+      "externalId": "UCjxqmaoUDB3SOrDLtK94pWg"
+     }
+    },
+    {
+     "id": "cmx3ym20359byqm0w1mrcu29s",
+     "planId": "cmwznacf2je56o30wyj4hnzzy",
+     "ruleId": null,
+     "accountId": "cmwno1n3d0002ln1s8limh0po",
+     "assetVersionId": "cmx3yug055eq5qm0wc7twxktn",
+     "coverKey": null,
+     "platform": "YOUTUBE",
+     "format": "YT_SHORT",
+     "visibility": "PUBLIC",
+     "instanceKey": "conveyor:ep:cmwk455i006v7s50wo6lougop",
+     "status": "PUBLISHED",
+     "blockReasons": null,
+     "manualEdit": false,
+     "excluded": false,
+     "scheduledAt": "2026-12-03T22:10:00.000Z",
+     "localTime": "2026-12-03 17:10",
+     "timezone": "America/New_York",
+     "deadlineAt": "2026-12-03T22:40:00.000Z",
+     "caption": "I Cooked Our Way Out of Poverty | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
+     "title": "I Cooked Our Way Out of Poverty | Part 3 #shortdrama",
+     "idempotencyKey": "528330dbe8587dc2ea7147317920af2baa1e9507",
+     "externalId": "4K5C0C2efnQ",
+     "externalUrl": "https://www.youtube.com/shorts/4K5C0C2efnQ",
+     "errorCode": null,
+     "errorMessage": null,
+     "leaseUntil": null,
+     "attemptCount": 0,
+     "nextAttemptAt": null,
+     "rowVersion": 0,
+     "createdAt": "2026-12-01T00:29:21.699Z",
+     "updatedAt": "2026-12-03T22:20:30.726Z",
+     "account": {
+      "platform": "YOUTUBE",
+      "handle": "velvetdramatvv",
+      "externalId": "UCjxqmaoUDB3SOrDLtK94pWg"
+     }
+    },
+    {
+     "id": "cmx42ds1c6b6iqm0wghw1zmi8",
+     "planId": "cmwznacf2je56o30wyj4hnzzy",
+     "ruleId": null,
+     "accountId": "cmwno1n3d0002ln1s8limh0po",
+     "assetVersionId": "cmx42g78b6b6sqm0wai028t43",
+     "coverKey": null,
+     "platform": "YOUTUBE",
+     "format": "YT_SHORT",
+     "visibility": "PUBLIC",
+     "instanceKey": "conveyor:ep:cmwk456qk0aahs50w6a0uyz16",
+     "status": "CANCELLED",
+     "blockReasons": null,
+     "manualEdit": false,
+     "excluded": false,
+     "scheduledAt": "2026-12-03T23:35:00.000Z",
+     "localTime": "2026-12-03 18:35",
+     "timezone": "America/New_York",
+     "deadlineAt": "2026-12-04T00:05:00.000Z",
+     "caption": "Mother's Instinct: The 72-Hour Train | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
+     "title": "Mother's Instinct: The 72-Hour Train | Part 1 #shortdrama",
+     "idempotencyKey": "88ffab6e0ec3dab5e82b182ff38b6d8096725ac7",
+     "externalId": "pLE3r0q3Cr4",
+     "externalUrl": "https://www.youtube.com/shorts/pLE3r0q3Cr4",
+     "errorCode": null,
+     "errorMessage": null,
+     "leaseUntil": null,
+     "attemptCount": 0,
+     "nextAttemptAt": null,
+     "rowVersion": 1,
+     "createdAt": "2026-12-01T02:14:54.000Z",
+     "updatedAt": "2026-12-28T14:22:54.836Z",
+     "account": {
+      "platform": "YOUTUBE",
+      "handle": "velvetdramatvv",
+      "externalId": "UCjxqmaoUDB3SOrDLtK94pWg"
+     }
+    },
+    {
+     "id": "cmx42ds226b6oqm0wh5s6npks",
+     "planId": "cmwznacf2je56o30wyj4hnzzy",
+     "ruleId": null,
+     "accountId": "cmwno1n3d0002ln1s8limh0po",
+     "assetVersionId": "cmx42kzp96gl1qm0wnie7gfmr",
+     "coverKey": null,
+     "platform": "YOUTUBE",
+     "format": "YT_SHORT",
+     "visibility": "PUBLIC",
+     "instanceKey": "conveyor:ep:cmwk456qk0aajs50w4hg5646d",
+     "status": "CANCELLED",
+     "blockReasons": null,
+     "manualEdit": false,
+     "excluded": false,
+     "scheduledAt": "2026-12-04T02:15:00.000Z",
+     "localTime": "2026-12-03 21:15",
+     "timezone": "America/New_York",
+     "deadlineAt": "2026-12-04T02:45:00.000Z",
+     "caption": "Mother's Instinct: The 72-Hour Train | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
+     "title": "Mother's Instinct: The 72-Hour Train | Part 3 #shortdrama",
+     "idempotencyKey": "d7c1d6a6b6a45b93b6136eec6c89000d19a008c1",
+     "externalId": "iU-HzmPDsDE",
+     "externalUrl": "https://www.youtube.com/shorts/iU-HzmPDsDE",
+     "errorCode": null,
+     "errorMessage": null,
+     "leaseUntil": null,
+     "attemptCount": 0,
+     "nextAttemptAt": null,
+     "rowVersion": 1,
+     "createdAt": "2026-12-01T02:14:54.026Z",
+     "updatedAt": "2026-12-28T14:22:55.967Z",
+     "account": {
+      "platform": "YOUTUBE",
+      "handle": "velvetdramatvv",
+      "externalId": "UCjxqmaoUDB3SOrDLtK94pWg"
+     }
+    }
+   ]
   },
   {
-   "method": "PATCH",
-   "path": "/api/v1/publications/cmx42ds1c6b6iqm0wghw1zmi8",
+   "method": "GET",
+   "path": "/api/v1/report",
    "status": 200,
    "body": {
-    "id": "cmx42ds1c6b6iqm0wghw1zmi8",
-    "planId": "cmwznacf2je56o30wyj4hnzzy",
-    "ruleId": null,
-    "accountId": "cmwno1n3d0002ln1s8limh0po",
-    "assetVersionId": "cmx42g78b6b6sqm0wai028t43",
-    "coverKey": null,
-    "platform": "YOUTUBE",
-    "format": "YT_SHORT",
-    "visibility": "PUBLIC",
-    "instanceKey": "conveyor:ep:cmwk456qk0aahs50w6a0uyz16",
-    "status": "CANCEL_PENDING",
-    "blockReasons": null,
-    "manualEdit": false,
-    "excluded": false,
-    "scheduledAt": "2026-12-03T23:35:00.000Z",
-    "localTime": "2026-12-03 18:35",
-    "timezone": "America/New_York",
-    "deadlineAt": "2026-12-04T00:05:00.000Z",
-    "caption": "Mother's Instinct: The 72-Hour Train | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-    "title": "Mother's Instinct: The 72-Hour Train | Part 1 #shortdrama",
-    "meta": {
-     "tags": [
-      "Mother's Instinct: The 72-Hour Train",
-      "Mother's Instinct: The 72-Hour Train part 1",
-      "short drama",
-      "mini drama",
-      "drama",
-      "drama shorts",
-      "shorts",
-      "romance drama",
-      "movie clips",
-      "drama series"
-     ],
-     "ytMeta": 4,
-     "adapter": {
-      "videoId": "pLE3r0q3Cr4",
-      "scheduledNatively": true
-     },
-     "assetId": "cmx42g7896b6qqm0whaf3llnj",
-     "purpose": "launch",
+    "generatedAt": "2026-12-28T14:23:47.379Z",
+    "baseTimezone": "America/Winnipeg",
+    "settings": {
      "conveyor": true,
-     "seriesId": "cmwk456qj0aags50wybowckz5",
-     "episodeId": "cmwk456qk0aahs50w6a0uyz16",
-     "variantId": "cmx42drxd6b6bqm0wpkqg4n4t",
-     "playlistId": "PLJoJx7P3my-A",
-     "nextComment": "UgyDfSwE1cjkyg7vAn54AaABAg",
-     "variantCode": "639649-S01E01-EN-V001"
-    },
-    "idempotencyKey": "88ffab6e0ec3dab5e82b182ff38b6d8096725ac7",
-    "externalId": "pLE3r0q3Cr4",
-    "externalUrl": "https://www.youtube.com/shorts/pLE3r0q3Cr4",
-    "errorCode": null,
-    "errorMessage": null,
-    "leaseUntil": null,
-    "attemptCount": 0,
-    "nextAttemptAt": null,
-    "rowVersion": 1,
-    "createdAt": "2026-12-01T02:14:54.000Z",
-    "updatedAt": "2026-12-28T14:22:41.136Z"
-   }
-  },
-  {
-   "method": "PATCH",
-   "path": "/api/v1/publications/cmx42ds226b6oqm0wh5s6npks",
-   "status": 200,
-   "body": {
-    "id": "cmx42ds226b6oqm0wh5s6npks",
-    "planId": "cmwznacf2je56o30wyj4hnzzy",
-    "ruleId": null,
-    "accountId": "cmwno1n3d0002ln1s8limh0po",
-    "assetVersionId": "cmx42kzp96gl1qm0wnie7gfmr",
-    "coverKey": null,
-    "platform": "YOUTUBE",
-    "format": "YT_SHORT",
-    "visibility": "PUBLIC",
-    "instanceKey": "conveyor:ep:cmwk456qk0aajs50w4hg5646d",
-    "status": "CANCEL_PENDING",
-    "blockReasons": null,
-    "manualEdit": false,
-    "excluded": false,
-    "scheduledAt": "2026-12-04T02:15:00.000Z",
-    "localTime": "2026-12-03 21:15",
-    "timezone": "America/New_York",
-    "deadlineAt": "2026-12-04T02:45:00.000Z",
-    "caption": "Mother's Instinct: The 72-Hour Train | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-    "title": "Mother's Instinct: The 72-Hour Train | Part 3 #shortdrama",
-    "meta": {
-     "tags": [
-      "Mother's Instinct: The 72-Hour Train",
-      "Mother's Instinct: The 72-Hour Train part 3",
-      "short drama",
-      "mini drama",
-      "drama",
-      "drama shorts",
-      "shorts",
-      "romance drama",
-      "movie clips",
-      "drama series"
+     "mainSlots": [
+      "10:00",
+      "14:00",
+      "18:00",
+      "21:00"
      ],
-     "ytMeta": 4,
-     "adapter": {
-      "videoId": "iU-HzmPDsDE",
-      "scheduledNatively": true
-     },
-     "assetId": "cmx42kzoy6gkzqm0wdkwpnlqm",
-     "purpose": "launch",
-     "conveyor": true,
-     "seriesId": "cmwk456qj0aags50wybowckz5",
-     "episodeId": "cmwk456qk0aajs50w4hg5646d",
-     "variantId": "cmx42drxk6b6fqm0wz6o2b5gr",
-     "playlistId": "PLJoJx7P3my-A",
-     "variantCode": "639649-S01E03-EN-V001"
+     "mainEpisodes": 10,
+     "testSlots": [
+      "09:00",
+      "11:00",
+      "13:00",
+      "15:00",
+      "17:00",
+      "19:00"
+     ],
+     "channelVersions": true,
+     "mainMaxViews": 50000,
+     "filmAccounts": [
+      "cliffhangerclubtvx"
+     ],
+     "filmAsap": true
     },
-    "idempotencyKey": "d7c1d6a6b6a45b93b6136eec6c89000d19a008c1",
-    "externalId": "iU-HzmPDsDE",
-    "externalUrl": "https://www.youtube.com/shorts/iU-HzmPDsDE",
-    "errorCode": null,
-    "errorMessage": null,
-    "leaseUntil": null,
-    "attemptCount": 0,
-    "nextAttemptAt": null,
-    "rowVersion": 1,
-    "createdAt": "2026-12-01T02:14:54.026Z",
-    "updatedAt": "2026-12-28T14:22:41.321Z"
+    "stats": [
+     {
+      "handle": "cliffhangerclubtvx",
+      "role": "MAIN",
+      "geo": "UK",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 1,
+      "views": 316,
+      "likes": 4,
+      "comments": 109,
+      "publicVideos": 180,
+      "delta": {
+       "subscribers": 0,
+       "views": 15,
+       "likes": 1,
+       "publicVideos": 1,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "xzHkSAJu89M",
+       "title": "My Second Life as the Queen My Brothers Couldn’t Control | Full Series",
+       "views": 27
+      },
+      "publishedLast24h": 5
+     },
+     {
+      "handle": "plottwistdailytvv",
+      "role": "MAIN",
+      "geo": "UK",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 2,
+      "views": 852,
+      "likes": 3,
+      "comments": 82,
+      "publicVideos": 131,
+      "delta": {
+       "subscribers": 0,
+       "views": 4,
+       "likes": 0,
+       "publicVideos": 3,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "2e-xWyOuj6c",
+       "title": "Mighty Tyrant, Tender Love | Part 3 #shortdrama",
+       "views": 70
+      },
+      "publishedLast24h": 4
+     },
+     {
+      "handle": "storyvibesitv",
+      "role": "MAIN",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 3,
+      "views": 748,
+      "likes": 1,
+      "comments": 120,
+      "publicVideos": 181,
+      "delta": {
+       "subscribers": 0,
+       "views": 33,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "Wm2snBW_VFA",
+       "title": "She looked like the prey, until the hunt began | Part 1 #shortdrama",
+       "views": 96
+      },
+      "publishedLast24h": 4
+     },
+     {
+      "handle": "velvetdramatvv",
+      "role": "MAIN",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 3,
+      "views": 465,
+      "likes": 4,
+      "comments": 124,
+      "publicVideos": 179,
+      "delta": {
+       "subscribers": 1,
+       "views": 25,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "ePS5CGQC-4o",
+       "title": "Exiled by the Wolf King, his queen returns with a vengeance | Part 3 #shortdrama",
+       "views": 42
+      },
+      "publishedLast24h": 4
+     },
+     {
+      "handle": "andreisadovnikov3",
+      "role": "MAIN",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 1,
+      "likes": 0,
+      "comments": 12,
+      "publicVideos": 16,
+      "delta": {
+       "subscribers": 0,
+       "views": 1,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "XiIEIQ2Ufvg",
+       "title": "The reborn prince with a silver horn returns for vengeance | Part 5 #shortdrama",
+       "views": 1
+      },
+      "publishedLast24h": 4
+     },
+     {
+      "handle": "gradyplay-o4e",
+      "role": "MAIN",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 220,
+      "likes": 2,
+      "comments": 12,
+      "publicVideos": 16,
+      "delta": {
+       "subscribers": 0,
+       "views": 152,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "r8RDybYi7Vs",
+       "title": "The beast king took a secret bride, and the kingdom must never know | Part 1 #shortdrama",
+       "views": 90
+      },
+      "publishedLast24h": 4
+     },
+     {
+      "handle": "mariadubko",
+      "role": "TEST",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "publicVideos": 0,
+      "delta": {
+       "subscribers": 0,
+       "views": 0,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": null,
+      "publishedLast24h": 0
+     },
+     {
+      "handle": "sdv12-e7w",
+      "role": "TEST",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "publicVideos": 0,
+      "delta": {
+       "subscribers": 0,
+       "views": 0,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": null,
+      "publishedLast24h": 0
+     },
+     {
+      "handle": "andrewsadovnikov8193",
+      "role": "TEST",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "publicVideos": 5,
+      "delta": {
+       "subscribers": 0,
+       "views": 0,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": {
+       "id": "DA_F0ibZbMA",
+       "title": "AztecJourney1",
+       "views": 3
+      },
+      "publishedLast24h": 0
+     },
+     {
+      "handle": "mikhaildobrin",
+      "role": "TEST",
+      "geo": "US",
+      "day": "2026-12-28",
+      "takenAt": "2026-12-28T14:20:55.148Z",
+      "subscribers": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "publicVideos": 0,
+      "delta": {
+       "subscribers": 0,
+       "views": 0,
+       "likes": 0,
+       "publicVideos": 0,
+       "vsDay": "2026-12-27"
+      },
+      "top": null,
+      "publishedLast24h": 0
+     }
+    ],
+    "statsTakenAt": "2026-12-28T14:20:55.148Z",
+    "goneChannels": [],
+    "catalog": {
+     "TEST_FAILED": 190,
+     "IN_WORK": 442,
+     "NEW": 29
+    },
+    "tests": {
+     "jobs": [],
+     "decided": [],
+     "testingNow": [],
+     "queuedForTest": 0
+    },
+    "mains": [
+     {
+      "handle": "andreisadovnikov3",
+      "geo": "US",
+      "tz": "America/New_York",
+      "template": "Sweet Payback",
+      "published24h": [
+       {
+        "at": "2026-12-27T15:00:00.000Z",
+        "title": "The reborn prince with a silver horn returns for vengeance | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/XiIEIQ2Ufvg",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T19:00:00.000Z",
+        "title": "The devil has claimed her, and he never gives back what's his | Part 1 #shortdrama",
+        "url": "https://www.youtube.com/shorts/t44cUyixQHE",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T23:00:00.000Z",
+        "title": "The devil has claimed her, and he never gives back what's his | Part 2 #shortdrama",
+        "url": "https://www.youtube.com/shorts/laYZzXOWNs8",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T02:00:00.000Z",
+        "title": "The devil has claimed her, and he never gives back what's his | Part 3 #shortdrama",
+        "url": "https://www.youtube.com/shorts/THGnfD61DKA",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T15:00:00.000Z",
+         "local": "10:00",
+         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 1 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/zKZBH32jxyU"
+        },
+        {
+         "at": "2026-12-28T19:00:00.000Z",
+         "local": "14:00",
+         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 2 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/WU0b17M3NlI"
+        },
+        {
+         "at": "2026-12-28T23:00:00.000Z",
+         "local": "18:00",
+         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 3 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T02:00:00.000Z",
+         "local": "21:00",
+         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-29T15:00:00.000Z",
+         "local": "10:00",
+         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T19:00:00.000Z",
+         "local": "14:00",
+         "title": "Their vows were made in the dark, and someone was listening | Part 1 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T23:00:00.000Z",
+         "local": "18:00",
+         "title": "Their vows were made in the dark, and someone was listening | Part 2 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-30T02:00:00.000Z",
+         "local": "21:00",
+         "title": "Their vows were made in the dark, and someone was listening | Part 3 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 30,
+      "studioNeeded": [],
+      "lastError": null
+     },
+     {
+      "handle": "cliffhangerclubtvx",
+      "geo": "UK",
+      "tz": "Europe/London",
+      "template": "Cliffhanger Club — уникализация",
+      "published24h": [
+       {
+        "at": "2026-12-27T18:00:00.000Z",
+        "title": "Two rulers, one destiny, and a war between their hearts | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/WvSsK2pf-hk",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T21:00:00.000Z",
+        "title": "Two rulers, one destiny, and a war between their hearts | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/mfzp-iDxLWs",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T00:15:34.998Z",
+        "title": "Falling for you feels like drowning | Full Series",
+        "url": "https://www.youtube.com/watch?v=XqI1gHXpxlk",
+        "film": true,
+        "visibility": "PRIVATE"
+       },
+       {
+        "at": "2026-12-28T00:19:34.549Z",
+        "title": "A first love kept hidden, until the confession | Full Series",
+        "url": "https://www.youtube.com/watch?v=ce65iIq2wnk",
+        "film": true,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T10:00:00.000Z",
+        "title": "She came for the fake heir's fortune, she took his heart instead | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/bjQmCG50_II",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T14:00:00.000Z",
+        "title": "She came for the fake heir's fortune, she took his heart instead | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/rT32rl-s1mI",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T00:19:34.549Z",
+         "local": "00:19",
+         "title": "A first love kept hidden, until the confession | Full Series",
+         "status": "PUBLISHED",
+         "film": true,
+         "url": "https://www.youtube.com/watch?v=ce65iIq2wnk"
+        },
+        {
+         "at": "2026-12-28T10:00:00.000Z",
+         "local": "10:00",
+         "title": "She came for the fake heir's fortune, she took his heart instead | Part 4 #shortdrama",
+         "status": "PUBLISHED",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/bjQmCG50_II"
+        },
+        {
+         "at": "2026-12-28T14:00:00.000Z",
+         "local": "14:00",
+         "title": "She came for the fake heir's fortune, she took his heart instead | Part 5 #shortdrama",
+         "status": "PUBLISHED",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/rT32rl-s1mI"
+        },
+        {
+         "at": "2026-12-28T18:00:00.000Z",
+         "local": "18:00",
+         "title": "A forbidden debt chains her to the tycoon | Part 4 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/46oajFK_540"
+        },
+        {
+         "at": "2026-12-28T21:00:00.000Z",
+         "local": "21:00",
+         "title": "A forbidden debt chains her to the tycoon | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 2,
+       "emptySlots": 2,
+       "items": [
+        {
+         "at": "2026-12-29T18:00:00.000Z",
+         "local": "18:00",
+         "title": "She's caged by a dark tycoon | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T21:00:00.000Z",
+         "local": "21:00",
+         "title": "She's caged by a dark tycoon | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 21,
+      "studioNeeded": [],
+      "lastError": null
+     },
+     {
+      "handle": "gradyplay-o4e",
+      "geo": "US",
+      "tz": "America/New_York",
+      "template": "Midnight Vows",
+      "published24h": [
+       {
+        "at": "2026-12-27T15:00:00.000Z",
+        "title": "The beast king took a secret bride, and the kingdom must never know | Part 3 #shortdrama",
+        "url": "https://www.youtube.com/shorts/MuMKHrKWv-8",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T19:00:00.000Z",
+        "title": "The beast king took a secret bride, and the kingdom must never know | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/WfmNAPg01mM",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T23:00:00.000Z",
+        "title": "The beast king took a secret bride, and the kingdom must never know | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/fonARmgWCe0",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T02:00:00.000Z",
+        "title": "The godfather wants her, and his obsession has no limits | Part 1 #shortdrama",
+        "url": "https://www.youtube.com/shorts/9fZx1Mzuzgk",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T15:00:00.000Z",
+         "local": "10:00",
+         "title": "The godfather wants her, and his obsession has no limits | Part 2 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/CDlKxbjHghk"
+        },
+        {
+         "at": "2026-12-28T19:00:00.000Z",
+         "local": "14:00",
+         "title": "The godfather wants her, and his obsession has no limits | Part 3 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/5Eu73anJiZw"
+        },
+        {
+         "at": "2026-12-28T23:00:00.000Z",
+         "local": "18:00",
+         "title": "The godfather wants her, and his obsession has no limits | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T02:00:00.000Z",
+         "local": "21:00",
+         "title": "The godfather wants her, and his obsession has no limits | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-29T15:00:00.000Z",
+         "local": "10:00",
+         "title": "They tried to break him. He's still standing, and now it's his turn | Part 1 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T19:00:00.000Z",
+         "local": "14:00",
+         "title": "They tried to break him. He's still standing, and now it's his turn | Part 2 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T23:00:00.000Z",
+         "local": "18:00",
+         "title": "They tried to break him. He's still standing, and now it's his turn | Part 3 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-30T02:00:00.000Z",
+         "local": "21:00",
+         "title": "They tried to break him. He's still standing, and now it's his turn | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 21,
+      "studioNeeded": [],
+      "lastError": null
+     },
+     {
+      "handle": "plottwistdailytvv",
+      "geo": "UK",
+      "tz": "Europe/London",
+      "template": "Plot Twist Daily — уникализация",
+      "published24h": [
+       {
+        "at": "2026-12-27T18:00:00.000Z",
+        "title": "She danced for the Mafia King to get close enough for revenge | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/AiN2c_Bkex8",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T21:00:00.000Z",
+        "title": "She danced for the Mafia King to get close enough for revenge | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/9I6Tmq7G-0Q",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T10:00:00.000Z",
+        "title": "She can't remember being an heiress. Someone wants it that way | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/WvyReygwKGA",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T14:00:00.000Z",
+        "title": "She can't remember being an heiress. Someone wants it that way | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/UX_Fx_aKMfY",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T10:00:00.000Z",
+         "local": "10:00",
+         "title": "She can't remember being an heiress. Someone wants it that way | Part 4 #shortdrama",
+         "status": "PUBLISHED",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/WvyReygwKGA"
+        },
+        {
+         "at": "2026-12-28T14:00:00.000Z",
+         "local": "14:00",
+         "title": "She can't remember being an heiress. Someone wants it that way | Part 5 #shortdrama",
+         "status": "PUBLISHED",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/UX_Fx_aKMfY"
+        },
+        {
+         "at": "2026-12-28T18:00:00.000Z",
+         "local": "18:00",
+         "title": "Married to the duke before the royal wedding, and the crown is furious | Part 4 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/zL3ttCnhv4g"
+        },
+        {
+         "at": "2026-12-28T21:00:00.000Z",
+         "local": "21:00",
+         "title": "Married to the duke before the royal wedding, and the crown is furious | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-29T10:00:00.000Z",
+         "local": "10:00",
+         "title": "She inherited her dead ex's fiancé, and his secrets | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T14:00:00.000Z",
+         "local": "14:00",
+         "title": "She inherited her dead ex's fiancé, and his secrets | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T18:00:00.000Z",
+         "local": "18:00",
+         "title": "The heiress of Black Cliff is back, and she wants it all | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T21:00:00.000Z",
+         "local": "21:00",
+         "title": "The heiress of Black Cliff is back, and she wants it all | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 76,
+      "studioNeeded": [],
+      "lastError": null
+     },
+     {
+      "handle": "storyvibesitv",
+      "geo": "US",
+      "tz": "America/New_York",
+      "template": "StoryVibe TV — пилот нарезок",
+      "published24h": [
+       {
+        "at": "2026-12-27T15:00:00.000Z",
+        "title": "She looked like the prey, until the hunt began | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/qGKgu_4E0pI",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T19:00:00.000Z",
+        "title": "She looked like the prey, until the hunt began | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/1NKc4IRCJl0",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T23:00:00.000Z",
+        "title": "His obsession began in the dark, and she can't escape it | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/HQ641I9igBI",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T02:00:00.000Z",
+        "title": "His obsession began in the dark, and she can't escape it | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/eXwqpFwvxSk",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T15:00:00.000Z",
+         "local": "10:00",
+         "title": "She feels what everyone feels, even the killer next to her | Part 4 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/-jeGeeXXecE"
+        },
+        {
+         "at": "2026-12-28T19:00:00.000Z",
+         "local": "14:00",
+         "title": "She feels what everyone feels, even the killer next to her | Part 5 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/PPvmLovQ06g"
+        },
+        {
+         "at": "2026-12-28T23:00:00.000Z",
+         "local": "18:00",
+         "title": "Taken home by five underworld bosses. Only one can have her | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T02:00:00.000Z",
+         "local": "21:00",
+         "title": "Taken home by five underworld bosses. Only one can have her | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-29T15:00:00.000Z",
+         "local": "10:00",
+         "title": "Tethered to a dragon, she uncovers the truth beneath the abyss | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T19:00:00.000Z",
+         "local": "14:00",
+         "title": "Tethered to a dragon, she uncovers the truth beneath the abyss | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T23:00:00.000Z",
+         "local": "18:00",
+         "title": "Claim my abs, then you're mine | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-30T02:00:00.000Z",
+         "local": "21:00",
+         "title": "Claim my abs, then you're mine | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 51,
+      "studioNeeded": [],
+      "lastError": null
+     },
+     {
+      "handle": "velvetdramatvv",
+      "geo": "US",
+      "tz": "America/New_York",
+      "template": "Velvet Drama — пилот нарезок",
+      "published24h": [
+       {
+        "at": "2026-12-27T15:00:00.000Z",
+        "title": "Reborn as the blood orange empress, she rules with no mercy | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/2JBBuByr6Lo",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T19:00:00.000Z",
+        "title": "The CEO is addicted to her scent, and he can't stay away | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/MJS7WPQRoGs",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-27T23:00:00.000Z",
+        "title": "The CEO is addicted to her scent, and he can't stay away | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/zRUSlcsq9Do",
+        "film": false,
+        "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-28T02:00:00.000Z",
+        "title": "An outcast wolf with a mark nobody can explain is the true heir | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/0W_7vI7RmuY",
+        "film": false,
+        "visibility": "PUBLIC"
+       }
+      ],
+      "today": {
+       "date": "2026-12-28",
+       "slots": 4,
+       "shorts": 4,
+       "emptySlots": 0,
+       "items": [
+        {
+         "at": "2026-12-28T15:00:00.000Z",
+         "local": "10:00",
+         "title": "An outcast wolf with a mark nobody can explain is the true heir | Part 5 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/z72xy_Wqh8Q"
+        },
+        {
+         "at": "2026-12-28T19:00:00.000Z",
+         "local": "14:00",
+         "title": "Her royal orc protector would cross worlds for her | Part 4 #shortdrama",
+         "status": "PROCESSING",
+         "film": false,
+         "url": "https://www.youtube.com/shorts/SYkJ8F7NpV0"
+        },
+        {
+         "at": "2026-12-28T23:00:00.000Z",
+         "local": "18:00",
+         "title": "Her royal orc protector would cross worlds for her | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T02:00:00.000Z",
+         "local": "21:00",
+         "title": "Sold to the Sun God in a desert of glass, she refuses to kneel | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "tomorrow": {
+       "date": "2026-12-29",
+       "slots": 4,
+       "shorts": 3,
+       "emptySlots": 1,
+       "items": [
+        {
+         "at": "2026-12-29T15:00:00.000Z",
+         "local": "10:00",
+         "title": "Sold to the Sun God in a desert of glass, she refuses to kneel | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T19:00:00.000Z",
+         "local": "14:00",
+         "title": "She already saved him once. She won't do it twice | Part 4 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        },
+        {
+         "at": "2026-12-29T23:00:00.000Z",
+         "local": "18:00",
+         "title": "She already saved him once. She won't do it twice | Part 5 #shortdrama",
+         "status": "QUEUED",
+         "film": false,
+         "url": null
+        }
+       ]
+      },
+      "waitingEpisodes": 80,
+      "studioNeeded": [],
+      "lastError": null
+     }
+    ],
+    "spareSeries": {
+     "unchecked": 1,
+     "under10k": 0,
+     "to50k": 0,
+     "to200k": 22,
+     "to1m": 50,
+     "over1m": 57
+    },
+    "backlogDays": 11.6,
+    "problems": [],
+    "duplicates": [],
+    "foreignOnMains": [],
+    "variants": {
+     "READY": 1320
+    },
+    "variantErrors": [],
+    "templates": [
+     {
+      "channel": "andreisadovnikov3",
+      "template": "Sweet Payback"
+     },
+     {
+      "channel": "cliffhangerclubtvx",
+      "template": "Cliffhanger Club — уникализация"
+     },
+     {
+      "channel": "dramaflixshortss",
+      "template": "DramaFlix Shorts — уникализация"
+     },
+     {
+      "channel": "dramarushstoriesall",
+      "template": "DramaRush — уникализация"
+     },
+     {
+      "channel": "gradyplay-o4e",
+      "template": "Midnight Vows"
+     },
+     {
+      "channel": "plottwistdailytvv",
+      "template": "Plot Twist Daily — уникализация"
+     },
+     {
+      "channel": "storyvibesitv",
+      "template": "StoryVibe TV — пилот нарезок"
+     },
+     {
+      "channel": "velvetdramatvv",
+      "template": "Velvet Drama — пилот нарезок"
+     }
+    ],
+    "films": [
+     {
+      "series": "Drowning in You",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 8,
+      "minutes": 10,
+      "channel": "cliffhangerclubtvx",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-28T01:19:40.908Z"
+     },
+     {
+      "series": "Confession of a Hidden First Love",
+      "status": "PUBLISHED",
+      "note": "Опубликован: https://www.youtube.com/watch?v=ce65iIq2wnk",
+      "episodes": 7,
+      "minutes": 6,
+      "channel": "cliffhangerclubtvx",
+      "at": "2026-12-28T00:19:34.549Z",
+      "url": "https://www.youtube.com/watch?v=ce65iIq2wnk",
+      "updatedAt": "2026-12-28T00:34:35.879Z"
+     },
+     {
+      "series": "Divorced for Three Days, Married a Billionaire",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 6,
+      "minutes": 8,
+      "channel": "cliffhangerclubtvx",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-27T01:20:16.456Z"
+     },
+     {
+      "series": "Can a Priest Love？",
+      "status": "PUBLISHED",
+      "note": "Опубликован: https://www.youtube.com/watch?v=vPHPAoprQTg",
+      "episodes": 5,
+      "minutes": 5,
+      "channel": "cliffhangerclubtvx",
+      "at": "2026-12-27T00:15:10.686Z",
+      "url": "https://www.youtube.com/watch?v=vPHPAoprQTg",
+      "updatedAt": "2026-12-27T00:30:11.989Z"
+     },
+     {
+      "series": "Crowned by His Empire",
+      "status": "PUBLISHED",
+      "note": "Опубликован: https://www.youtube.com/watch?v=AgTrhTIVOY8",
+      "episodes": 5,
+      "minutes": 6,
+      "channel": "cliffhangerclubtvx",
+      "at": "2026-12-26T00:18:35.539Z",
+      "url": "https://www.youtube.com/watch?v=AgTrhTIVOY8",
+      "updatedAt": "2026-12-26T00:33:36.913Z"
+     },
+     {
+      "series": "Crown of the Trailer Queen",
+      "status": "FAILED",
+      "note": "Склейка вышла неполной: 724 с из 320",
+      "episodes": 0,
+      "minutes": null,
+      "channel": null,
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-23T00:11:04.307Z"
+     },
+     {
+      "series": "Caged by the Dark Tycoon",
+      "status": "FAILED",
+      "note": "Склейка вышла неполной: 720 с из 251",
+      "episodes": 0,
+      "minutes": null,
+      "channel": null,
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-23T00:06:02.885Z"
+     },
+     {
+      "series": "Love Ends Here",
+      "status": "FAILED",
+      "note": "Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…",
+      "episodes": 5,
+      "minutes": 13,
+      "channel": "cliffhangerclubtvx",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-13T08:42:37.464Z"
+     },
+     {
+      "series": "Betrayed by the CEO: My Billionaire Mother's Masterplan",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 6,
+      "minutes": 9,
+      "channel": "plottwistdailytvv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-13T06:16:48.562Z"
+     },
+     {
+      "series": "Bumped Into a Billionaire",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 7,
+      "minutes": 10,
+      "channel": "velvetdramatvv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-13T01:21:35.092Z"
+     },
+     {
+      "series": "Beauty‑Level‑Up System Grants My Beauty Wish",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 5,
+      "minutes": 8,
+      "channel": "storyvibesitv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-13T01:16:34.943Z"
+     },
+     {
+      "series": "Bride For A 'Cripple",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 8,
+      "minutes": 13,
+      "channel": "plottwistdailytvv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-12T06:19:55.067Z"
+     },
+     {
+      "series": "Bound by the Blood Pendant",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 6,
+      "minutes": 14,
+      "channel": "velvetdramatvv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-12T01:29:26.753Z"
+     },
+     {
+      "series": "Best Race, Best Love",
+      "status": "PASSED",
+      "note": "Тест пройден: Ролик доступен, блокировок нет",
+      "episodes": 5,
+      "minutes": 7,
+      "channel": "storyvibesitv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-11T12:28:19.938Z"
+     },
+     {
+      "series": "She Crossed the Line for Him",
+      "status": "FAILED",
+      "note": "Заблокирован в 1 странах (Content ID): RU",
+      "episodes": 6,
+      "minutes": 14,
+      "channel": "plottwistdailytvv",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-12-11T09:32:40.959Z"
+     },
+     {
+      "series": "A Surprise Son：Claimed by My Alpha CEO",
+      "status": "FAILED",
+      "note": "Дети в сюжете («son»): фильм не выпускается",
+      "episodes": 8,
+      "minutes": 7,
+      "channel": "dramaflixshortss",
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-11-26T15:26:44.252Z"
+     },
+     {
+      "series": "A Clumsy Succubus Won’t Let Me Graduate",
+      "status": "FAILED",
+      "note": "В серии 1 нет звука",
+      "episodes": 0,
+      "minutes": null,
+      "channel": null,
+      "at": null,
+      "url": null,
+      "updatedAt": "2026-11-25T19:51:50.017Z"
+     }
+    ],
+    "filmsWaiting": 323,
+    "notifications": [
+     {
+      "kind": "auth",
+      "message": "Потерян доступ к аккаунту. Задачи на паузе до переподключения.",
+      "count": 1,
+      "updatedAt": "2026-12-18T10:13:44.513Z"
+     },
+     {
+      "kind": "removal",
+      "message": "«The Midnight Bell Reveals Our Secrets»: YouTube удалил серию 1 на @plottwistdailytvv. «This video has been removed for violating YouTube's Terms of Service»: нарушение Условий использования (обычно спам, повторно использованный контент или обман). Подробности в почте канала и в Studio. Сериал снят со всех каналов, его место заняли следующие сериалы",
+      "count": 1,
+      "updatedAt": "2026-12-18T10:10:46.139Z"
+     },
+     {
+      "kind": "film",
+      "message": "Фильм «Love Ends Here» не прошёл тест: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…",
+      "count": 1,
+      "updatedAt": "2026-12-13T08:42:37.466Z"
+     },
+     {
+      "kind": "film",
+      "message": "Фильм «She Crossed the Line for Him» не прошёл тест: Заблокирован в 1 странах (Content ID): RU",
+      "count": 1,
+      "updatedAt": "2026-12-11T09:32:40.960Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«The Mechanic's Secret Empire-2» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-09T01:53:06.295Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«The Husband I Met at Midnight» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-08T20:24:19.736Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«The Don’s Ruined Rose» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-07T19:19:04.252Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«The Billionaire's Secret Triplets» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-06T14:42:37.791Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Savage Vow: The Cartel War» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-04T02:23:53.082Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Riptide of You» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T23:46:48.340Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Reborn in America's Golden Age» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T22:10:15.740Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«She Crossed the Line for Him» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-03T20:46:58.171Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Reborn I Threw My Cheating Husband's Whole Family To» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T20:10:41.914Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Red Card for Love» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T18:52:24.172Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Shadow Queen of the Howling Pack» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T18:25:08.140Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Royal Blood & Mafia Knight» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T16:31:49.381Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«My \"Poor\" Contract Husband is a Billionaire» не прошёл тест на YouTube: На @storyvibesitv серия 3: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Не публикуется, остальные неопубликованные серии ",
+      "count": 1,
+      "updatedAt": "2026-12-03T08:33:59.406Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Please Bind Me, Uncle» не прошёл тест на YouTube: Заблокирован в 249 странах (Content ID): AD, AE, AF, AG, AI, AL, AM, AO…. Заблокирован во всех наших гео",
+      "count": 1,
+      "updatedAt": "2026-12-03T01:41:19.391Z"
+     },
+     {
+      "kind": "overdue",
+      "message": "Пропущен слот публикации на @cliffhangerclubtvx (2026-12-02 21:15)",
+      "count": 1,
+      "updatedAt": "2026-12-02T23:15:29.839Z"
+     },
+     {
+      "kind": "series-test",
+      "message": "«Pregnant from a flash marriage, winning his exclusive devotion» прошёл тест, но первая серия не запущена: Канал @dramaflixshortss не подключён (нужно переподключить на странице «Аккаунты»)",
+      "count": 1,
+      "updatedAt": "2026-12-02T23:09:14.767Z"
+     }
+    ],
+    "hooksMissing": [
+     {
+      "id": "cmwk4568j08wzs50w09qbd8ze",
+      "title": "Little Whisperer",
+      "contentLang": null,
+      "synopsis": null
+     },
+     {
+      "id": "cmwk456bp095as50ws3g5q1im",
+      "title": "Lucky Little Mopsy",
+      "contentLang": null,
+      "synopsis": null
+     },
+     {
+      "id": "cmwk4543a03efs50w2tpoal2h",
+      "title": "Enamorada de mi entrenador",
+      "contentLang": "es",
+      "synopsis": null
+     }
+    ]
    }
   }
  ]
