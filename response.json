@@ -1,704 +1,13 @@
 {
- "id": "r179855576515559",
- "at": "2026-12-29T14:49:59.804Z",
+ "id": "r179855708215950",
+ "at": "2026-12-29T15:11:38.258Z",
  "results": [
-  {
-   "method": "GET",
-   "path": "/api/v1/publications?from=2026-12-29T14:00:00Z&to=2027-01-12T00:00:00Z&accountId=cmx20nd5u000sqm1s7s7fn37z",
-   "status": 200,
-   "body": [
-    {
-     "id": "cmy5dri3j7xzip60wo9cl2l2v",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy20gyjl3rmvrt0w93dlopig",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45ay70lb1s50wssa3d59s",
-     "status": "PROCESSING",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-29T15:00:00.000Z",
-     "localTime": "2026-12-29 10:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-29T15:30:00.000Z",
-     "caption": "The Man Who Still Stands Tall | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They tried to break him. He's still standing, and now it's his turn | Part 1 #shortdrama",
-     "idempotencyKey": "48b475b770eb26d8529d34384950a0d07ec22b05",
-     "externalId": "l5FPJVjbPhE",
-     "externalUrl": "https://www.youtube.com/shorts/l5FPJVjbPhE",
-     "errorCode": null,
-     "errorMessage": "Загружено закрытым, YouTube откроет 29.12, 10:00",
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": "2026-12-29T15:03:07.486Z",
-     "rowVersion": 0,
-     "createdAt": "2026-12-27T05:00:58.591Z",
-     "updatedAt": "2026-12-29T14:03:07.487Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy5dri3s7xzlp60wrm1n3i7x",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy20nc3y3x0urt0w6y143pf0",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45ay70lb2s50w6lccg65x",
-     "status": "PROCESSING",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-29T19:00:00.000Z",
-     "localTime": "2026-12-29 14:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-29T19:30:00.000Z",
-     "caption": "The Man Who Still Stands Tall | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They tried to break him. He's still standing, and now it's his turn | Part 2 #shortdrama",
-     "idempotencyKey": "3629b3caa69b257b6f155ea0c4d0b8233e99ef9a",
-     "externalId": "Nu4KSNFW8us",
-     "externalUrl": "https://www.youtube.com/shorts/Nu4KSNFW8us",
-     "errorCode": null,
-     "errorMessage": "Загружено закрытым, YouTube откроет 29.12, 14:00",
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": "2026-12-29T15:02:37.399Z",
-     "rowVersion": 0,
-     "createdAt": "2026-12-27T05:00:58.600Z",
-     "updatedAt": "2026-12-29T14:02:37.400Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy5dri427xzop60wsrmb2zbo",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy20tlu03x0yrt0wqqn6uafy",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45ay70lb3s50wjxi8cp0n",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-29T23:00:00.000Z",
-     "localTime": "2026-12-29 18:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-29T23:30:00.000Z",
-     "caption": "The Man Who Still Stands Tall | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They tried to break him. He's still standing, and now it's his turn | Part 3 #shortdrama",
-     "idempotencyKey": "a44eef239859e3ae3660f87c119f943e4781a747",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-27T05:00:58.611Z",
-     "updatedAt": "2026-12-29T13:02:03.949Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy5dri497xzrp60w07aza0us",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy20xi5l3x12rt0w8bvzaif1",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45ay70lb4s50wxno0eoy8",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T02:00:00.000Z",
-     "localTime": "2026-12-29 21:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T02:30:00.000Z",
-     "caption": "The Man Who Still Stands Tall | Part 4\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They tried to break him. He's still standing, and now it's his turn | Part 4 #shortdrama",
-     "idempotencyKey": "09fdabc8a8ea063f06090499c36dd44dcb6b08b1",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 3,
-     "createdAt": "2026-12-27T05:00:58.618Z",
-     "updatedAt": "2026-12-29T13:02:03.950Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy7dbm3vrvjap60w40vjmcvl",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1x5kfn2v61rt0wihcnhm2z",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9ss50wc4igox4h",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T15:00:00.000Z",
-     "localTime": "2026-12-30 10:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T15:30:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 1 #shortdrama",
-     "idempotencyKey": "c82bdcf31c5ce211771fb29ab584565156a452c2",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T14:24:09.643Z",
-     "updatedAt": "2026-12-29T13:02:03.951Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy6t72l2mbx9p60wvhi3cauj",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy214xmk42f1rt0wp18wtrw2",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45bap0m9ms50wawlrkqgj",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T15:00:00.000Z",
-     "localTime": "2026-12-30 10:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T15:30:00.000Z",
-     "caption": "The Price of a Cold-Blooded Father | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "He chose cold power over his own blood. Now the bill comes due | Part 1 #shortdrama",
-     "idempotencyKey": "0bc9a32032be430fbd6fd1d07b5795ec22620151",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T05:00:45.398Z",
-     "updatedAt": "2026-12-28T14:22:11.129Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy7dbm40rvjdp60wwssyjzz9",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1xa7st2v65rt0wrglqftqt",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9ts50w3h0j75fh",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T19:00:00.000Z",
-     "localTime": "2026-12-30 14:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T19:30:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 2 #shortdrama",
-     "idempotencyKey": "aec94569d2f6cf82b6183f0f2d9064ee2b339293",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T14:24:09.648Z",
-     "updatedAt": "2026-12-29T13:02:03.952Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy6t72l9mbxcp60wleij3c3e",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy218eft42f5rt0wf3uh10sp",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45bap0m9ns50wjjfz0vfb",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T19:00:00.000Z",
-     "localTime": "2026-12-30 14:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T19:30:00.000Z",
-     "caption": "The Price of a Cold-Blooded Father | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "He chose cold power over his own blood. Now the bill comes due | Part 2 #shortdrama",
-     "idempotencyKey": "a677c8737150a2ce8f2a0832a4e1f28b9ee390b1",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T05:00:45.406Z",
-     "updatedAt": "2026-12-28T14:22:11.130Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy6t72lembxfp60wsretlvj7",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy21dv7c42f9rt0wwfa06295",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45bap0m9os50wg1uubgqr",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T23:00:00.000Z",
-     "localTime": "2026-12-30 18:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T23:30:00.000Z",
-     "caption": "The Price of a Cold-Blooded Father | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "He chose cold power over his own blood. Now the bill comes due | Part 3 #shortdrama",
-     "idempotencyKey": "b1fd7919a2ee037a00a708d15b6ae60aea94fed8",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T05:00:45.410Z",
-     "updatedAt": "2026-12-28T14:22:11.131Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy7dbm44rvjgp60wefk6x30w",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1xei5230k4rt0wvb30msf4",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9us50whwzs2d4w",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-30T23:00:00.000Z",
-     "localTime": "2026-12-30 18:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-30T23:30:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 3 #shortdrama",
-     "idempotencyKey": "14af4970dc90ade875cb72e172b1cdcdab3f1af8",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-28T14:24:09.653Z",
-     "updatedAt": "2026-12-29T13:02:03.953Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy6t72ljmbxip60w81rdr1y3",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy21hzg542fdrt0wlg275vie",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45bap0m9ps50w8l35i0yj",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T02:00:00.000Z",
-     "localTime": "2026-12-30 21:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-31T08:00:00.000Z",
-     "caption": "The Price of a Cold-Blooded Father | Part 4\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "He chose cold power over his own blood. Now the bill comes due | Part 4 #shortdrama",
-     "idempotencyKey": "fd7c318aea5e87d6d0010e424261a3bad7a8e782",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 1,
-     "createdAt": "2026-12-28T05:00:45.416Z",
-     "updatedAt": "2026-12-28T14:22:11.132Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy7dbm49rvjjp60w3zs0e0jm",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1xha4n30k8rt0wsvrkgsx7",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9vs50wa8mu3tnf",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T02:00:00.000Z",
-     "localTime": "2026-12-30 21:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-31T02:30:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 4\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 4 #shortdrama",
-     "idempotencyKey": "30b01327d6b334fec8d1a67bd5c3ee8e9f4e1e47",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 2,
-     "createdAt": "2026-12-28T14:24:09.657Z",
-     "updatedAt": "2026-12-29T13:02:03.954Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy88n2ng0pucp60wmoco3y3e",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1xnnrf30kurt0wkwp4txtq",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9ws50wlseadlzr",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T15:00:00.000Z",
-     "localTime": "2026-12-31 10:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-31T15:30:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 5\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 5 #shortdrama",
-     "idempotencyKey": "e7d4c721d2357da9b55a2dd7fc3e53a59be141a3",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-29T05:00:52.396Z",
-     "updatedAt": "2026-12-29T13:02:03.955Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy8suydt05dxmn0xyyfovx8o",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy727xilovl9p60w71k16sqd",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9xs50wl98m29nq",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T19:00:00.000Z",
-     "localTime": "2026-12-31 14:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2027-01-01T01:00:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 6\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 6 #shortdrama",
-     "idempotencyKey": "4d6bd150ec809da37fb8e7b3b162c9261f2b8bd3",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-29T14:26:52.434Z",
-     "updatedAt": "2026-12-29T14:26:52.434Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy8suye105e0mn0xw5fypze0",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy7apmtbr4k0p60wzblp8mxx",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk4591z0g9ys50w3zqre5gw",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T23:00:00.000Z",
-     "localTime": "2026-12-31 18:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2027-01-01T05:00:00.000Z",
-     "caption": "Surrender to the Alpha Cadet | Part 7\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "She was the cadet he was ordered to break. She broke him | Part 7 #shortdrama",
-     "idempotencyKey": "0576a13ddde746dcca8a5add2246971bf401da42",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-29T14:26:52.442Z",
-     "updatedAt": "2026-12-29T14:26:52.442Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy88n2np0puip60w07zcuprl",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1zz1zd3m86rt0wrjg0w5gj",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45aub0l11s50whje4g8jm",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2026-12-31T23:00:00.000Z",
-     "localTime": "2026-12-31 18:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2026-12-31T23:30:00.000Z",
-     "caption": "The Lost Princess They Forgot | Part 2\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They forgot the lost princess. She never forgot them | Part 2 #shortdrama",
-     "idempotencyKey": "52076f7f6c441c243cef973b74c29aec3a572731",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-29T05:00:52.405Z",
-     "updatedAt": "2026-12-29T14:26:52.446Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy88n2nk0pufp60wzci8f87o",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy1zrm6m3m82rt0w3tdxyj4b",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45aub0l10s50wg1vvuk4x",
-     "status": "QUEUED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2027-01-01T02:00:00.000Z",
-     "localTime": "2026-12-31 21:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2027-01-01T02:30:00.000Z",
-     "caption": "The Lost Princess They Forgot | Part 1\n\nPart 2 is coming next on the channel. Subscribe so you don't miss what happens next!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They forgot the lost princess. She never forgot them | Part 1 #shortdrama",
-     "idempotencyKey": "982273bd463f27946d251d1861574d4d6207157c",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 0,
-     "createdAt": "2026-12-29T05:00:52.400Z",
-     "updatedAt": "2026-12-29T14:26:52.445Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    },
-    {
-     "id": "cmy88n2nt0pulp60wg1nuhydy",
-     "planId": "cmy3nkr8eke85rt0w9a982beh",
-     "ruleId": null,
-     "accountId": "cmx20nd5u000sqm1s7s7fn37z",
-     "assetVersionId": "cmy2054663rmnrt0wvm6f1nfz",
-     "coverKey": null,
-     "platform": "YOUTUBE",
-     "format": "YT_SHORT",
-     "visibility": "PUBLIC",
-     "instanceKey": "conveyor:ep:cmwk45aub0l12s50w5xmu2t7x",
-     "status": "CANCELLED",
-     "blockReasons": null,
-     "manualEdit": false,
-     "excluded": false,
-     "scheduledAt": "2027-01-01T02:00:00.000Z",
-     "localTime": "2026-12-31 21:00",
-     "timezone": "America/New_York",
-     "deadlineAt": "2027-01-01T08:00:00.000Z",
-     "caption": "The Lost Princess They Forgot | Part 3\n\nMissed the start? Part 1 is on the channel. Subscribe for a new drama every day!\n\n#shorts #drama #shortdrama #minidrama #dramashorts",
-     "title": "They forgot the lost princess. She never forgot them | Part 3 #shortdrama",
-     "idempotencyKey": "4191097ed362666835e46c95ef3a7d3c1b802c81",
-     "externalId": null,
-     "externalUrl": null,
-     "errorCode": null,
-     "errorMessage": null,
-     "leaseUntil": null,
-     "attemptCount": 0,
-     "nextAttemptAt": null,
-     "rowVersion": 1,
-     "createdAt": "2026-12-29T05:00:52.409Z",
-     "updatedAt": "2026-12-29T14:26:52.448Z",
-     "account": {
-      "platform": "YOUTUBE",
-      "handle": "gradyplay-o4e",
-      "externalId": "UCRNBr_b8gDCyUtOSEhuaFXg"
-     }
-    }
-   ]
-  },
   {
    "method": "GET",
    "path": "/api/v1/report",
    "status": 200,
    "body": {
-    "generatedAt": "2026-12-29T14:49:59.643Z",
+    "generatedAt": "2026-12-29T15:11:38.104Z",
     "baseTimezone": "America/Winnipeg",
     "settings": {
      "conveyor": true,
@@ -730,7 +39,7 @@
       "role": "MAIN",
       "geo": "UK",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 1,
       "views": 343,
       "likes": 4,
@@ -755,7 +64,7 @@
       "role": "MAIN",
       "geo": "UK",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 2,
       "views": 939,
       "likes": 4,
@@ -780,7 +89,7 @@
       "role": "MAIN",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 4,
       "views": 791,
       "likes": 1,
@@ -805,7 +114,7 @@
       "role": "MAIN",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 3,
       "views": 489,
       "likes": 4,
@@ -830,7 +139,7 @@
       "role": "MAIN",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 1,
       "likes": 0,
@@ -855,7 +164,7 @@
       "role": "MAIN",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 481,
       "likes": 3,
@@ -871,7 +180,7 @@
       "top": {
        "id": "MvaLlFNs-_Q",
        "title": "The beast king took a secret bride, and the kingdom must never know | Part 2 #shortdrama",
-       "views": 204
+       "views": 212
       },
       "publishedLast24h": 4
      },
@@ -880,7 +189,7 @@
       "role": "TEST",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 0,
       "likes": 0,
@@ -901,7 +210,7 @@
       "role": "TEST",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 0,
       "likes": 0,
@@ -922,7 +231,7 @@
       "role": "TEST",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 3,
       "likes": 0,
@@ -947,7 +256,7 @@
       "role": "TEST",
       "geo": "US",
       "day": "2026-12-29",
-      "takenAt": "2026-12-29T14:26:52.537Z",
+      "takenAt": "2026-12-29T14:56:50.131Z",
       "subscribers": 0,
       "views": 0,
       "likes": 0,
@@ -964,7 +273,7 @@
       "publishedLast24h": 0
      }
     ],
-    "statsTakenAt": "2026-12-29T14:26:52.537Z",
+    "statsTakenAt": "2026-12-29T14:56:50.131Z",
     "goneChannels": [],
     "catalog": {
      "TEST_FAILED": 190,
@@ -985,13 +294,6 @@
       "template": "Sweet Payback",
       "published24h": [
        {
-        "at": "2026-12-28T15:00:00.000Z",
-        "title": "Where the moon meets the sea, a forbidden love wakes up | Part 1 #shortdrama",
-        "url": "https://www.youtube.com/shorts/zKZBH32jxyU",
-        "film": false,
-        "visibility": "PUBLIC"
-       },
-       {
         "at": "2026-12-28T19:00:00.000Z",
         "title": "Where the moon meets the sea, a forbidden love wakes up | Part 2 #shortdrama",
         "url": "https://www.youtube.com/shorts/WU0b17M3NlI",
@@ -1011,6 +313,13 @@
         "url": "https://www.youtube.com/shorts/609b5JqTKDo",
         "film": false,
         "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-29T15:00:00.000Z",
+        "title": "Where the moon meets the sea, a forbidden love wakes up | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/WA_E80YWyf0",
+        "film": false,
+        "visibility": "PUBLIC"
        }
       ],
       "today": {
@@ -1023,7 +332,7 @@
          "at": "2026-12-29T15:00:00.000Z",
          "local": "10:00",
          "title": "Where the moon meets the sea, a forbidden love wakes up | Part 5 #shortdrama",
-         "status": "PROCESSING",
+         "status": "PUBLISHED",
          "film": false,
          "url": "https://www.youtube.com/shorts/WA_E80YWyf0"
         },
@@ -1188,9 +497,9 @@
          "at": "2026-12-29T21:00:00.000Z",
          "local": "21:00",
          "title": "Reborn on the eve of the wedding, she rewrites a fatal fate | Part 5 #shortdrama",
-         "status": "QUEUED",
+         "status": "PROCESSING",
          "film": false,
-         "url": null
+         "url": "https://www.youtube.com/shorts/RtLxlN4_ZvA"
         }
        ]
       },
@@ -1245,13 +554,6 @@
       "template": "Midnight Vows",
       "published24h": [
        {
-        "at": "2026-12-28T15:00:00.000Z",
-        "title": "The godfather wants her, and his obsession has no limits | Part 2 #shortdrama",
-        "url": "https://www.youtube.com/shorts/CDlKxbjHghk",
-        "film": false,
-        "visibility": "PUBLIC"
-       },
-       {
         "at": "2026-12-28T19:00:00.000Z",
         "title": "The godfather wants her, and his obsession has no limits | Part 3 #shortdrama",
         "url": "https://www.youtube.com/shorts/5Eu73anJiZw",
@@ -1271,6 +573,13 @@
         "url": "https://www.youtube.com/shorts/VD7c6-xbv3Q",
         "film": false,
         "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-29T15:00:00.000Z",
+        "title": "They tried to break him. He's still standing, and now it's his turn | Part 1 #shortdrama",
+        "url": "https://www.youtube.com/shorts/l5FPJVjbPhE",
+        "film": false,
+        "visibility": "PUBLIC"
        }
       ],
       "today": {
@@ -1283,7 +592,7 @@
          "at": "2026-12-29T15:00:00.000Z",
          "local": "10:00",
          "title": "They tried to break him. He's still standing, and now it's his turn | Part 1 #shortdrama",
-         "status": "PROCESSING",
+         "status": "PUBLISHED",
          "film": false,
          "url": "https://www.youtube.com/shorts/l5FPJVjbPhE"
         },
@@ -1426,9 +735,9 @@
          "at": "2026-12-29T21:00:00.000Z",
          "local": "21:00",
          "title": "The heiress of Black Cliff is back, and she wants it all | Part 5 #shortdrama",
-         "status": "QUEUED",
+         "status": "PROCESSING",
          "film": false,
-         "url": null
+         "url": "https://www.youtube.com/shorts/N4wh-biB0lc"
         }
        ]
       },
@@ -1483,13 +792,6 @@
       "template": "StoryVibe TV — пилот нарезок",
       "published24h": [
        {
-        "at": "2026-12-28T15:00:00.000Z",
-        "title": "She feels what everyone feels, even the killer next to her | Part 4 #shortdrama",
-        "url": "https://www.youtube.com/shorts/-jeGeeXXecE",
-        "film": false,
-        "visibility": "PUBLIC"
-       },
-       {
         "at": "2026-12-28T19:00:00.000Z",
         "title": "She feels what everyone feels, even the killer next to her | Part 5 #shortdrama",
         "url": "https://www.youtube.com/shorts/PPvmLovQ06g",
@@ -1509,6 +811,13 @@
         "url": "https://www.youtube.com/shorts/dmLUY9h4cpc",
         "film": false,
         "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-29T15:00:00.000Z",
+        "title": "Tethered to a dragon, she uncovers the truth beneath the abyss | Part 4 #shortdrama",
+        "url": "https://www.youtube.com/shorts/0i0xg3xdHHs",
+        "film": false,
+        "visibility": "PUBLIC"
        }
       ],
       "today": {
@@ -1521,7 +830,7 @@
          "at": "2026-12-29T15:00:00.000Z",
          "local": "10:00",
          "title": "Tethered to a dragon, she uncovers the truth beneath the abyss | Part 4 #shortdrama",
-         "status": "PROCESSING",
+         "status": "PUBLISHED",
          "film": false,
          "url": "https://www.youtube.com/shorts/0i0xg3xdHHs"
         },
@@ -1602,13 +911,6 @@
       "template": "Velvet Drama — пилот нарезок",
       "published24h": [
        {
-        "at": "2026-12-28T15:00:00.000Z",
-        "title": "An outcast wolf with a mark nobody can explain is the true heir | Part 5 #shortdrama",
-        "url": "https://www.youtube.com/shorts/z72xy_Wqh8Q",
-        "film": false,
-        "visibility": "PUBLIC"
-       },
-       {
         "at": "2026-12-28T19:00:00.000Z",
         "title": "Her royal orc protector would cross worlds for her | Part 4 #shortdrama",
         "url": "https://www.youtube.com/shorts/SYkJ8F7NpV0",
@@ -1628,6 +930,13 @@
         "url": "https://www.youtube.com/shorts/jtQOo74cU6M",
         "film": false,
         "visibility": "PUBLIC"
+       },
+       {
+        "at": "2026-12-29T15:00:00.000Z",
+        "title": "Sold to the Sun God in a desert of glass, she refuses to kneel | Part 5 #shortdrama",
+        "url": "https://www.youtube.com/shorts/ybVuwU3i47g",
+        "film": false,
+        "visibility": "PUBLIC"
        }
       ],
       "today": {
@@ -1640,7 +949,7 @@
          "at": "2026-12-29T15:00:00.000Z",
          "local": "10:00",
          "title": "Sold to the Sun God in a desert of glass, she refuses to kneel | Part 5 #shortdrama",
-         "status": "PROCESSING",
+         "status": "PUBLISHED",
          "film": false,
          "url": "https://www.youtube.com/shorts/ybVuwU3i47g"
         },
@@ -1723,12 +1032,313 @@
      "to1m": 50,
      "over1m": 57
     },
+    "spareTitles": [
+     {
+      "title": "Trench Queen",
+      "views": 54461
+     },
+     {
+      "title": "SALT & CROWN",
+      "views": 54606
+     },
+     {
+      "title": "Until the Last Point",
+      "views": 60624
+     },
+     {
+      "title": "Storm Prison of Love",
+      "views": 67662
+     },
+     {
+      "title": "The Bride’s Forbidden Guardian",
+      "views": 70816
+     },
+     {
+      "title": "Sister's Obsession",
+      "views": 71401
+     },
+     {
+      "title": "The Omega He Wouldn’t Let Go",
+      "views": 71805
+     },
+     {
+      "title": "The Queen’s Marked Possession",
+      "views": 72631
+     },
+     {
+      "title": "The Wolf King’s Abandoned Heir",
+      "views": 74308
+     },
+     {
+      "title": "The Mafia Don's Forbidden Obsession: His Brother's Wife",
+      "views": 74662
+     },
+     {
+      "title": "The Sterling Heiress",
+      "views": 118422
+     },
+     {
+      "title": "The CEO's Pregnant Male Secretary",
+      "views": 119141
+     },
+     {
+      "title": "The Disowned Heiress Got a Perfect Score",
+      "views": 126530
+     },
+     {
+      "title": "The CEO Was Just My Dead First Love’s Substitute",
+      "views": 128070
+     },
+     {
+      "title": "The Spy Sleeping Next to Me",
+      "views": 144551
+     },
+     {
+      "title": "The Mafia Boss's Runaway Lover",
+      "views": 149317
+     },
+     {
+      "title": "The Fake Heiress Stole My Life",
+      "views": 150977
+     },
+     {
+      "title": "Wrong Groom, Right Love",
+      "views": 150988
+     },
+     {
+      "title": "The Scar She Left Behind",
+      "views": 167804
+     },
+     {
+      "title": "Winning The Playboy's Heart",
+      "views": 169262
+     },
+     {
+      "title": "The Vampire's Forbidden Prince",
+      "views": 180408
+     },
+     {
+      "title": "Skin Hunger",
+      "views": 183956
+     },
+     {
+      "title": "The Alpha’s Fated Sacrifice",
+      "views": 201003
+     },
+     {
+      "title": "Soccer Mate, Soul Mate",
+      "views": 206957
+     },
+     {
+      "title": "Rejected by the Alpha, I Became the Lycan King",
+      "views": 210635
+     },
+     {
+      "title": "The Slave He Bought",
+      "views": 220752
+     },
+     {
+      "title": "Tamed by the Moon",
+      "views": 232122
+     },
+     {
+      "title": "The Billionaire's Fatal Regret",
+      "views": 234385
+     },
+     {
+      "title": "The Don’s Forbidden Heiress",
+      "views": 243461
+     },
+     {
+      "title": "The Wolf King's Vengeful Bride",
+      "views": 247402
+     },
+     {
+      "title": "The Dragon Crowned Her",
+      "views": 253729
+     },
+     {
+      "title": "The Stepmother's Empire",
+      "views": 272030
+     },
+     {
+      "title": "The Unexpected Heir",
+      "views": 276813
+     },
+     {
+      "title": "Running from the Mafia Don",
+      "views": 318978
+     },
+     {
+      "title": "Rejected by the Alpha,Claimed by His Past",
+      "views": 328613
+     },
+     {
+      "title": "The Bride His Brother Claimed",
+      "views": 330596
+     },
+     {
+      "title": "Tamed by None but Her",
+      "views": 374787
+     },
+     {
+      "title": "The Wolf Throne",
+      "views": 391094
+     },
+     {
+      "title": "Locked Twice",
+      "views": 423018
+     },
+     {
+      "title": "The Wife He Underestimated",
+      "views": 426886
+     },
+     {
+      "title": "Swallowed Whole by the Mafia Boss",
+      "views": 433496
+     },
+     {
+      "title": "My Fluffy Alpha Husband",
+      "views": 434181
+     },
+     {
+      "title": "I Let Him Cage Me",
+      "views": 463575
+     },
+     {
+      "title": "The Fallen Prisoner",
+      "views": 466417
+     },
+     {
+      "title": "The Little Matchmaker’s Secret",
+      "views": 475721
+     },
+     {
+      "title": "My Captain Boyfriend",
+      "views": 475910
+     },
+     {
+      "title": "The Mafia King's Substitute Bride",
+      "views": 502047
+     },
+     {
+      "title": "His Last Hit",
+      "views": 509885
+     },
+     {
+      "title": "The Alpha's Hidden Mate & The Heir",
+      "views": 515154
+     },
+     {
+      "title": "The Alpha's Hidden Heir",
+      "views": 515154
+     },
+     {
+      "title": "She Fights Dirty",
+      "views": 518480
+     },
+     {
+      "title": "Tide and Thunder",
+      "views": 533916
+     },
+     {
+      "title": "Seeing Him Through You",
+      "views": 547517
+     },
+     {
+      "title": "The Night I Chose His Brother",
+      "views": 564534
+     },
+     {
+      "title": "The Sea Queen's Bride",
+      "views": 601772
+     },
+     {
+      "title": "The Billionaire Heir's Substitute Bride",
+      "views": 608639
+     },
+     {
+      "title": "The Substitute Bride Who Woke the Billionaire",
+      "views": 609473
+     },
+     {
+      "title": "The CEO’s Forbidden Bride",
+      "views": 629779
+     },
+     {
+      "title": "Spoiled by the Whole Family",
+      "views": 642732
+     },
+     {
+      "title": "The Mafia's Mad Dog",
+      "views": 648503
+     },
+     {
+      "title": "The Lycan King's Rejected Human Queen",
+      "views": 687748
+     },
+     {
+      "title": "Mafia Boss’s Pregnant Bride",
+      "views": 709043
+     },
+     {
+      "title": "The Live-Streamed Ruin",
+      "views": 730255
+     },
+     {
+      "title": "The CEO’s Hidden Little Miracle",
+      "views": 757908
+     },
+     {
+      "title": "Left at the Engagement Party",
+      "views": 774046
+     },
+     {
+      "title": "The Pregnant Luna's Revenge",
+      "views": 795190
+     },
+     {
+      "title": "She Marked The Outcast Heir",
+      "views": 830986
+     },
+     {
+      "title": "The Billionaire’s Contract Bride",
+      "views": 836054
+     },
+     {
+      "title": "The Match Girl's Crown",
+      "views": 889583
+     },
+     {
+      "title": "The Billionaire’s Captive Heiress",
+      "views": 908809
+     },
+     {
+      "title": "Shadow of the Underworld",
+      "views": 965344
+     },
+     {
+      "title": "They Kicked Out the Wrong Chef",
+      "views": 969578
+     }
+    ],
+    "hits": [
+     {
+      "channel": "gradyplay-o4e",
+      "series": "The Beast King’s Secret Bride",
+      "stage": "IN_WORK",
+      "mainSkip": null,
+      "ytCompetition": 27049,
+      "episodesInCatalog": 5,
+      "inLine": 5
+     }
+    ],
     "backlogDays": 10.3,
     "problems": [],
     "duplicates": [],
     "foreignOnMains": [],
     "variants": {
-     "READY": 1337
+     "READY": 1338
     },
     "variantErrors": [],
     "templates": [
