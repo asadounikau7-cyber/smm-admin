@@ -29,7 +29,7 @@ export function channelRank(handle: string, s: Parameters<typeof themeRank>[0]) 
 export const HIT_VIEWS = 100;
 
 /** The series of the channel's best video, when it is a hit. */
-async function hitSeries(accountId: string) {
+export async function hitSeries(accountId: string) {
   const stat = await db.channelStat.findFirst({ where: { accountId }, orderBy: { day: "desc" }, select: { top: true } });
   const top = stat?.top as { id?: string; views?: number } | null | undefined;
   if (!top?.id || (top.views ?? 0) < HIT_VIEWS) return null;

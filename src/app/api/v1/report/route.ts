@@ -5,6 +5,7 @@ import { env } from "@/lib/env";
 import { backlogDays, GEOS, getConveyorSettings, isGeo } from "@/lib/conveyor";
 import { loadChannelStats } from "@/components/channelStats";
 import { filmCandidates } from "@/lib/films";
+import { hitSeries } from "@/lib/themes";
 
 export const dynamic = "force-dynamic";
 
@@ -79,13 +80,23 @@ export async function GET() {
       stage: "IN_WORK", bannedAt: null, mainSkip: null, OR: [{ contentLang: null }, { contentLang: "en" }],
       queueItems: { none: { account: { role: "MAIN", platform: "YOUTUBE" } } },
     },
-    select: { ytCompetition: true, ytCompetitionAt: true },
+    select: { title: true, ytCompetition: true, ytCompetitionAt: true },
   });
   const inRange = (from: number, to: number) => spare.filter((x) => x.ytCompetitionAt && (x.ytCompetition ?? 0) >= from && (x.ytCompetition ?? 0) < to).length;
   const spareSeries = {
     unchecked: spare.filter((x) => !x.ytCompetitionAt).length,
     under10k: inRange(0, 1e4), to50k: inRange(1e4, 5e4), to200k: inRange(5e4, 2e5), to1m: inRange(2e5, 1e6), over1m: inRange(1e6, Infinity),
   };
+  const spareTitles = spare.filter((x) => x.ytCompetitionAt && (x.ytCompetition ?? 0) < 1e6).sort((a, b) => (a.ytCompetition ?? 0) - (b.ytCompetition ?? 0)).map((x) => ({ title: x.title, views: x.ytCompetition }));
+  // ---- hits: the series of a channel's 100+ video and whether it still has episodes to send ----
+  const hits = [];
+  for (const m of mains) {
+    const id = await hitSeries(m.id);
+    const se = id ? await db.series.findUnique({ where: { id }, include: { episodes: { select: { id: true, season: true, number: true } } } }) : null;
+    if (!se) continue;
+    const line = await db.channelQueueItem.findMany({ where: { accountId: m.id, seriesId: se.id }, select: { episodeId: true } });
+    hits.push({ channel: m.handle, series: se.title, stage: se.stage, mainSkip: se.mainSkip, ytCompetition: se.ytCompetition, episodesInCatalog: se.episodes.length, inLine: line.length });
+  }
   const mainOut = await Promise.all(
     mains.map(async (m) => {
       const zone = GEOS[m.geo as keyof typeof GEOS].tz;
@@ -189,6 +200,8 @@ export async function GET() {
     },
     mains: mainOut,
     spareSeries,
+    spareTitles,
+    hits,
     backlogDays: Number.isFinite(backlog) ? Math.round(backlog * 10) / 10 : null,
     problems: problems.map((p) => ({ ...p, channel: handle.get(p.accountId) })),
     duplicates,
