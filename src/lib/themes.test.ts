@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "./db";
-import { channelRank, prioritizeThemes, themeRank } from "./themes";
+import { channelRank, pickedFor, prioritizeThemes, themeRank } from "./themes";
 
 describe("themes", () => {
   it("puts CEO, revenge, mafia and marriage stories first and fantasy last", () => {
@@ -20,6 +20,12 @@ describe("themes", () => {
     expect(channelRank("gradyplay-o4e", fantasy)).toBeLessThan(channelRank("gradyplay-o4e", mafia));
     expect(channelRank("other", mafia)).toBeLessThan(channelRank("other", fantasy));
   });
+});
+
+it("knows the hand-picked series with either kind of apostrophe", () => {
+  expect(pickedFor("The Queen’s Marked Possession")).toBe("gradyplay-o4e");
+  expect(pickedFor("SALT & CROWN")).toBe("gradyplay-o4e");
+  expect(pickedFor("The Wolf Throne")).toBeNull();
 });
 
 describe("a channel's hit", () => {

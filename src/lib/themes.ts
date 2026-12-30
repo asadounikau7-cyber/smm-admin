@@ -25,6 +25,21 @@ export function channelRank(handle: string, s: Parameters<typeof themeRank>[0]) 
   return FANTASY.test([s.title, s.hookTitle ?? "", s.synopsis ?? ""].join(" \n ").replace(/['’]s\b/g, "")) ? 0 : 1 + themeRank(s);
 }
 
+/**
+ * Series Andrei let onto one channel only although YouTube already shows them with more views than
+ * mainMaxViews allows (30.12.2026: royal and wolf fantasy for Midnight Vows). They go to no other channel.
+ */
+const PICKS: Record<string, string[]> = {
+  "gradyplay-o4e": [
+    "The Wolf King's Vengeful Bride", "The Dragon Crowned Her", "SALT & CROWN", "The Queen's Marked Possession",
+    "The Vampire's Forbidden Prince", "The Alpha's Fated Sacrifice", "Rejected by the Alpha, I Became the Lycan King", "Tamed by the Moon",
+  ],
+};
+const norm = (t: string) => t.replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+const PICKED = new Map(Object.entries(PICKS).flatMap(([handle, titles]) => titles.map((t) => [norm(t), handle] as const)));
+/** The only channel this series may go to, or null when it is not hand-picked. */
+export const pickedFor = (title: string) => PICKED.get(norm(title)) ?? null;
+
 /** Views at which a channel's best Short makes its series a hit: the next parts go before everything else. */
 export const HIT_VIEWS = 100;
 

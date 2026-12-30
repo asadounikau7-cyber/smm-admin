@@ -11,7 +11,7 @@ import { checkCompetition } from "./competition";
 import { env } from "./env";
 import { toLocal } from "./time";
 import { createVariants, remakeStaleVariants } from "./variants";
-import { prioritizeThemes, themeRank } from "./themes";
+import { pickedFor, prioritizeThemes, themeRank } from "./themes";
 import { quotaAllows, quotaPausedUntil } from "./ytQuota";
 
 /**
@@ -329,7 +329,7 @@ async function uniqueCheckAllowed() {
  * (not searched, and no search allowed right now).
  */
 export async function uniqueEnough(series: Pick<Series, "id" | "title" | "ytCompetition" | "ytCompetitionAt">, max: number): Promise<boolean | null> {
-  if (!max) return true;
+  if (!max || pickedFor(series.title)) return true;
   let views = series.ytCompetitionAt ? series.ytCompetition : null;
   if (views === null) {
     if (!(await uniqueCheckAllowed())) return null;
@@ -352,7 +352,8 @@ export async function enqueueMain(seriesId: string) {
   const eps = series.episodes.slice(0, s.mainEpisodes);
   // English only for now (main channels are English-speaking).
   if (series.contentLang && series.contentLang !== "en") return [];
-  const mains = (await channels("MAIN")).filter((m) => series.allowedGeos.includes(m.geo as string));
+  const only = pickedFor(series.title);
+  const mains = (await channels("MAIN")).filter((m) => series.allowedGeos.includes(m.geo as string) && (!only || m.handle === only));
   if (!mains.length) return [];
   // Already lined up on a main channel, or already out on one (e.g. launched before the conveyor): leave it.
   if (await db.channelQueueItem.findFirst({ where: { seriesId, account: { role: "MAIN", platform: "YOUTUBE" } } })) return [];
@@ -391,8 +392,8 @@ export async function rebalanceMain() {
     const load = await Promise.all(mains.map(async (m) => ({ m, n: await mainLoad(m.id) })));
     let didMove = false;
     for (const src of [...load].sort((a, b) => b.n - a.n)) {
-      const last = await db.channelQueueItem.findFirst({ where: { accountId: src.m.id }, orderBy: { position: "desc" }, include: { series: { select: { allowedGeos: true } } } });
-      if (!last) continue;
+      const last = await db.channelQueueItem.findFirst({ where: { accountId: src.m.id }, orderBy: { position: "desc" }, include: { series: { select: { title: true, allowedGeos: true } } } });
+      if (!last || pickedFor(last.series.title)) continue; // hand-picked for this channel: stays
       const group = await db.channelQueueItem.findMany({ where: { accountId: src.m.id, seriesId: last.seriesId }, orderBy: { position: "asc" } });
       if (group.some((i) => i.jobId)) continue;
       const dest = load.filter((l) => l.m.id !== src.m.id && last.series.allowedGeos.includes(l.m.geo as string)).sort((a, b) => a.n - b.n)[0];
