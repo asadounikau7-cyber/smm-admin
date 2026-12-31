@@ -1,1 +1,1 @@
-{"id":"r17986405858202","calls":[{"method":"GET","path":"/api/v1/publications?from=2026-12-13T09:00:00Z&to=2026-12-13T19:00:00Z&accountId=cmwnpb43v000dqt1sx4ojyniy"},{"method":"GET","path":"/api/v1/report"}]}
+{"id":"r17987268427725","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"},{"method":"GET","path":"/api/v1/publications?from=2026-12-30T14:00:00Z&to=2027-01-12T00:00:00Z"}]}
