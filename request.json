@@ -1,1 +1,1 @@
-{"id":"r179881324417945","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"},{"method":"GET","path":"/api/v1/publications?from=2026-12-31T14:00:00Z&to=2027-01-14T00:00:00Z"}]}
+{"id":"r179886688518195","calls":[{"method":"POST","path":"/api/v1/report/refresh-stats"},{"method":"GET","path":"/api/v1/report"},{"method":"GET","path":"/api/v1/report/videos?days=10"},{"method":"GET","path":"/api/v1/publications?from=2027-01-01T14:00:00Z&to=2027-01-14T00:00:00Z"}]}
